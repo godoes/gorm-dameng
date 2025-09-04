@@ -39,7 +39,7 @@ jobs:
     steps:
 
     - name: Setup Go ${{ matrix.go-version }}
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@v7
       with:
         go-version: ${{ matrix.go-version }}
         cache: false
@@ -47,7 +47,7 @@ jobs:
       run: go version
 
     - name: Check out code into the Go module directory
-      uses: actions/checkout@v5
+      uses: actions/checkout@v7
 
     - name: go mod tidy
       run: go mod tidy
@@ -59,7 +59,7 @@ jobs:
         else
           echo "DM8 服务端口号异常！"
         fi
-        go run github.com/cloverstd/tcping@latest 127.0.0.1:30236
+        go run github.com/cloverstd/tcping@a3e9e7d 127.0.0.1:30236
 
     - name: Tests 386
       run: GOARCH=386 DM_HOST=127.0.0.1 DM_PORT=30236 DM_PASSWORD=SYSDBA001 WAIT_MIN=1 go test -timeout 20m -v ./...
