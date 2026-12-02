@@ -837,63 +837,44 @@ func checkDate(year int, month int, day int) bool {
 	return true
 }
 
+// getDaysOfMonth delegates Gregorian leap-year rules to the Go standard library.
 func getDaysOfMonth(year int, month int) int {
-	switch month {
-	case 1, 3, 5, 7, 8, 10, 12:
-		return 31
-	case 4, 6, 9, 11:
-		return 30
-	case 2:
-		if isLeapYear(year) {
-			return 29
-		}
-		return 28
-	default:
+	if month < 1 || month > 12 {
 		return 0
 	}
+	// Day zero of the next month is the last day of the requested month.
+	return time.Date(year, time.Month(month)+1, 0, 0, 0, 0, 0, time.UTC).Day()
 }
 
-func isLeapYear(year int) bool {
-	return (year%4 == 0 && year%100 != 0) || year%400 == 0
-}
-
-func addYear(dt []int, n int) []int {
-	dt[OFFSET_YEAR] += n
-	return dt
-}
-
+// addMonth uses time.AddDate for month/year conversion and preserves DM's month-end clamping.
 func addMonth(dt []int, n int) []int {
-	month := dt[OFFSET_MONTH] + n
-	addYearValue := month / 12
-	if month %= 12; month < 1 {
-		month += 12
-		addYearValue--
-	}
-
-	daysOfMonth := getDaysOfMonth(dt[OFFSET_YEAR], month)
+	// Start from day one: AddDate on January 31 would normalize into March.
+	target := time.Date(dt[OFFSET_YEAR], time.Month(dt[OFFSET_MONTH]), 1, 0, 0, 0, 0, time.UTC).AddDate(0, n, 0)
+	year, month, _ := target.Date()
+	daysOfMonth := getDaysOfMonth(year, int(month))
 	if dt[OFFSET_DAY] > daysOfMonth {
 		dt[OFFSET_DAY] = daysOfMonth
 	}
 
-	dt[OFFSET_MONTH] = month
-	addYear(dt, addYearValue)
+	dt[OFFSET_YEAR] = year
+	dt[OFFSET_MONTH] = int(month)
 	return dt
 }
 
+// addDay uses time.AddDate for calendar arithmetic, preserving time and wire timezone fields.
+// The old month traversal reused the original month's length, producing invalid dates
+// when moving backward into a shorter month or crossing several months.
 func addDay(dt []int, n int) []int {
-	tmp := dt[OFFSET_DAY] + n
-	monthDays := 0
-	monthDays = getDaysOfMonth(dt[OFFSET_YEAR], dt[OFFSET_MONTH])
-	for tmp > monthDays || tmp <= 0 {
-		if tmp > monthDays {
-			addMonth(dt, 1)
-			tmp -= monthDays
-		} else {
-			addMonth(dt, -1)
-			tmp += monthDays
-		}
+	if n == 0 {
+		// TIME values can have no date fields; do not normalize them when the day is unchanged.
+		return dt
 	}
-	dt[OFFSET_DAY] = tmp
+	// UTC is used only for calendar arithmetic; the timestamp's wire timezone stays unchanged.
+	target := time.Date(dt[OFFSET_YEAR], time.Month(dt[OFFSET_MONTH]), dt[OFFSET_DAY], 0, 0, 0, 0, time.UTC).AddDate(0, 0, n)
+	year, month, day := target.Date()
+	dt[OFFSET_YEAR] = year
+	dt[OFFSET_MONTH] = int(month)
+	dt[OFFSET_DAY] = day
 	return dt
 }
 
