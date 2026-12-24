@@ -9,6 +9,7 @@ import (
 	"bufio"
 	"io"
 	"os"
+	"path/filepath"
 	"runtime"
 	"strconv"
 	"strings"
@@ -83,6 +84,8 @@ const (
 	StatSqlMaxCountDef = 100000 // sql 统计最大值(0-100000)
 
 	StatSqlRemoveModeDef = STAT_SQL_REMOVE_LATEST // 记录sql数超过最大值时，sql淘汰方式
+
+	ClobToBytesDef = false //Clob是否转换为bytes
 )
 
 var (
@@ -128,9 +131,13 @@ var (
 // filePath: dm_svc.conf 文件路径
 func load(filePath string) {
 	if filePath == "" {
-		// 如果设置了环境变量则环境变量优先
 		filePath = os.Getenv("DM_SVC_PATH")
-		if filePath == "" {
+		if filePath != "" {
+			// 如果设置了环境变量则环境变量优先
+			if util.FileUtil.Exists(filePath) && util.FileUtil.IsDir(filePath) {
+				filepath.Join(filePath, "dm_svc.conf")
+			}
+		} else {
 			// 否则使用默认
 			switch runtime.GOOS {
 			case "windows":
@@ -182,8 +189,11 @@ func load(filePath string) {
 			}
 
 		} else {
-			cfgInfo := strings.Split(line, "=")
-			if len(cfgInfo) < 2 {
+			cfgInfo := [2]string{}
+			if index := strings.Index(line, "="); index > 0 {
+				cfgInfo[0] = line[0:index]
+				cfgInfo[1] = line[index+1:]
+			} else {
 				continue
 			}
 			key := strings.TrimSpace(cfgInfo[0])
@@ -196,7 +206,7 @@ func load(filePath string) {
 			}
 			// 区分属性是全局的还是组的
 			var success bool
-			if groupProps == nil || groupProps.IsNil() {
+			if groupProps.IsNil() {
 				success = SetServerGroupProperties(GlobalProperties, key, value)
 			} else {
 				success = SetServerGroupProperties(groupProps, key, value)
@@ -294,6 +304,10 @@ func SetServerGroupProperties(props *Properties, key string, value string) bool 
 		props.Set(MppLocalKey, value)
 	} else if key == "OS_NAME" {
 		props.Set(OsNameKey, value)
+	} else if key == "PSTMT_POOL_SIZE" {
+		props.Set(PstmtPoolSizeKey, value)
+	} else if key == "PSTMT_POOL_VALID_TIME" {
+		props.Set(PstmtPoolValidTimeKey, value)
 	} else if key == "RS_CACHE_SIZE" {
 		props.Set(RsCacheSizeKey, value)
 	} else if key == "RS_REFRESH_FREQ" {
@@ -322,10 +336,12 @@ func SetServerGroupProperties(props *Properties, key string, value string) bool 
 		props.Set(SocketTimeoutKey, value)
 	} else if key == "SSL_CERT_PATH" {
 		props.Set(SslCertPathKey, value)
-	} else if key == "SSL_FILES_PATH" {
-		props.Set(SslFilesPathKey, value)
 	} else if key == "SSL_KEY_PATH" {
 		props.Set(SslKeyPathKey, value)
+	} else if key == "SSL_PATH" {
+		props.Set(SslPathKey, value)
+	} else if key == "SSL_PWD" {
+		props.Set(SslPwdKey, value)
 	} else if key == "STAT_DIR" {
 		props.Set(StatDirKey, value)
 	} else if key == "STAT_ENABLE" {
@@ -351,6 +367,10 @@ func SetServerGroupProperties(props *Properties, key string, value string) bool 
 	} else if key == "USER_REMAP" {
 		tmp := props.GetString(UserRemapKey, "")
 		props.Set(UserRemapKey, tmp+"("+value+")")
+	} else if key == "SERVER_OPTION" {
+		props.Set(ServerOptionKey, value)
+	} else if key == "CLOB_TO_BYTES" {
+		props.Set(ClobToBytesKey, value)
 	} else {
 		return false
 	}
@@ -413,7 +433,6 @@ func setDriverAttributes(props *Properties) {
 
 	parseLanguage(props.GetString(LanguageKey, "cn"))
 	DbAliveCheckFreq = props.GetInt(DbAliveCheckFreqKey, DbAliveCheckFreqDef, 1, int(INT32_MAX))
-
 	//// log
 	//LogLevel = ParseLogLevel(props)
 	//LogDir = util.StringUtil.FormatDir(props.GetTrimString(LogDirKey, LogDirDef))

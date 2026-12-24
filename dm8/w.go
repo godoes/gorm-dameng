@@ -229,6 +229,6 @@ func (dmTimestamp *DmTimestamp) checkValid() error {
 
 /* for gorm v2 */
 
-func (*DmTimestamp) GormDataType() string {
+func (d *DmTimestamp) GormDataType() string {
 	return "TIMESTAMP"
 }

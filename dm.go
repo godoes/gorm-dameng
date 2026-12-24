@@ -21,6 +21,7 @@ type Config struct {
 	DSN               string
 	Conn              gorm.ConnPool
 	DefaultStringSize uint
+	GormMode          int //dm兼容 = 0; mysql兼容 = 1
 
 	VarcharSizeIsCharLength bool // VARCHAR 类型大小是否为字符长度（默认为字节长度）
 }
@@ -35,9 +36,9 @@ var (
 	// QueryClauses query clauses
 	QueryClauses []string
 	// UpdateClauses update clauses
-	UpdateClauses = []string{"UPDATE", "SET", "WHERE", "ORDER BY", "LIMIT"}
+	UpdateClauses = []string{"UPDATE", "SET", "WHERE", "LIMIT"} // 不支持 "ORDER BY"
 	// DeleteClauses delete clauses
-	DeleteClauses = []string{"DELETE", "FROM", "WHERE", "ORDER BY", "LIMIT"}
+	DeleteClauses = []string{"DELETE", "FROM", "WHERE", "LIMIT"} // 不支持 "ORDER BY"
 
 	defaultDatetimePrecision = 3
 )
@@ -83,8 +84,8 @@ func (d Dialector) Initialize(db *gorm.DB) (err error) {
 
 func (d Dialector) DefaultValueOf(*schema.Field) clause.Expression {
 	// return clause.Expr{SQL: "DEFAULT VALUES"}
-	// 和gorm v1不一样，gorm v1是 INSERT INTO table_name DEFAULT VALUES;
-	// gorm v2是 INSERT INTO table_name(C1, C2) VALUES(XX, NULL);
+	// 和gorm v1不一样，gorm v1是 INSERT INTO XXXX DEFAULT VALUES;
+	// gorm v2是 INSERT INTO XXXX(C1, C2) VALUES(XX, NULL);
 	return clause.Expr{SQL: "NULL"}
 }
 
@@ -101,7 +102,7 @@ func (d Dialector) Migrator(db *gorm.DB) gorm.Migrator {
 	}
 }
 
-func (d Dialector) BindVarTo(writer clause.Writer, _ *gorm.Statement, _ interface{}) {
+func (d Dialector) BindVarTo(writer clause.Writer, _ *gorm.Statement, _ any) {
 	_ = writer.WriteByte('?')
 }
 
@@ -153,7 +154,7 @@ func (d Dialector) QuoteTo(writer clause.Writer, str string) {
 	_ = writer.WriteByte('"')
 }
 
-func (d Dialector) Explain(sql string, vars ...interface{}) string {
+func (d Dialector) Explain(sql string, vars ...any) string {
 	return logger.ExplainSQL(sql, nil, `'`, vars...)
 }
 
@@ -242,21 +243,23 @@ func (d Dialector) getSchemaStringType(field *schema.Field) string {
 		return "VARCHAR" // 如果未指定长度，缺省为 8188 字节
 	} else if size < 0 || size >= 32768 {
 		return "CLOB" // 长度超过 32767，使用 CLOB（TEXT）
-	} else {
-		// VARCHAR 可以指定一个不超过 32767 的正整数作为字节或字符长度
-		if d.VarcharSizeIsCharLength {
-			return fmt.Sprintf("VARCHAR(%d CHAR)", size) // 字符长度（size * 4）
-		}
-		return fmt.Sprintf("VARCHAR(%d)", size) // 字节长度
 	}
+
+	// VARCHAR 可以指定一个不超过 32767 的正整数作为字节或字符长度
+	if d.VarcharSizeIsCharLength {
+		return fmt.Sprintf("VARCHAR(%d CHAR)", size) // 字符长度（size * 4）
+	}
+	return fmt.Sprintf("VARCHAR(%d)", size) // 字节长度
 }
 
-func (d Dialector) getSchemaTimeType(_ *schema.Field) string {
-	sqlType := "TIMESTAMP WITH TIME ZONE"
+func (d Dialector) getSchemaTimeType(field *schema.Field) string {
+	if field.Precision > 0 {
+		return fmt.Sprintf("TIMESTAMP(%d)", field.Precision)
+	}
+	return "TIMESTAMP"
 	//if field.NotNull || field.PrimaryKey {
 	//	sqlType += " NOT NULL"
 	//}
-	return sqlType
 }
 
 func (d Dialector) getSchemaBytesType(field *schema.Field) string {

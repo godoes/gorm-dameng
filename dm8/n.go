@@ -24,79 +24,81 @@ import (
 )
 
 const (
-	TimeZoneKey              = "timeZone"
-	EnRsCacheKey             = "enRsCache"
-	RsCacheSizeKey           = "rsCacheSize"
-	RsRefreshFreqKey         = "rsRefreshFreq"
-	LoginPrimary             = "loginPrimary"
-	LoginModeKey             = "loginMode"
-	LoginStatusKey           = "loginStatus"
-	LoginDscCtrlKey          = "loginDscCtrl"
-	SwitchTimesKey           = "switchTimes"
-	SwitchIntervalKey        = "switchInterval"
-	EpSelectorKey            = "epSelector"
-	PrimaryKey               = "primaryKey"
-	KeywordsKey              = "keywords"
-	CompressKey              = "compress"
-	CompressIdKey            = "compressId"
-	LoginEncryptKey          = "loginEncrypt"
-	CommunicationEncryptKey  = "communicationEncrypt"
-	DirectKey                = "direct"
-	Dec2DoubleKey            = "dec2double"
-	RwSeparateKey            = "rwSeparate"
-	RwPercentKey             = "rwPercent"
-	RwAutoDistributeKey      = "rwAutoDistribute"
-	CompatibleModeKey        = "compatibleMode"
-	CompatibleOraKey         = "comOra"
-	CipherPathKey            = "cipherPath"
-	DoSwitchKey              = "doSwitch"
-	DriverReconnectKey       = "driverReconnect"
-	ClusterKey               = "cluster"
-	LanguageKey              = "language"
-	DbAliveCheckFreqKey      = "dbAliveCheckFreq"
-	RwStandbyRecoverTimeKey  = "rwStandbyRecoverTime"
-	LogLevelKey              = "logLevel"
-	LogDirKey                = "logDir"
-	LogBufferPoolSizeKey     = "logBufferPoolSize"
-	LogBufferSizeKey         = "logBufferSize"
-	LogFlusherQueueSizeKey   = "logFlusherQueueSize"
-	LogFlushFreqKey          = "logFlushFreq"
-	StatEnableKey            = "statEnable"
-	StatDirKey               = "statDir"
-	StatFlushFreqKey         = "statFlushFreq"
-	StatHighFreqSqlCountKey  = "statHighFreqSqlCount"
-	StatSlowSqlCountKey      = "statSlowSqlCount"
-	StatSqlMaxCountKey       = "statSqlMaxCount"
-	StatSqlRemoveModeKey     = "statSqlRemoveMode"
-	AddressRemapKey          = "addressRemap"
-	UserRemapKey             = "userRemap"
-	ConnectTimeoutKey        = "connectTimeout"
-	LoginCertificateKey      = "loginCertificate"
-	UrlKey                   = "url"
-	HostKey                  = "host"
-	PortKey                  = "port"
-	UserKey                  = "user"
-	PasswordKey              = "password"
-	DialNameKey              = "dialName"
-	RwStandbyKey             = "rwStandby"
-	IsCompressKey            = "isCompress"
-	RwHAKey                  = "rwHA"
-	RwIgnoreSqlKey           = "rwIgnoreSql"
-	AppNameKey               = "appName"
-	OsNameKey                = "osName"
-	MppLocalKey              = "mppLocal"
-	SocketTimeoutKey         = "socketTimeout"
-	SessionTimeoutKey        = "sessionTimeout"
-	ContinueBatchOnErrorKey  = "continueBatchOnError"
-	BatchAllowMaxErrorsKey   = "batchAllowMaxErrors"
-	EscapeProcessKey         = "escapeProcess"
-	AutoCommitKey            = "autoCommit"
-	MaxRowsKey               = "maxRows"
-	RowPrefetchKey           = "rowPrefetch"
-	BufPrefetchKey           = "bufPrefetch"
-	LobModeKey               = "LobMode"
-	StmtPoolSizeKey          = "StmtPoolSize"
-	IgnoreCaseKey            = "ignoreCase"
+	TimeZoneKey             = "timeZone"
+	EnRsCacheKey            = "enRsCache"
+	RsCacheSizeKey          = "rsCacheSize"
+	RsRefreshFreqKey        = "rsRefreshFreq"
+	LoginPrimary            = "loginPrimary"
+	LoginModeKey            = "loginMode"
+	LoginStatusKey          = "loginStatus"
+	LoginDscCtrlKey         = "loginDscCtrl"
+	SwitchTimesKey          = "switchTimes"
+	SwitchIntervalKey       = "switchInterval"
+	EpSelectorKey           = "epSelector"
+	PrimaryKey              = "primaryKey"
+	KeywordsKey             = "keywords"
+	CompressKey             = "compress"
+	CompressIdKey           = "compressId"
+	LoginEncryptKey         = "loginEncrypt"
+	CommunicationEncryptKey = "communicationEncrypt"
+	DirectKey               = "direct"
+	Dec2DoubleKey           = "dec2double"
+	RwSeparateKey           = "rwSeparate"
+	RwPercentKey            = "rwPercent"
+	RwAutoDistributeKey     = "rwAutoDistribute"
+	CompatibleModeKey       = "compatibleMode"
+	CompatibleOraKey        = "comOra"
+	CipherPathKey           = "cipherPath"
+	DoSwitchKey             = "doSwitch"
+	DriverReconnectKey      = "driverReconnect"
+	ClusterKey              = "cluster"
+	LanguageKey             = "language"
+	DbAliveCheckFreqKey     = "dbAliveCheckFreq"
+	RwStandbyRecoverTimeKey = "rwStandbyRecoverTime"
+	LogLevelKey             = "logLevel"
+	LogDirKey               = "logDir"
+	LogBufferPoolSizeKey    = "logBufferPoolSize"
+	LogBufferSizeKey        = "logBufferSize"
+	LogFlusherQueueSizeKey  = "logFlusherQueueSize"
+	LogFlushFreqKey         = "logFlushFreq"
+	StatEnableKey           = "statEnable"
+	StatDirKey              = "statDir"
+	StatFlushFreqKey        = "statFlushFreq"
+	StatHighFreqSqlCountKey = "statHighFreqSqlCount"
+	StatSlowSqlCountKey     = "statSlowSqlCount"
+	StatSqlMaxCountKey      = "statSqlMaxCount"
+	StatSqlRemoveModeKey    = "statSqlRemoveMode"
+	AddressRemapKey         = "addressRemap"
+	UserRemapKey            = "userRemap"
+	ConnectTimeoutKey       = "connectTimeout"
+	LoginCertificateKey     = "loginCertificate"
+	UrlKey                  = "url"
+	HostKey                 = "host"
+	PortKey                 = "port"
+	UserKey                 = "user"
+	PasswordKey             = "password"
+	DialNameKey             = "dialName"
+	RwStandbyKey            = "rwStandby"
+	IsCompressKey           = "isCompress"
+	RwHAKey                 = "rwHA"
+	RwIgnoreSqlKey          = "rwIgnoreSql"
+	AppNameKey              = "appName"
+	OsNameKey               = "osName"
+	MppLocalKey             = "mppLocal"
+	SocketTimeoutKey        = "socketTimeout"
+	SessionTimeoutKey       = "sessionTimeout"
+	ContinueBatchOnErrorKey = "continueBatchOnError"
+	BatchAllowMaxErrorsKey  = "batchAllowMaxErrors"
+	EscapeProcessKey        = "escapeProcess"
+	AutoCommitKey           = "autoCommit"
+	MaxRowsKey              = "maxRows"
+	RowPrefetchKey          = "rowPrefetch"
+	BufPrefetchKey          = "bufPrefetch"
+	LobModeKey              = "LobMode"
+	StmtPoolSizeKey         = "stmtPoolSize"
+	PstmtPoolSizeKey        = "pstmtPoolSize"
+	PstmtPoolValidTimeKey   = "pstmtPoolValidTime"
+
 	AlwayseAllowCommitKey    = "AlwayseAllowCommit"
 	BatchTypeKey             = "batchType"
 	BatchNotOnCallKey        = "batchNotOnCall"
@@ -104,7 +106,8 @@ const (
 	ClobAsStringKey          = "clobAsString"
 	SslCertPathKey           = "sslCertPath"
 	SslKeyPathKey            = "sslKeyPath"
-	SslFilesPathKey          = "sslFilesPath"
+	SslPathKey               = "sslPath"
+	SslPwdKey                = "sslPwd"
 	KerberosLoginConfPathKey = "kerberosLoginConfPath"
 	UKeyNameKey              = "uKeyName"
 	UKeyPinKey               = "uKeyPin"
@@ -114,6 +117,8 @@ const (
 	OsAuthTypeKey            = "osAuthType"
 	SchemaKey                = "schema"
 	CatalogKey               = "catalog"
+	ServerOptionKey          = "serverOption"
+	ClobToBytesKey           = "clobToBytes"
 
 	DO_SWITCH_OFF             int32 = 0
 	DO_SWITCH_WHEN_CONN_ERROR int32 = 1
@@ -166,8 +171,20 @@ const (
 
 	COLUMN_NAME_LOWER_CASE = 2
 
-	compressDef   = Dm_build_91
-	compressIDDef = Dm_build_92
+	RW_SEPARATE_OFF int32 = 0
+
+	RW_SEPARATE_CLIENT int32 = 1
+
+	RW_SEPARATE_EP_GROUP int32 = 2
+
+	RW_SEPARATE_DB int32 = 3
+
+	RW_SEPARATE_DB_APPLY_WAIT int32 = 4
+
+	RW_SEPARATE_USER_DEFINED int32 = 5
+
+	compressDef   = Dm_build_429
+	compressIDDef = Dm_build_430
 
 	charCodeDef = ""
 
@@ -191,7 +208,7 @@ const (
 
 	rwStandbyDef = false
 
-	rwSeparateDef = false
+	rwSeparateDef = RW_SEPARATE_OFF
 
 	rwPercentDef = 25
 
@@ -221,7 +238,7 @@ const (
 
 	sessionTimeoutDef = 0
 
-	osAuthTypeDef = Dm_build_74
+	osAuthTypeDef = Dm_build_412
 
 	continueBatchOnErrorDef = false
 
@@ -231,15 +248,13 @@ const (
 
 	maxRowsDef = 0
 
-	rowPrefetchDef = Dm_build_75
+	rowPrefetchDef = Dm_build_413
 
 	bufPrefetchDef = 0
 
 	lobModeDef = 1
 
 	stmtPoolMaxSizeDef = 15
-
-	ignoreCaseDef = true
 
 	alwayseAllowCommitDef = true
 
@@ -303,7 +318,7 @@ type DmConnector struct {
 
 	rwStandby bool
 
-	rwSeparate bool
+	rwSeparate int32
 
 	rwPercent int32
 
@@ -365,9 +380,11 @@ type DmConnector struct {
 
 	lobMode int
 
-	stmtPoolMaxSize int
+	stmtPoolSize int
 
-	ignoreCase bool
+	pstmtPoolSize int
+
+	pstmtPoolValidTime int64
 
 	alwayseAllowCommit bool
 
@@ -381,7 +398,11 @@ type DmConnector struct {
 
 	sslKeyPath string
 
-	sslFilesPath string
+	sslCaPath string
+
+	sslPath string
+
+	sslPwd string
 
 	kerberosLoginConfPath string
 
@@ -426,6 +447,10 @@ type DmConnector struct {
 	statSqlMaxCount int
 
 	statSqlRemoveMode int
+
+	serverOption []string
+
+	clobToBytes bool
 }
 
 func (c *DmConnector) init() *DmConnector {
@@ -439,7 +464,7 @@ func (c *DmConnector) init() *DmConnector {
 	c.loginStatus = loginStatusDef
 	c.loginDscCtrl = false
 	c.switchTimes = 1
-	c.switchInterval = 1000
+	c.switchInterval = 200
 	c.epSelector = 0
 	c.keyWords = nil
 	c.loginEncrypt = loginEncryptDef
@@ -476,8 +501,10 @@ func (c *DmConnector) init() *DmConnector {
 	c.rowPrefetch = rowPrefetchDef
 	c.bufPrefetch = bufPrefetchDef
 	c.lobMode = lobModeDef
-	c.stmtPoolMaxSize = stmtPoolMaxSizeDef
-	c.ignoreCase = ignoreCaseDef
+	c.stmtPoolSize = stmtPoolMaxSizeDef
+	c.pstmtPoolSize = 0
+	c.pstmtPoolValidTime = 0
+
 	c.alwayseAllowCommit = alwayseAllowCommitDef
 	c.batchType = 1
 	c.batchNotOnCall = false
@@ -520,7 +547,7 @@ func (c *DmConnector) setAttributes(props *Properties) error {
 	c.rwStandby = props.GetBool(RwStandbyKey, c.rwStandby)
 
 	if b := props.GetBool(IsCompressKey, false); b {
-		c.compress = Dm_build_90
+		c.compress = Dm_build_428
 	}
 
 	c.compress = props.GetInt(CompressKey, c.compress, 0, 2)
@@ -540,7 +567,7 @@ func (c *DmConnector) setAttributes(props *Properties) error {
 	c.dec2Double = props.GetBool(Dec2DoubleKey, c.dec2Double)
 	parseLanguage(props.GetString(LanguageKey, ""))
 
-	c.rwSeparate = props.GetBool(RwSeparateKey, c.rwSeparate)
+	c.rwSeparate = int32(props.GetInt(RwSeparateKey, int(c.rwSeparate), 0, 4))
 	c.rwAutoDistribute = props.GetBool(RwAutoDistributeKey, c.rwAutoDistribute)
 	c.rwPercent = int32(props.GetInt(RwPercentKey, int(c.rwPercent), 0, 100))
 	c.rwHA = props.GetBool(RwHAKey, c.rwHA)
@@ -574,22 +601,28 @@ func (c *DmConnector) setAttributes(props *Properties) error {
 	c.autoCommit = props.GetBool(AutoCommitKey, c.autoCommit)
 	c.maxRows = props.GetInt(MaxRowsKey, c.maxRows, 0, int(INT32_MAX))
 	c.rowPrefetch = props.GetInt(RowPrefetchKey, c.rowPrefetch, 0, int(INT32_MAX))
-	c.bufPrefetch = props.GetInt(BufPrefetchKey, c.bufPrefetch, int(Dm_build_76), int(Dm_build_77))
+	c.bufPrefetch = props.GetInt(BufPrefetchKey, c.bufPrefetch, int(Dm_build_414), int(Dm_build_415))
 	c.lobMode = props.GetInt(LobModeKey, c.lobMode, 1, 2)
-	c.stmtPoolMaxSize = props.GetInt(StmtPoolSizeKey, c.stmtPoolMaxSize, 0, int(INT32_MAX))
-	c.ignoreCase = props.GetBool(IgnoreCaseKey, c.ignoreCase)
+	c.stmtPoolSize = props.GetInt(StmtPoolSizeKey, c.stmtPoolSize, 0, int(INT32_MAX))
+	c.pstmtPoolSize = props.GetInt(PstmtPoolSizeKey, c.pstmtPoolSize, 0, int(INT32_MAX))
+	c.pstmtPoolValidTime = int64(props.GetInt(PstmtPoolValidTimeKey, int(c.pstmtPoolValidTime), 0, int(INT32_MAX)))
+
 	c.alwayseAllowCommit = props.GetBool(AlwayseAllowCommitKey, c.alwayseAllowCommit)
 	c.batchType = props.GetInt(BatchTypeKey, c.batchType, 1, 2)
 	c.batchNotOnCall = props.GetBool(BatchNotOnCallKey, c.batchNotOnCall)
 	c.isBdtaRS = props.GetBool(IsBdtaRSKey, c.isBdtaRS)
-	c.sslFilesPath = props.GetTrimString(SslFilesPathKey, c.sslFilesPath)
+	c.sslPath = props.GetTrimString(SslPathKey, c.sslPath)
+	c.sslPwd = props.GetTrimString(SslPwdKey, c.sslPwd)
 	c.sslCertPath = props.GetTrimString(SslCertPathKey, c.sslCertPath)
-	if c.sslCertPath == "" && c.sslFilesPath != "" {
-		c.sslCertPath = filepath.Join(c.sslFilesPath, "client-cert.pem")
+	if c.sslCertPath == "" && c.sslPath != "" {
+		c.sslCertPath = filepath.Join(c.sslPath, "client-cert.pem")
 	}
 	c.sslKeyPath = props.GetTrimString(SslKeyPathKey, c.sslKeyPath)
-	if c.sslKeyPath == "" && c.sslFilesPath != "" {
-		c.sslKeyPath = filepath.Join(c.sslKeyPath, "client-key.pem")
+	if c.sslKeyPath == "" && c.sslPath != "" {
+		c.sslKeyPath = filepath.Join(c.sslPath, "client-key.pem")
+	}
+	if c.sslPath != "" {
+		c.sslCaPath = filepath.Join(c.sslPath, "ca-cert.pem")
 	}
 
 	c.kerberosLoginConfPath = props.GetTrimString(KerberosLoginConfPathKey, c.kerberosLoginConfPath)
@@ -637,33 +670,51 @@ func (c *DmConnector) setAttributes(props *Properties) error {
 	c.statSqlMaxCount = props.GetInt(StatSqlMaxCountKey, StatSqlMaxCountDef, 0, 100000)
 	StatSqlMaxCount = c.statSqlMaxCount
 	c.parseStatSqlRemoveMode(props)
+
+	c.parseServerOption(props)
+	c.clobToBytes = props.GetBool(ClobToBytesKey, ClobToBytesDef)
 	return nil
+}
+
+func (c *DmConnector) parseServerOption(props *Properties) {
+	value := props.GetString(ServerOptionKey, "")
+	if len(value) == 0 {
+		return
+	}
+
+	if strings.HasPrefix(value, "{") && strings.HasSuffix(value, "}") {
+
+		value = strings.TrimPrefix(value, "{")
+		value = strings.TrimSuffix(value, "}")
+	}
+
+	c.serverOption = strings.Split(value, ",")
 }
 
 func (c *DmConnector) parseOsAuthType(props *Properties) error {
 	value := props.GetString(OsAuthTypeKey, "")
 	if value != "" && !util.StringUtil.IsDigit(value) {
 		if util.StringUtil.EqualsIgnoreCase(value, "ON") {
-			c.osAuthType = Dm_build_74
+			c.osAuthType = Dm_build_412
 		} else if util.StringUtil.EqualsIgnoreCase(value, "SYSDBA") {
-			c.osAuthType = Dm_build_70
+			c.osAuthType = Dm_build_408
 		} else if util.StringUtil.EqualsIgnoreCase(value, "SYSAUDITOR") {
-			c.osAuthType = Dm_build_72
+			c.osAuthType = Dm_build_410
 		} else if util.StringUtil.EqualsIgnoreCase(value, "SYSSSO") {
-			c.osAuthType = Dm_build_71
+			c.osAuthType = Dm_build_409
 		} else if util.StringUtil.EqualsIgnoreCase(value, "AUTO") {
-			c.osAuthType = Dm_build_73
+			c.osAuthType = Dm_build_411
 		} else if util.StringUtil.EqualsIgnoreCase(value, "OFF") {
-			c.osAuthType = Dm_build_69
+			c.osAuthType = Dm_build_407
 		}
 	} else {
 		c.osAuthType = byte(props.GetInt(OsAuthTypeKey, int(c.osAuthType), 0, 4))
 	}
-	if c.user == "" && c.osAuthType == Dm_build_69 {
+	if c.user == "" && c.osAuthType == Dm_build_407 {
 		c.user = "SYSDBA"
-	} else if c.osAuthType != Dm_build_69 && c.user != "" {
+	} else if c.osAuthType != Dm_build_407 && c.user != "" {
 		return ECGO_OSAUTH_ERROR.throw()
-	} else if c.osAuthType != Dm_build_69 {
+	} else if c.osAuthType != Dm_build_407 {
 		c.user = os.Getenv("user")
 		c.password = ""
 	}
@@ -711,11 +762,11 @@ func (c *DmConnector) parseCluster(props *Properties) {
 	}
 }
 
-func (c *DmConnector) parseDSN(dsn string) (*Properties, string, error) {
+func (c *DmConnector) parseDSN(dsn string) (*Properties, string, string, error) {
 	var dsnProps = NewProperties()
 
 	if strings.Index(dsn, "dm://") != 0 {
-		return nil, "", DSN_INVALID_SCHEMA
+		return nil, "", "", DSN_INVALID_SCHEMA
 	}
 	dsn = dsn[5:]
 
@@ -736,7 +787,7 @@ func (c *DmConnector) parseDSN(dsn string) (*Properties, string, error) {
 	hostString := urlString
 	atIndex := strings.LastIndex(urlString, "@")
 	if atIndex == -1 {
-		return nil, "", DSN_INVALID_FORMAT
+		return nil, "", "", DSN_INVALID_FORMAT
 	} else {
 		var userString = urlString[:atIndex]
 		hostString = urlString[atIndex+1:]
@@ -746,7 +797,10 @@ func (c *DmConnector) parseDSN(dsn string) (*Properties, string, error) {
 			c.password = kv[1]
 		}
 	}
-	return dsnProps, hostString, nil
+	if catalogIndex := strings.LastIndex(hostString, "/"); catalogIndex > 0 {
+		return dsnProps, hostString[0:catalogIndex], hostString[catalogIndex+1:], nil
+	}
+	return dsnProps, hostString, "", nil
 
 }
 
@@ -778,7 +832,7 @@ func (c *DmConnector) BuildDSN() string {
 		//	buf.WriteString("&timeout=")
 		//} else {
 		buf.WriteString("?timeout=")
-		//	hasParam = true
+		//hasParam = true
 		//}
 		buf.WriteString(strconv.Itoa(c.connectTimeout))
 	}
@@ -786,7 +840,7 @@ func (c *DmConnector) BuildDSN() string {
 }
 
 func (c *DmConnector) mergeConfigs(dsn string) error {
-	props, host, err := c.parseDSN(dsn)
+	props, host, catalog, err := c.parseDSN(dsn)
 	if err != nil {
 		return err
 	}
@@ -839,6 +893,10 @@ func (c *DmConnector) mergeConfigs(dsn string) error {
 			c.port = int32(tmpPort)
 		}
 
+		if len(catalog) > 0 {
+			c.schema = catalog
+		}
+
 		c.group = newEPGroup(c.host+":"+strconv.Itoa(int(c.port)), []*ep{newEP(c.host, c.port)})
 	}
 
@@ -846,11 +904,12 @@ func (c *DmConnector) mergeConfigs(dsn string) error {
 
 	props.SetDiffProperties(GlobalProperties)
 
-	if props.GetBool(RwSeparateKey, false) {
+	if c.rwSeparate = int32(props.GetInt(RwSeparateKey, 0, 0, 5)); c.rwSeparate > RW_SEPARATE_OFF {
 		props.SetIfNotExist(LoginModeKey, strconv.Itoa(int(LOGIN_MODE_PRIMARY_ONLY)))
 		props.SetIfNotExist(LoginStatusKey, strconv.Itoa(int(SERVER_STATUS_OPEN)))
 
 		props.SetIfNotExist(DoSwitchKey, "true")
+
 	}
 
 	if err = c.setAttributes(props); err != nil {
@@ -910,7 +969,7 @@ func (c *DmConnector) connectSingle(ctx context.Context) (*DmConnection, error) 
 	dc.objId = -1
 	dc.init()
 
-	dc.Access, err = dm_build_1357(ctx, dc)
+	dc.Access, err = dm_build_13(ctx, dc)
 	if err != nil {
 		return nil, err
 	}
@@ -921,7 +980,7 @@ func (c *DmConnector) connectSingle(ctx context.Context) (*DmConnection, error) 
 	}
 	defer dc.finish()
 
-	if err = dc.Access.dm_build_1402(); err != nil {
+	if err = dc.Access.dm_build_50(); err != nil {
 
 		if !dc.closed.IsSet() {
 			close(dc.closech)
@@ -934,8 +993,10 @@ func (c *DmConnector) connectSingle(ctx context.Context) (*DmConnection, error) 
 	}
 
 	if c.schema != "" {
-		_, err = dc.exec("set schema "+c.schema, nil)
+		_, err = dc.exec("set schema \""+util.StringUtil.ProcessDoubleQuoteOfName(c.schema)+"\"", nil)
 		if err != nil {
+
+			dc.cleanup()
 			return nil, err
 		}
 	}

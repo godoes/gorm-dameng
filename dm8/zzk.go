@@ -228,21 +228,28 @@ func (dc *DmConnection) execOpt(sql string, optParamList []OptParameter, serverE
 		case parser.DOUBLE:
 			{
 				nsql.WriteString("?")
-				f, err := strconv.ParseFloat(lval.Value, 64)
-				if err != nil {
-					return sql, nil, err
-				}
 
-				optParamList = append(optParamList, newOptParameter(G2DB.toFloat64(f), DOUBLE, DOUBLE_PREC))
+				decimalBytes, err := G2DB.toDecimal(lval.Value)
+				if err == nil {
+					optParamList = append(optParamList, newOptParameter(decimalBytes, DECIMAL, 0))
+				} else {
+
+					f, err := strconv.ParseFloat(lval.Value, 64)
+					if err != nil {
+						return sql, nil, err
+					}
+
+					optParamList = append(optParamList, newOptParameter(G2DB.toFloat64(f), DOUBLE, DOUBLE_PREC))
+				}
 			}
 		case parser.DECIMAL:
 			{
 				nsql.WriteString("?")
-				dBytes, err := G2DB.toDecimal(lval.Value)
+				bytes, err := G2DB.toDecimal(lval.Value)
 				if err != nil {
 					return sql, nil, err
 				}
-				optParamList = append(optParamList, newOptParameter(dBytes, DECIMAL, 0))
+				optParamList = append(optParamList, newOptParameter(bytes, DECIMAL, 0))
 			}
 		case parser.STRING:
 			{
@@ -256,7 +263,7 @@ func (dc *DmConnection) execOpt(sql string, optParamList []OptParameter, serverE
 					if backSlashFlag {
 						lval.Value = util.StringUtil.Translate(lval.Value)
 					}
-					optParamList = append(optParamList, newOptParameter(Dm_build_650.Dm_build_866(lval.Value, serverEncoding, dc), VARCHAR, VARCHAR_PREC))
+					optParamList = append(optParamList, newOptParameter(Dm_build_998.Dm_build_1214(lval.Value, serverEncoding, dc), VARCHAR, VARCHAR_PREC))
 				}
 			}
 		case parser.HEX_INT:

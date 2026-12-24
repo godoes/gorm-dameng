@@ -305,7 +305,7 @@ func (innerRows *innerRows) HasNextResultSet() bool {
 		return innerRows.nextExecInfo.hasResultSet
 	}
 
-	innerRows.nextExecInfo, err = innerRows.dmStmt.dmConn.Access.Dm_build_1474(innerRows.dmStmt, 0)
+	innerRows.nextExecInfo, err = innerRows.dmStmt.dmConn.Access.Dm_build_122(innerRows.dmStmt, 0)
 	if err != nil {
 		return false
 	}
@@ -333,6 +333,7 @@ func (innerRows *innerRows) NextResultSet() error {
 	}
 
 	innerRows.next.dmRows = innerRows.dmRows
+	innerRows.dmRows.CurrentRows.closed = true
 	innerRows.dmRows.CurrentRows = innerRows.next
 	return nil
 }
@@ -464,7 +465,7 @@ func (innerRows *innerRows) checkIndex(index int) *column {
 }
 
 func (innerRows *innerRows) fetchData(startPos int64) bool {
-	execInfo, err := innerRows.dmStmt.dmConn.Access.Dm_build_1481(innerRows, startPos)
+	execInfo, err := innerRows.dmStmt.dmConn.Access.Dm_build_129(innerRows, startPos)
 	if err != nil {
 		return false
 	}
@@ -486,7 +487,7 @@ func (innerRows *innerRows) getRowData(dest []driver.Value) (err error) {
 		if i <= len(dest)-1 {
 			if column.colType == CURSOR {
 				var tmpExecInfo *execRetInfo
-				tmpExecInfo, err = innerRows.dmStmt.dmConn.Access.Dm_build_1474(innerRows.dmStmt, 1)
+				tmpExecInfo, err = innerRows.dmStmt.dmConn.Access.Dm_build_122(innerRows.dmStmt, 1)
 				if err != nil {
 					return err
 				}

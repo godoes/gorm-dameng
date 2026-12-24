@@ -641,11 +641,11 @@ func (s *sqlStat) addUpdateCount(delta int64) {
 	}
 
 	for {
-		max := atomic.LoadInt64(&s.UpdateCountMax)
-		if delta <= max {
+		countMax := atomic.LoadInt64(&s.UpdateCountMax)
+		if delta <= countMax {
 			break
 		}
-		if atomic.CompareAndSwapInt64(&s.UpdateCountMax, max, delta) {
+		if atomic.CompareAndSwapInt64(&s.UpdateCountMax, countMax, delta) {
 			break
 		}
 	}
@@ -692,11 +692,11 @@ func (s *sqlStat) addInputStreamOpenCount(count int64) {
 func (s *sqlStat) addFetchRowCount(delta int64) {
 	atomic.AddInt64(&s.FetchRowCount, delta)
 	for {
-		max := atomic.LoadInt64(&s.FetchRowCountMax)
-		if delta <= max {
+		countMax := atomic.LoadInt64(&s.FetchRowCountMax)
+		if delta <= countMax {
 			break
 		}
-		if atomic.CompareAndSwapInt64(&s.FetchRowCountMax, max, delta) {
+		if atomic.CompareAndSwapInt64(&s.FetchRowCountMax, countMax, delta) {
 			break
 		}
 	}
@@ -742,9 +742,9 @@ func (s *sqlStat) incrementRunningCount() {
 	val := atomic.AddInt64(&s.RunningCount, 1)
 
 	for {
-		max := atomic.LoadInt64(&s.ConcurrentMax)
-		if val > max {
-			if atomic.CompareAndSwapInt64(&s.ConcurrentMax, max, val) {
+		concurrentMax := atomic.LoadInt64(&s.ConcurrentMax)
+		if val > concurrentMax {
+			if atomic.CompareAndSwapInt64(&s.ConcurrentMax, concurrentMax, val) {
 				break
 			} else {
 				continue
@@ -2036,7 +2036,7 @@ type statFlusher struct {
 	flushFreq  int
 	filePath   string
 	filePrefix string
-	buffer     *Dm_build_931
+	buffer     *Dm_build_1279
 }
 
 func newStatFlusher() *statFlusher {
@@ -2047,7 +2047,7 @@ func newStatFlusher() *statFlusher {
 	sf.flushFreq = StatFlushFreq
 	sf.filePath = StatDir
 	sf.filePrefix = "dm_go_stat"
-	sf.buffer = Dm_build_935()
+	sf.buffer = Dm_build_1283()
 	return sf
 }
 
@@ -2109,25 +2109,25 @@ func (sf *statFlusher) writeAndFlush(logs []string, startOff int, l int) {
 	for i := startOff; i < startOff+l; i++ {
 		bytes = []byte(logs[i] + util.StringUtil.LineSeparator())
 
-		sf.buffer.Dm_build_957(bytes, 0, len(bytes))
+		sf.buffer.Dm_build_1305(bytes, 0, len(bytes))
 
-		if sf.buffer.Dm_build_936() >= FLUSH_SIZE {
+		if sf.buffer.Dm_build_1284() >= FLUSH_SIZE {
 			sf.doFlush(sf.buffer)
 		}
 	}
 
-	if sf.buffer.Dm_build_936() > 0 {
+	if sf.buffer.Dm_build_1284() > 0 {
 		sf.doFlush(sf.buffer)
 	}
 }
 
-func (sf *statFlusher) doFlush(buffer *Dm_build_931) {
+func (sf *statFlusher) doFlush(buffer *Dm_build_1279) {
 	if sf.needCreateNewFile() {
 		sf.closeCurrentFile()
 		sf.logFile = sf.createNewFile()
 	}
 	if sf.logFile != nil {
-		buffer.Dm_build_951(sf.logFile, buffer.Dm_build_936())
+		buffer.Dm_build_1299(sf.logFile, buffer.Dm_build_1284())
 	}
 }
 func (sf *statFlusher) closeCurrentFile() {

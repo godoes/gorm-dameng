@@ -29,7 +29,7 @@ type Migrator struct {
 //
 //	// 迁移并设置多个表注释
 //	db.Set("gorm:table_comments", []string{"用户信息表", "公司信息表"}).AutoMigrate(&User{}, &Company{})
-func (m Migrator) AutoMigrate(dst ...interface{}) error {
+func (m Migrator) AutoMigrate(dst ...any) error {
 	if err := m.Migrator.AutoMigrate(dst...); err != nil {
 		return err
 	}
@@ -81,7 +81,7 @@ func (m Migrator) GetTypeAliases(databaseTypeName string) []string {
 	return m.Migrator.GetTypeAliases(databaseTypeName)
 }
 
-func (m Migrator) CreateTable(values ...interface{}) error {
+func (m Migrator) CreateTable(values ...any) error {
 	// 将`gorm:"default:true"`转为`gorm:"default:1"`
 	for _, value := range values {
 		if err := m.RunWithValue(value, func(stmt *gorm.Statement) error {
@@ -124,7 +124,7 @@ func (m Migrator) CreateTable(values ...interface{}) error {
 	return nil
 }
 
-func (m Migrator) DropTable(values ...interface{}) error {
+func (m Migrator) DropTable(values ...any) error {
 	values = m.ReorderModels(values, false)
 	for i := len(values) - 1; i >= 0; i-- {
 		tx := m.DB.Session(&gorm.Session{})
@@ -137,7 +137,7 @@ func (m Migrator) DropTable(values ...interface{}) error {
 	return nil
 }
 
-func (m Migrator) HasTable(value interface{}) bool {
+func (m Migrator) HasTable(value any) bool {
 	tableSql := `SELECT /*+ MAX_OPT_N_TABLES(5) */ COUNT(TABS.NAME) FROM
 (SELECT ID, PID FROM SYS.SYSOBJECTS WHERE TYPE$ = 'SCH' AND NAME = ?) SCHEMAS,
 (SELECT ID, SCHID, NAME FROM SYS.SYSOBJECTS WHERE
@@ -153,7 +153,7 @@ WHERE TABS.SCHID = SCHEMAS.ID AND SF_CHECK_PRIV_OPT(UID(), CURRENT_USERTYPE(), T
 	return count > 0
 }
 
-func (m Migrator) RenameTable(oldName, newName interface{}) error {
+func (m Migrator) RenameTable(oldName, newName any) error {
 	// super
 	return m.Migrator.RenameTable(oldName, newName)
 }
@@ -170,7 +170,7 @@ WHERE TABS.SCHID = SCHEMAS.ID AND SF_CHECK_PRIV_OPT(UID(), CURRENT_USERTYPE(), T
 	return
 }
 
-func (m Migrator) AddColumn(dst interface{}, field string) error {
+func (m Migrator) AddColumn(dst any, field string) error {
 	// super
 	if err := m.Migrator.AddColumn(dst, field); err != nil {
 		return err
@@ -189,17 +189,17 @@ func (m Migrator) AddColumn(dst interface{}, field string) error {
 	})
 }
 
-func (m Migrator) DropColumn(dst interface{}, field string) error {
+func (m Migrator) DropColumn(dst any, field string) error {
 	// super
 	return m.Migrator.DropColumn(dst, field)
 }
 
-func (m Migrator) AlterColumn(value interface{}, field string) error {
+func (m Migrator) AlterColumn(value any, field string) error {
 	return m.alterColumn(value, field, false)
 }
 
 // containsUnique: 原本是否就有UNIQUE字段
-func (m Migrator) alterColumn(value interface{}, field string, containsUnique bool) error {
+func (m Migrator) alterColumn(value any, field string, containsUnique bool) error {
 	return m.RunWithValue(value, func(stmt *gorm.Statement) error {
 		if field := stmt.Schema.LookUpField(field); field != nil {
 			typeof := m.FullDataTypeOf(field)
@@ -220,6 +220,7 @@ func (m Migrator) alterColumn(value interface{}, field string, containsUnique bo
 			if err := m.alterColumnComment(stmt, field); err != nil {
 				return err
 			}
+
 			return nil
 		}
 		return fmt.Errorf("failed to look up field with name: %s", field)
@@ -257,7 +258,7 @@ func (m Migrator) alterColumnComment(stmt *gorm.Statement, field *schema.Field) 
 	return nil
 }
 
-func (m Migrator) MigrateColumn(value interface{}, field *schema.Field, columnType gorm.ColumnType) error {
+func (m Migrator) MigrateColumn(dst any, field *schema.Field, columnType gorm.ColumnType) error {
 	// super
 	// return m.Migrator.MigrateColumn(dst, field, columnType)
 	// bug629968 不再使用父类默认的MigrateColumn函数，主要修改：
@@ -367,12 +368,12 @@ func (m Migrator) MigrateColumn(value interface{}, field *schema.Field, columnTy
 	}
 
 	if alterColumn && !field.IgnoreMigration {
-		if err := m.DB.Migrator().(Migrator).alterColumn(value, field.DBName, containsUnique); err != nil {
+		if err := m.DB.Migrator().(Migrator).alterColumn(dst, field.DBName, containsUnique); err != nil {
 			return err
 		}
 	}
 
-	return m.RunWithValue(value, func(stmt *gorm.Statement) error {
+	return m.RunWithValue(dst, func(stmt *gorm.Statement) error {
 		description := m.GetColumnComment(stmt, field.DBName)
 		if field.Comment != description {
 			if e := m.alterColumnComment(stmt, field); e != nil {
@@ -383,7 +384,7 @@ func (m Migrator) MigrateColumn(value interface{}, field *schema.Field, columnTy
 	})
 }
 
-func (m Migrator) HasColumn(value interface{}, field string) bool {
+func (m Migrator) HasColumn(value any, field string) bool {
 	columnSql := `SELECT /*+ MAX_OPT_N_TABLES(5) */ COUNT(DISTINCT COLS.NAME) FROM
 (SELECT ID FROM SYS.SYSOBJECTS WHERE TYPE$ = 'SCH' AND NAME = ?) SCHS,
 (SELECT ID, SCHID FROM SYS.SYSOBJECTS WHERE TYPE$ = 'SCHOBJ' AND SUBTYPE$ IN ('UTAB', 'STAB', 'VIEW') AND NAME = ?) TABS,
@@ -397,25 +398,23 @@ WHERE TABS.ID = COLS.ID AND SCHS.ID = TABS.SCHID;`
 	return count > 0
 }
 
-func (m Migrator) RenameColumn(value interface{}, oldName, newName string) error {
+func (m Migrator) RenameColumn(value any, oldName, newName string) error {
 	// super
 	return m.Migrator.RenameColumn(value, oldName, newName)
 }
 
-func (m Migrator) ColumnTypes(dst interface{}) ([]gorm.ColumnType, error) {
+func (m Migrator) ColumnTypes(dst any) ([]gorm.ColumnType, error) {
 	columnTypes := make([]gorm.ColumnType, 0)
 	execErr := m.RunWithValue(dst, func(stmt *gorm.Statement) error {
 		var (
 			currentDatabase = m.CurrentDatabase()
 			table           = stmt.Table
-
-			columnTypeSQL = `SELECT /*+ MAX_OPT_N_TABLES(5) */ COLS.NAME, COLS.DEFVAL, COMS.COMMENTS FROM
+			columnTypeSQL   = `SELECT /*+ MAX_OPT_N_TABLES(5) */ COLS.NAME, COLS.DEFVAL, COMS.COMMENTS FROM
 (SELECT ID FROM SYS.SYSOBJECTS WHERE TYPE$ = 'SCH' AND NAME = ?) SCHS,
 (SELECT ID, SCHID FROM SYS.SYSOBJECTS WHERE TYPE$ = 'SCHOBJ' AND SUBTYPE$ IN ('UTAB', 'STAB', 'VIEW') AND NAME = ?) TABS,
 (SELECT SCHEMA_NAME, TABLE_NAME, COLUMN_NAME, COMMENTS FROM SYS.ALL_COL_COMMENTS WHERE SCHEMA_NAME = ? AND TABLE_NAME = ?) COMS,
 SYS.SYSCOLUMNS COLS
 WHERE TABS.ID=COLS.ID AND SCHS.ID = TABS.SCHID AND COMS.COLUMN_NAME = COLS.NAME`
-			columnTypeValues = []interface{}{currentDatabase, table, currentDatabase, table}
 
 			columnConsSQL = `SELECT /*+ MAX_OPT_N_TABLES(5) */ COLS.NAME, LNNVL(CONS.TYPE$!='P'), LNNVL(CONS.TYPE$!='U') FROM
 (SELECT ID FROM SYS.SYSOBJECTS WHERE TYPE$ = 'SCH' AND NAME = ?) SCHS,
@@ -439,7 +438,7 @@ WHERE SCHS.ID=TABS.SCHID AND TABS.ID=COLS.ID AND COLS.ID=CONS.TABLEID and CONS.I
 		}
 
 		// 约束
-		cons, consErr := m.DB.Table(table).Raw(columnConsSQL, currentDatabase, table).Rows()
+		cons, consErr := m.DB.Table(table).Raw(columnConsSQL, currentDatabase, table, currentDatabase, table).Rows()
 		if consErr != nil {
 			return consErr
 		}
@@ -463,7 +462,7 @@ WHERE SCHS.ID=TABS.SCHID AND TABS.ID=COLS.ID AND COLS.ID=CONS.TABLEID and CONS.I
 		}
 
 		// 列信息
-		columns, rowErr := m.DB.Table(table).Raw(columnTypeSQL, columnTypeValues...).Rows()
+		columns, rowErr := m.DB.Table(table).Raw(columnTypeSQL, currentDatabase, table, currentDatabase, table).Rows()
 		if rowErr != nil {
 			return rowErr
 		}
@@ -474,7 +473,7 @@ WHERE SCHS.ID=TABS.SCHID AND TABS.ID=COLS.ID AND COLS.ID=CONS.TABLEID and CONS.I
 		for columns.Next() {
 			var (
 				column migrator.ColumnType
-				values = []interface{}{
+				values = []any{
 					&column.NameValue, &column.DefaultValueValue, &column.CommentValue,
 				}
 			)
@@ -529,17 +528,17 @@ func (m Migrator) DropView(name string) error {
 	return m.Migrator.DropView(name)
 }
 
-func (m Migrator) CreateConstraint(dst interface{}, name string) error {
+func (m Migrator) CreateConstraint(dst any, name string) error {
 	// super
 	return m.Migrator.CreateConstraint(dst, name)
 }
 
-func (m Migrator) DropConstraint(value interface{}, name string) error {
+func (m Migrator) DropConstraint(value any, name string) error {
 	// super
 	return m.Migrator.DropConstraint(value, name)
 }
 
-func (m Migrator) HasConstraint(value interface{}, name string) bool {
+func (m Migrator) HasConstraint(value any, name string) bool {
 	conSql := `select count(CON_OBJ.NAME) from
 (select ID from SYSOBJECTS where TYPE$='SCH' and NAME = ?) SCH_OBJ, 
 (select ID, SCHID from SYSOBJECTS where TYPE$='SCHOBJ' and SUBTYPE$ like '_TAB') TAB_OBJ, 
@@ -562,12 +561,12 @@ where CON_OBJ.ID=CONS.ID and TAB_OBJ.ID=CONS.TABLEID and TAB_OBJ.SCHID=SCH_OBJ.I
 	return count > 0
 }
 
-func (m Migrator) CreateIndex(dst interface{}, name string) error {
+func (m Migrator) CreateIndex(dst any, name string) error {
 	// super
 	return m.Migrator.CreateIndex(dst, name)
 }
 
-func (m Migrator) DropIndex(value interface{}, name string) error {
+func (m Migrator) DropIndex(value any, name string) error {
 	return m.RunWithValue(value, func(stmt *gorm.Statement) error {
 		if idx := stmt.Schema.LookIndex(name); idx != nil {
 			name = idx.Name
@@ -577,7 +576,7 @@ func (m Migrator) DropIndex(value interface{}, name string) error {
 	})
 }
 
-func (m Migrator) HasIndex(value interface{}, name string) bool {
+func (m Migrator) HasIndex(value any, name string) bool {
 	indexSql := `WITH USERS(ID) AS (SELECT ID FROM SYS.SYSOBJECTS WHERE TYPE$ = 'SCH' AND NAME = ?),
 TAB(ID,SCHID) AS (SELECT ID, SCHID FROM SYS.SYSOBJECTS WHERE TYPE$ = 'SCHOBJ' AND SUBTYPE$ = 'UTAB' AND NAME = ?)
 SELECT COUNT(DISTINCT INDEX_NAME) FROM (
@@ -598,7 +597,7 @@ WHERE TAB.ID = COLS.ID AND TAB.ID = OBJ_INDS.TABLEID AND COLS.COLID = OBJ_INDS.C
 	return count > 0
 }
 
-func (m Migrator) RenameIndex(value interface{}, oldName, newName string) error {
+func (m Migrator) RenameIndex(value any, oldName, newName string) error {
 	return m.RunWithValue(value, func(stmt *gorm.Statement) error {
 		return m.DB.Exec(
 			"ALTER INDEX ? RENAME TO ?",
@@ -607,7 +606,7 @@ func (m Migrator) RenameIndex(value interface{}, oldName, newName string) error 
 	})
 }
 
-func (m Migrator) GetIndexes(value interface{}) ([]gorm.Index, error) {
+func (m Migrator) GetIndexes(value any) ([]gorm.Index, error) {
 	indexSql := `WITH USERS(ID) AS (SELECT ID FROM SYS.SYSOBJECTS WHERE TYPE$ = 'SCH' AND NAME = ?),
 TAB(ID,SCHID,NAME) AS (SELECT ID, SCHID, NAME FROM SYS.SYSOBJECTS WHERE TYPE$ = 'SCHOBJ' AND SUBTYPE$ = 'UTAB' AND NAME = ?)
 SELECT /*+ MAX_OPT_N_TABLES(5) */ TAB.NAME AS TABLE_NAME, COLS.NAME AS COLUMN_NAME,

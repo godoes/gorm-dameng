@@ -99,7 +99,7 @@ func dmdtDecodeFast(value []byte) []int {
 
 	if dtype == DATE {
 
-		dt[OFFSET_YEAR] = int(Dm_build_650.Dm_build_747(value, 0)) & 0x7FFF
+		dt[OFFSET_YEAR] = int(Dm_build_998.Dm_build_1095(value, 0)) & 0x7FFF
 		if dt[OFFSET_YEAR] > 9999 {
 			dt[OFFSET_YEAR] = int(int16(dt[OFFSET_YEAR] | 0x8000))
 		}
@@ -119,10 +119,10 @@ func dmdtDecodeFast(value []byte) []int {
 		dt[OFFSET_SECOND] = ((int(value[1]) >> 3) & 0x1f) + ((int(value[2]) & 0x01) << 5)
 		dt[OFFSET_NANOSECOND] = ((int(value[2]) >> 1) & 0x7f) + ((int(value[3]) & 0x00ff) << 7) + ((int(value[4]) & 0x1F) << 15)
 		dt[OFFSET_NANOSECOND] *= 1000
-		dt[OFFSET_TIMEZONE] = int(Dm_build_650.Dm_build_747(value, 5))
+		dt[OFFSET_TIMEZONE] = int(Dm_build_998.Dm_build_1095(value, 5))
 	} else if dtype == DATETIME {
 
-		dt[OFFSET_YEAR] = int(Dm_build_650.Dm_build_747(value, 0)) & 0x7FFF
+		dt[OFFSET_YEAR] = int(Dm_build_998.Dm_build_1095(value, 0)) & 0x7FFF
 		if dt[OFFSET_YEAR] > 9999 {
 			dt[OFFSET_YEAR] = int(int16(dt[OFFSET_YEAR] | 0x8000))
 		}
@@ -131,7 +131,7 @@ func dmdtDecodeFast(value []byte) []int {
 
 		dt[OFFSET_DAY] = ((int(value[2]) & 0xF8) >> 3) & 0x1f
 
-		dt[OFFSET_HOUR] = int(value[3]) & 0x1F
+		dt[OFFSET_HOUR] = (int(value[3]) & 0x1F)
 
 		dt[OFFSET_MINUTE] = ((int(value[3]) >> 5) & 0x07) + ((int(value[4]) & 0x07) << 3)
 
@@ -141,7 +141,7 @@ func dmdtDecodeFast(value []byte) []int {
 		dt[OFFSET_NANOSECOND] *= 1000
 	} else if dtype == DATETIME_TZ {
 
-		dt[OFFSET_YEAR] = int(Dm_build_650.Dm_build_747(value, 0)) & 0x7FFF
+		dt[OFFSET_YEAR] = int(Dm_build_998.Dm_build_1095(value, 0)) & 0x7FFF
 		if dt[OFFSET_YEAR] > 9999 {
 			dt[OFFSET_YEAR] = int(int16(dt[OFFSET_YEAR] | 0x8000))
 		}
@@ -150,7 +150,7 @@ func dmdtDecodeFast(value []byte) []int {
 
 		dt[OFFSET_DAY] = ((int(value[2]) & 0xF8) >> 3) & 0x1f
 
-		dt[OFFSET_HOUR] = int(value[3]) & 0x1F
+		dt[OFFSET_HOUR] = (int(value[3]) & 0x1F)
 
 		dt[OFFSET_MINUTE] = ((int(value[3]) >> 5) & 0x07) + ((int(value[4]) & 0x07) << 3)
 
@@ -159,10 +159,10 @@ func dmdtDecodeFast(value []byte) []int {
 		dt[OFFSET_NANOSECOND] = ((int(value[5]) >> 1) & 0x7f) + ((int(value[6]) & 0x00ff) << 7) + ((int(value[7]) & 0x1F) << 15)
 		dt[OFFSET_NANOSECOND] *= 1000
 
-		dt[OFFSET_TIMEZONE] = int(Dm_build_650.Dm_build_747(value, len(value)-2))
+		dt[OFFSET_TIMEZONE] = int(Dm_build_998.Dm_build_1095(value, len(value)-2))
 	} else if dtype == DATETIME2 {
 
-		dt[OFFSET_YEAR] = int(Dm_build_650.Dm_build_747(value, 0)) & 0x7FFF
+		dt[OFFSET_YEAR] = int(Dm_build_998.Dm_build_1095(value, 0)) & 0x7FFF
 		if dt[OFFSET_YEAR] > 9999 {
 			dt[OFFSET_YEAR] = int(int16(dt[OFFSET_YEAR] | 0x8000))
 		}
@@ -171,7 +171,7 @@ func dmdtDecodeFast(value []byte) []int {
 
 		dt[OFFSET_DAY] = ((int(value[2]) & 0xF8) >> 3) & 0x1f
 
-		dt[OFFSET_HOUR] = int(value[3]) & 0x1F
+		dt[OFFSET_HOUR] = (int(value[3]) & 0x1F)
 
 		dt[OFFSET_MINUTE] = ((int(value[3]) >> 5) & 0x07) + ((int(value[4]) & 0x07) << 3)
 
@@ -180,7 +180,7 @@ func dmdtDecodeFast(value []byte) []int {
 		dt[OFFSET_NANOSECOND] = ((int(value[5]) >> 1) & 0x7f) + ((int(value[6]) & 0x00ff) << 7) + ((int(value[7]) & 0x00ff) << 15) + ((int(value[8]) & 0x7F) << 23)
 	} else if dtype == DATETIME2_TZ {
 
-		dt[OFFSET_YEAR] = int(Dm_build_650.Dm_build_747(value, 0)) & 0x7FFF
+		dt[OFFSET_YEAR] = int(Dm_build_998.Dm_build_1095(value, 0)) & 0x7FFF
 		if dt[OFFSET_YEAR] > 9999 {
 			dt[OFFSET_YEAR] = int(int16(dt[OFFSET_YEAR] | 0x8000))
 		}
@@ -189,7 +189,7 @@ func dmdtDecodeFast(value []byte) []int {
 
 		dt[OFFSET_DAY] = ((int(value[2]) & 0xF8) >> 3) & 0x1f
 
-		dt[OFFSET_HOUR] = int(value[3]) & 0x1F
+		dt[OFFSET_HOUR] = (int(value[3]) & 0x1F)
 
 		dt[OFFSET_MINUTE] = ((int(value[3]) >> 5) & 0x07) + ((int(value[4]) & 0x07) << 3)
 
@@ -197,21 +197,21 @@ func dmdtDecodeFast(value []byte) []int {
 
 		dt[OFFSET_NANOSECOND] = ((int(value[5]) >> 1) & 0x7f) + ((int(value[6]) & 0x00ff) << 7) + ((int(value[7]) & 0x00ff) << 15) + ((int(value[8]) & 0x7F) << 23)
 
-		dt[OFFSET_TIMEZONE] = int(Dm_build_650.Dm_build_747(value, len(value)-2))
+		dt[OFFSET_TIMEZONE] = int(Dm_build_998.Dm_build_1095(value, len(value)-2))
 	}
 	return dt
 }
 
 func dmdtDecodeBdta(value []byte) []int {
 	dt := make([]int, DT_LEN)
-	dt[OFFSET_YEAR] = int(Dm_build_650.Dm_build_747(value, 0))
+	dt[OFFSET_YEAR] = int(Dm_build_998.Dm_build_1095(value, 0))
 	dt[OFFSET_MONTH] = int(value[2] & 0xFF)
 	dt[OFFSET_DAY] = int(value[3] & 0xFF)
 	dt[OFFSET_HOUR] = int(value[4] & 0xFF)
 	dt[OFFSET_MINUTE] = int(value[5] & 0xFF)
 	dt[OFFSET_SECOND] = int(value[6] & 0xFF)
 	dt[OFFSET_NANOSECOND] = int((value[7] & 0xFF) + (value[8] << 8) + (value[9] << 16))
-	dt[OFFSET_TIMEZONE] = int(Dm_build_650.Dm_build_747(value, 10))
+	dt[OFFSET_TIMEZONE] = int(Dm_build_998.Dm_build_1095(value, 10))
 
 	if len(value) > 12 {
 
@@ -341,7 +341,7 @@ func toDTFromTime(x time.Time) []int {
 	ts[OFFSET_HOUR] = hour
 	ts[OFFSET_MINUTE] = min
 	ts[OFFSET_SECOND] = sec
-	ts[OFFSET_NANOSECOND] = x.Nanosecond()
+	ts[OFFSET_NANOSECOND] = (int)(x.Nanosecond())
 	_, tz := x.Zone()
 	ts[OFFSET_TIMEZONE] = tz / 60
 	return ts
@@ -600,7 +600,7 @@ func toDTFromString(s string, dt []int) (dtype int, err error) {
 	dt[OFFSET_MINUTE] = minute
 	dt[OFFSET_SECOND] = second
 	dt[OFFSET_NANOSECOND] = a_nanos
-	dt[OFFSET_TIMEZONE] = ownTz
+	dt[OFFSET_TIMEZONE] = int(ownTz)
 	return dtype, nil
 }
 
@@ -735,7 +735,7 @@ func encode(dt []int, column column, lTz int, dTz int) ([]byte, error) {
 
 		ret[7] = (byte)((msec >> 15) & 0xFF)
 
-		Dm_build_650.Dm_build_661(ret, 8, int16(tz))
+		Dm_build_998.Dm_build_1009(ret, 8, int16(tz))
 	} else if column.colType == DATETIME2_TZ {
 		ret = make([]byte, 11)
 
@@ -761,7 +761,7 @@ func encode(dt []int, column column, lTz int, dTz int) ([]byte, error) {
 
 		ret[8] = (byte)((msec >> 23) & 0xFF)
 
-		Dm_build_650.Dm_build_661(ret, 8, int16(tz))
+		Dm_build_998.Dm_build_1009(ret, 8, int16(tz))
 	} else if column.colType == TIME {
 		msec /= 1000
 		ret = make([]byte, 5)
@@ -789,7 +789,7 @@ func encode(dt []int, column column, lTz int, dTz int) ([]byte, error) {
 
 		ret[4] = (byte)((msec >> 15) & 0xFF)
 
-		Dm_build_650.Dm_build_661(ret, 5, int16(tz))
+		Dm_build_998.Dm_build_1009(ret, 5, int16(tz))
 	}
 
 	return ret, nil

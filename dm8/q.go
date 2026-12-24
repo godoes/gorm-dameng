@@ -87,45 +87,45 @@ func newDmIntervalDTByBytes(bytes []byte) *DmIntervalDT {
 	dt.init()
 
 	dt._type = bytes[21]
-	dt.scaleForSvr = int(Dm_build_650.Dm_build_752(bytes, 20))
+	dt.scaleForSvr = int(Dm_build_998.Dm_build_1100(bytes, 20))
 	dt.leadScale = (dt.scaleForSvr >> 4) & 0x0000000F
 	dt.secScale = dt.scaleForSvr & 0x0000000F
 
 	switch dt._type {
 	case QUA_D:
-		dt.days = int(Dm_build_650.Dm_build_752(bytes, 0))
+		dt.days = int(Dm_build_998.Dm_build_1100(bytes, 0))
 	case QUA_DH:
-		dt.days = int(Dm_build_650.Dm_build_752(bytes, 0))
-		dt.hours = int(Dm_build_650.Dm_build_752(bytes, 4))
+		dt.days = int(Dm_build_998.Dm_build_1100(bytes, 0))
+		dt.hours = int(Dm_build_998.Dm_build_1100(bytes, 4))
 	case QUA_DHM:
-		dt.days = int(Dm_build_650.Dm_build_752(bytes, 0))
-		dt.hours = int(Dm_build_650.Dm_build_752(bytes, 4))
-		dt.minutes = int(Dm_build_650.Dm_build_752(bytes, 8))
+		dt.days = int(Dm_build_998.Dm_build_1100(bytes, 0))
+		dt.hours = int(Dm_build_998.Dm_build_1100(bytes, 4))
+		dt.minutes = int(Dm_build_998.Dm_build_1100(bytes, 8))
 	case QUA_DHMS:
-		dt.days = int(Dm_build_650.Dm_build_752(bytes, 0))
-		dt.hours = int(Dm_build_650.Dm_build_752(bytes, 4))
-		dt.minutes = int(Dm_build_650.Dm_build_752(bytes, 8))
-		dt.seconds = int(Dm_build_650.Dm_build_752(bytes, 12))
-		dt.fraction = int(Dm_build_650.Dm_build_752(bytes, 16))
+		dt.days = int(Dm_build_998.Dm_build_1100(bytes, 0))
+		dt.hours = int(Dm_build_998.Dm_build_1100(bytes, 4))
+		dt.minutes = int(Dm_build_998.Dm_build_1100(bytes, 8))
+		dt.seconds = int(Dm_build_998.Dm_build_1100(bytes, 12))
+		dt.fraction = int(Dm_build_998.Dm_build_1100(bytes, 16))
 	case QUA_H:
-		dt.hours = int(Dm_build_650.Dm_build_752(bytes, 4))
+		dt.hours = int(Dm_build_998.Dm_build_1100(bytes, 4))
 	case QUA_HM:
-		dt.hours = int(Dm_build_650.Dm_build_752(bytes, 4))
-		dt.minutes = int(Dm_build_650.Dm_build_752(bytes, 8))
+		dt.hours = int(Dm_build_998.Dm_build_1100(bytes, 4))
+		dt.minutes = int(Dm_build_998.Dm_build_1100(bytes, 8))
 	case QUA_HMS:
-		dt.hours = int(Dm_build_650.Dm_build_752(bytes, 4))
-		dt.minutes = int(Dm_build_650.Dm_build_752(bytes, 8))
-		dt.seconds = int(Dm_build_650.Dm_build_752(bytes, 12))
-		dt.fraction = int(Dm_build_650.Dm_build_752(bytes, 16))
+		dt.hours = int(Dm_build_998.Dm_build_1100(bytes, 4))
+		dt.minutes = int(Dm_build_998.Dm_build_1100(bytes, 8))
+		dt.seconds = int(Dm_build_998.Dm_build_1100(bytes, 12))
+		dt.fraction = int(Dm_build_998.Dm_build_1100(bytes, 16))
 	case QUA_M:
-		dt.minutes = int(Dm_build_650.Dm_build_752(bytes, 8))
+		dt.minutes = int(Dm_build_998.Dm_build_1100(bytes, 8))
 	case QUA_MS:
-		dt.minutes = int(Dm_build_650.Dm_build_752(bytes, 8))
-		dt.seconds = int(Dm_build_650.Dm_build_752(bytes, 12))
-		dt.fraction = int(Dm_build_650.Dm_build_752(bytes, 16))
+		dt.minutes = int(Dm_build_998.Dm_build_1100(bytes, 8))
+		dt.seconds = int(Dm_build_998.Dm_build_1100(bytes, 12))
+		dt.fraction = int(Dm_build_998.Dm_build_1100(bytes, 16))
 	case QUA_S:
-		dt.seconds = int(Dm_build_650.Dm_build_752(bytes, 12))
-		dt.fraction = int(Dm_build_650.Dm_build_752(bytes, 16))
+		dt.seconds = int(Dm_build_998.Dm_build_1100(bytes, 12))
+		dt.fraction = int(Dm_build_998.Dm_build_1100(bytes, 16))
 	}
 	if dt.days < 0 {
 		dt.days = -dt.days
@@ -308,6 +308,10 @@ func NewDmIntervalDTByString(str string) (dt *DmIntervalDT, err error) {
 		if colonIndex != -1 {
 			strLeadPrec = strings.TrimSpace(leadStr[:colonIndex]) + ")"
 			strSecPrec = "(" + strings.TrimSpace(leadStr[:colonIndex+1])
+		}
+
+		if strings.Contains(leadStr, "TO") {
+			return nil, ECGO_INVALID_TIME_INTERVAL.throw()
 		}
 
 		if err := dt.setPrecForSvr(leadStr, strLeadPrec, strSecPrec); err != nil {
@@ -1212,19 +1216,19 @@ func (dt *DmIntervalDT) encode(scale int) ([]byte, error) {
 
 	bytes := make([]byte, 24)
 	if dt.negative {
-		Dm_build_650.Dm_build_666(bytes, 0, int32(-day))
-		Dm_build_650.Dm_build_666(bytes, 4, int32(-hour))
-		Dm_build_650.Dm_build_666(bytes, 8, int32(-minute))
-		Dm_build_650.Dm_build_666(bytes, 12, int32(-second))
-		Dm_build_650.Dm_build_666(bytes, 16, int32(-f))
-		Dm_build_650.Dm_build_666(bytes, 20, int32(scale))
+		Dm_build_998.Dm_build_1014(bytes, 0, int32(-day))
+		Dm_build_998.Dm_build_1014(bytes, 4, int32(-hour))
+		Dm_build_998.Dm_build_1014(bytes, 8, int32(-minute))
+		Dm_build_998.Dm_build_1014(bytes, 12, int32(-second))
+		Dm_build_998.Dm_build_1014(bytes, 16, int32(-f))
+		Dm_build_998.Dm_build_1014(bytes, 20, int32(scale))
 	} else {
-		Dm_build_650.Dm_build_666(bytes, 0, int32(day))
-		Dm_build_650.Dm_build_666(bytes, 4, int32(hour))
-		Dm_build_650.Dm_build_666(bytes, 8, int32(minute))
-		Dm_build_650.Dm_build_666(bytes, 12, int32(second))
-		Dm_build_650.Dm_build_666(bytes, 16, int32(f))
-		Dm_build_650.Dm_build_666(bytes, 20, int32(scale))
+		Dm_build_998.Dm_build_1014(bytes, 0, int32(day))
+		Dm_build_998.Dm_build_1014(bytes, 4, int32(hour))
+		Dm_build_998.Dm_build_1014(bytes, 8, int32(minute))
+		Dm_build_998.Dm_build_1014(bytes, 12, int32(second))
+		Dm_build_998.Dm_build_1014(bytes, 16, int32(f))
+		Dm_build_998.Dm_build_1014(bytes, 20, int32(scale))
 	}
 	return bytes, nil
 }

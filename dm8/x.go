@@ -166,7 +166,7 @@ func (ep *ep) connect(connector *DmConnector) (*DmConnection, error) {
 	return conn, nil
 }
 
-func (ep *ep) getServerStatusDesc(serverStatus int32) string {
+func (ep *ep) getServerStatusDesc(_ int32) string {
 	ret := ""
 	switch ep.serverStatus {
 	case SERVER_STATUS_OPEN:
@@ -181,7 +181,7 @@ func (ep *ep) getServerStatusDesc(serverStatus int32) string {
 	return ret
 }
 
-func (ep *ep) getServerModeDesc(serverMode int32) string {
+func (ep *ep) getServerModeDesc(_ int32) string {
 	ret := ""
 	switch ep.serverMode {
 	case SERVER_MODE_NORMAL:

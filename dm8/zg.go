@@ -24,7 +24,7 @@ func (rwf *rwFilter) DmDriverOpenConnector(filterChain *filterChain, d *DmDriver
 }
 
 // DmConnectorConnect DmConnector
-func (rwf *rwFilter) DmConnectorConnect(filterChain *filterChain, c *DmConnector, ctx context.Context) (*DmConnection, error) {
+func (rwf *rwFilter) DmConnectorConnect(_ *filterChain, c *DmConnector, ctx context.Context) (*DmConnection, error) {
 	return RWUtil.connect(c, ctx)
 }
 
@@ -92,7 +92,7 @@ func (rwf *rwFilter) DmConnectionPing(filterChain *filterChain, c *DmConnection,
 	return filterChain.DmConnectionPing(c, ctx)
 }
 
-func (rwf *rwFilter) DmConnectionExec(filterChain *filterChain, c *DmConnection, query string, args []driver.Value) (*DmResult, error) {
+func (rwf *rwFilter) DmConnectionExec(_ *filterChain, c *DmConnection, query string, args []driver.Value) (*DmResult, error) {
 	ret, err := RWUtil.executeByConn(c, query, func() (interface{}, error) {
 		return c.rwInfo.connCurrent.exec(query, args)
 	}, func(otherConn *DmConnection) (interface{}, error) {
@@ -104,7 +104,7 @@ func (rwf *rwFilter) DmConnectionExec(filterChain *filterChain, c *DmConnection,
 	return ret.(*DmResult), nil
 }
 
-func (rwf *rwFilter) DmConnectionExecContext(filterChain *filterChain, c *DmConnection, ctx context.Context, query string, args []driver.NamedValue) (*DmResult, error) {
+func (rwf *rwFilter) DmConnectionExecContext(_ *filterChain, c *DmConnection, ctx context.Context, query string, args []driver.NamedValue) (*DmResult, error) {
 	ret, err := RWUtil.executeByConn(c, query, func() (interface{}, error) {
 		return c.rwInfo.connCurrent.execContext(ctx, query, args)
 	}, func(otherConn *DmConnection) (interface{}, error) {
@@ -116,7 +116,7 @@ func (rwf *rwFilter) DmConnectionExecContext(filterChain *filterChain, c *DmConn
 	return ret.(*DmResult), nil
 }
 
-func (rwf *rwFilter) DmConnectionQuery(filterChain *filterChain, c *DmConnection, query string, args []driver.Value) (*DmRows, error) {
+func (rwf *rwFilter) DmConnectionQuery(_ *filterChain, c *DmConnection, query string, args []driver.Value) (*DmRows, error) {
 	ret, err := RWUtil.executeByConn(c, query, func() (interface{}, error) {
 		return c.rwInfo.connCurrent.query(query, args)
 	}, func(otherConn *DmConnection) (interface{}, error) {
@@ -128,7 +128,7 @@ func (rwf *rwFilter) DmConnectionQuery(filterChain *filterChain, c *DmConnection
 	return ret.(*DmRows), nil
 }
 
-func (rwf *rwFilter) DmConnectionQueryContext(filterChain *filterChain, c *DmConnection, ctx context.Context, query string, args []driver.NamedValue) (*DmRows, error) {
+func (rwf *rwFilter) DmConnectionQueryContext(_ *filterChain, c *DmConnection, ctx context.Context, query string, args []driver.NamedValue) (*DmRows, error) {
 	ret, err := RWUtil.executeByConn(c, query, func() (interface{}, error) {
 		return c.rwInfo.connCurrent.queryContext(ctx, query, args)
 	}, func(otherConn *DmConnection) (interface{}, error) {
@@ -140,7 +140,7 @@ func (rwf *rwFilter) DmConnectionQueryContext(filterChain *filterChain, c *DmCon
 	return ret.(*DmRows), nil
 }
 
-func (rwf *rwFilter) DmConnectionPrepare(filterChain *filterChain, c *DmConnection, query string) (*DmStatement, error) {
+func (rwf *rwFilter) DmConnectionPrepare(_ *filterChain, c *DmConnection, query string) (*DmStatement, error) {
 	stmt, err := c.prepare(query)
 	if err != nil {
 		return nil, err
@@ -158,7 +158,7 @@ func (rwf *rwFilter) DmConnectionPrepare(filterChain *filterChain, c *DmConnecti
 	return stmt, nil
 }
 
-func (rwf *rwFilter) DmConnectionPrepareContext(filterChain *filterChain, c *DmConnection, ctx context.Context, query string) (*DmStatement, error) {
+func (rwf *rwFilter) DmConnectionPrepareContext(_ *filterChain, c *DmConnection, ctx context.Context, query string) (*DmStatement, error) {
 	stmt, err := c.prepareContext(ctx, query)
 	if err != nil {
 		return nil, err
@@ -207,7 +207,7 @@ func (rwf *rwFilter) DmStatementNumInput(filterChain *filterChain, s *DmStatemen
 	return filterChain.DmStatementNumInput(s)
 }
 
-func (rwf *rwFilter) DmStatementExec(filterChain *filterChain, s *DmStatement, args []driver.Value) (*DmResult, error) {
+func (rwf *rwFilter) DmStatementExec(_ *filterChain, s *DmStatement, args []driver.Value) (*DmResult, error) {
 	ret, err := RWUtil.executeByStmt(s, func() (interface{}, error) {
 		return s.rwInfo.stmtCurrent.exec(args)
 	}, func(otherStmt *DmStatement) (interface{}, error) {
@@ -219,7 +219,7 @@ func (rwf *rwFilter) DmStatementExec(filterChain *filterChain, s *DmStatement, a
 	return ret.(*DmResult), nil
 }
 
-func (rwf *rwFilter) DmStatementExecContext(filterChain *filterChain, s *DmStatement, ctx context.Context, args []driver.NamedValue) (*DmResult, error) {
+func (rwf *rwFilter) DmStatementExecContext(_ *filterChain, s *DmStatement, ctx context.Context, args []driver.NamedValue) (*DmResult, error) {
 	ret, err := RWUtil.executeByStmt(s, func() (interface{}, error) {
 		return s.rwInfo.stmtCurrent.execContext(ctx, args)
 	}, func(otherStmt *DmStatement) (interface{}, error) {
@@ -231,7 +231,7 @@ func (rwf *rwFilter) DmStatementExecContext(filterChain *filterChain, s *DmState
 	return ret.(*DmResult), nil
 }
 
-func (rwf *rwFilter) DmStatementQuery(filterChain *filterChain, s *DmStatement, args []driver.Value) (*DmRows, error) {
+func (rwf *rwFilter) DmStatementQuery(_ *filterChain, s *DmStatement, args []driver.Value) (*DmRows, error) {
 	ret, err := RWUtil.executeByStmt(s, func() (interface{}, error) {
 		return s.rwInfo.stmtCurrent.query(args)
 	}, func(otherStmt *DmStatement) (interface{}, error) {
@@ -243,7 +243,7 @@ func (rwf *rwFilter) DmStatementQuery(filterChain *filterChain, s *DmStatement, 
 	return ret.(*DmRows), nil
 }
 
-func (rwf *rwFilter) DmStatementQueryContext(filterChain *filterChain, s *DmStatement, ctx context.Context, args []driver.NamedValue) (*DmRows, error) {
+func (rwf *rwFilter) DmStatementQueryContext(_ *filterChain, s *DmStatement, ctx context.Context, args []driver.NamedValue) (*DmRows, error) {
 	ret, err := RWUtil.executeByStmt(s, func() (interface{}, error) {
 		return s.rwInfo.stmtCurrent.queryContext(ctx, args)
 	}, func(otherStmt *DmStatement) (interface{}, error) {

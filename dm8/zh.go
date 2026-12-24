@@ -85,7 +85,7 @@ func (sf *statFilter) DmConnectionClose(filterChain *filterChain, c *DmConnectio
 	return filterChain.DmConnectionClose(c)
 }
 
-func (sf *statFilter) DmConnectionPing(filterChain *filterChain, c *DmConnection, ctx context.Context) error {
+func (sf *statFilter) DmConnectionPing(_ *filterChain, c *DmConnection, ctx context.Context) error {
 	return c.ping(ctx)
 }
 
@@ -292,7 +292,7 @@ func connExecBefore(conn *DmConnection, sql string) {
 	internalBeforeConnExecute(conn, sql)
 }
 
-func connExecAfter(conn *DmConnection, sql string, args interface{}, updateCount int) {
+func connExecAfter(conn *DmConnection, _ string, args interface{}, updateCount int) {
 	internalAfterConnExecute(conn, args, updateCount)
 }
 
@@ -303,7 +303,7 @@ func connQueryBefore(conn *DmConnection, sql string) {
 	internalBeforeConnExecute(conn, sql)
 }
 
-func connQueryAfter(conn *DmConnection, sql string, args interface{}, resultSet *DmRows) {
+func connQueryAfter(conn *DmConnection, _ string, args interface{}, resultSet *DmRows) {
 	if resultSet != nil {
 		connResultSetCreateAfter(resultSet, conn)
 	}
@@ -412,7 +412,7 @@ func internalBeforeStatementExecute(stmt *DmStatement, sql string) {
 	}
 }
 
-func internalAfterStatementExecute(stmt *DmStatement, args interface{}, updateCount int) {
+func internalAfterStatementExecute(stmt *DmStatement, args interface{}, _ int) {
 	nowNano := time.Now().UnixNano()
 	nanos := nowNano - stmt.statInfo.getLastExecuteStartNano()
 

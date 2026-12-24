@@ -43,6 +43,8 @@ func Get(key string, locale int) string {
 		p = message.NewPrinter(language.AmericanEnglish)
 	case 2:
 		p = message.NewPrinter(language.TraditionalChinese)
+	default:
+		return ""
 	}
 
 	return p.Sprintf(key)

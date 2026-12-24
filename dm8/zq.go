@@ -16,259 +16,283 @@ import (
 )
 
 const (
-	Dm_build_0 = "7.6.0.0"
+	Dm_build_337 = "7.6.0.0"
 
-	Dm_build_1 = "7.0.0.9"
+	Dm_build_338 = "7.0.0.9"
 
-	Dm_build_2 = "8.0.0.73"
+	Dm_build_339 = "8.0.0.73"
 
-	Dm_build_3 = "7.1.2.128"
+	Dm_build_340 = "7.1.2.128"
 
-	Dm_build_4 = "7.1.5.144"
+	Dm_build_341 = "7.1.5.144"
 
-	Dm_build_5 = "7.1.6.123"
+	Dm_build_342 = "7.1.6.123"
 
-	Dm_build_6 = 1
+	Dm_build_343 = 1
 
-	Dm_build_7 = 2
+	Dm_build_344 = 2
 
-	Dm_build_8 = 3
+	Dm_build_345 = 3
 
-	Dm_build_9 = 4
+	Dm_build_346 = 4
 
-	Dm_build_10 = 5
+	Dm_build_347 = 5
 
-	Dm_build_11 = 6
+	Dm_build_348 = 6
 
-	Dm_build_12 = 8
+	Dm_build_349 = 8
 
-	Dm_build_13 = Dm_build_12
+	Dm_build_350 = 21
 
-	Dm_build_14 = 32768 - 128
+	Dm_build_351 = Dm_build_349
 
-	Dm_build_15 = 0x20000000
+	Dm_build_352 = 32768 - 128
 
-	Dm_build_16 int16 = 1
+	Dm_build_353 = 0x20000000
 
-	Dm_build_17 int16 = 2
+	Dm_build_354 int16 = 1
 
-	Dm_build_18 int16 = 3
+	Dm_build_355 int16 = 2
 
-	Dm_build_19 int16 = 4
+	Dm_build_356 int16 = 3
 
-	Dm_build_20 int16 = 5
+	Dm_build_357 int16 = 4
 
-	Dm_build_21 int16 = 6
+	Dm_build_358 int16 = 5
 
-	Dm_build_22 int16 = 7
+	Dm_build_359 int16 = 6
 
-	Dm_build_23 int16 = 8
+	Dm_build_360 int16 = 7
 
-	Dm_build_24 int16 = 9
+	Dm_build_361 int16 = 8
 
-	Dm_build_25 int16 = 13
+	Dm_build_362 int16 = 9
 
-	Dm_build_26 int16 = 14
+	Dm_build_363 int16 = 13
 
-	Dm_build_27 int16 = 15
+	Dm_build_364 int16 = 14
 
-	Dm_build_28 int16 = 17
+	Dm_build_365 int16 = 15
 
-	Dm_build_29 int16 = 21
+	Dm_build_366 int16 = 17
 
-	Dm_build_30 int16 = 24
+	Dm_build_367 int16 = 21
 
-	Dm_build_31 int16 = 27
+	Dm_build_368 int16 = 24
 
-	Dm_build_32 int16 = 29
+	Dm_build_369 int16 = 27
 
-	Dm_build_33 int16 = 30
+	Dm_build_370 int16 = 29
 
-	Dm_build_34 int16 = 31
+	Dm_build_371 int16 = 30
 
-	Dm_build_35 int16 = 32
+	Dm_build_372 int16 = 31
 
-	Dm_build_36 int16 = 44
+	Dm_build_373 int16 = 32
 
-	Dm_build_37 int16 = 52
+	Dm_build_374 int16 = 44
 
-	Dm_build_38 int16 = 60
+	Dm_build_375 int16 = 52
 
-	Dm_build_39 int16 = 71
+	Dm_build_376 int16 = 60
 
-	Dm_build_40 int16 = 90
+	Dm_build_377 int16 = 71
 
-	Dm_build_41 int16 = 91
+	Dm_build_378 int16 = 90
 
-	Dm_build_42 int16 = 200
+	Dm_build_379 int16 = 91
 
-	Dm_build_43 = 64
+	Dm_build_380 int16 = 200
 
-	Dm_build_44 = 20
+	Dm_build_381 = 64
 
-	Dm_build_45 = 0
+	Dm_build_382 = 20
 
-	Dm_build_46 = 4
+	Dm_build_383 = 0
 
-	Dm_build_47 = 6
+	Dm_build_384 = 4
 
-	Dm_build_48 = 10
+	Dm_build_385 = 6
 
-	Dm_build_49 = 14
+	Dm_build_386 = 10
 
-	Dm_build_50 = 18
+	Dm_build_387 = 14
 
-	Dm_build_51 = 19
+	Dm_build_388 = 18
 
-	Dm_build_52 = 128
+	Dm_build_389 = 19
 
-	Dm_build_53 = 256
+	Dm_build_390 = 128
 
-	Dm_build_54 int32 = 2
+	Dm_build_391 = 256
 
-	Dm_build_55 int32 = 5
+	Dm_build_392 int32 = 2
 
-	Dm_build_56 = -1
+	Dm_build_393 int32 = 5
 
-	Dm_build_57 int32 = 0xFF00
+	Dm_build_394 = -1
 
-	Dm_build_58 int32 = 0xFFFE - 3
+	Dm_build_395 int32 = 0xFF00
 
-	Dm_build_59 int32 = 0xFFFE - 4
+	Dm_build_396 int32 = 0xFFFE - 3
 
-	Dm_build_60 int32 = 0xFFFE
+	Dm_build_397 int32 = 0xFFFE - 4
 
-	Dm_build_61 int32 = 0xFFFF
+	Dm_build_398 int32 = 0xFFFE
 
-	Dm_build_62 int32 = 0x80
+	Dm_build_399 int32 = 0xFFFF
 
-	Dm_build_63 byte = 0x60
+	Dm_build_400 int32 = 0x80
 
-	Dm_build_64 = uint16(Dm_build_60)
+	Dm_build_401 byte = 0x60
 
-	Dm_build_65 = uint16(Dm_build_61)
+	Dm_build_402 = uint16(Dm_build_398)
 
-	Dm_build_66 int16 = 0x00
+	Dm_build_403 = uint16(Dm_build_399)
 
-	Dm_build_67 int16 = 0x03
+	Dm_build_404 int16 = 0x00
 
-	Dm_build_68 int32 = 0x80
+	Dm_build_405 int16 = 0x03
 
-	Dm_build_69 byte = 0
+	Dm_build_406 int32 = 0x80
 
-	Dm_build_70 byte = 1
+	Dm_build_407 byte = 0
 
-	Dm_build_71 byte = 2
+	Dm_build_408 byte = 1
 
-	Dm_build_72 byte = 3
+	Dm_build_409 byte = 2
 
-	Dm_build_73 byte = 4
+	Dm_build_410 byte = 3
 
-	Dm_build_74 = Dm_build_69
+	Dm_build_411 byte = 4
 
-	Dm_build_75 int = 10
+	Dm_build_412 = Dm_build_407
 
-	Dm_build_76 int32 = 32
+	Dm_build_413 int = 10
 
-	Dm_build_77 int32 = 65536
+	Dm_build_414 int32 = 32
 
-	Dm_build_78 byte = 0
+	Dm_build_415 int32 = 65536
 
-	Dm_build_79 byte = 1
+	Dm_build_416 byte = 0
 
-	Dm_build_80 int32 = 0x00000000
+	Dm_build_417 byte = 1
 
-	Dm_build_81 int32 = 0x00000020
+	Dm_build_418 int32 = 0x00000000
 
-	Dm_build_82 int32 = 0x00000040
+	Dm_build_419 int32 = 0x00000020
 
-	Dm_build_83 int32 = 0x00000FFF
+	Dm_build_420 int32 = 0x00000040
 
-	Dm_build_84 int32 = 0
+	Dm_build_421 int32 = 0x00000FFF
 
-	Dm_build_85 int32 = 1
+	Dm_build_422 int32 = 0
 
-	Dm_build_86 int32 = 2
+	Dm_build_423 int32 = 1
 
-	Dm_build_87 int32 = 3
+	Dm_build_424 int32 = 2
 
-	Dm_build_88 = 8192
+	Dm_build_425 int32 = 3
 
-	Dm_build_89 = 1
+	Dm_build_426 = 8192
 
-	Dm_build_90 = 2
+	Dm_build_427 = 1
 
-	Dm_build_91 = 0
+	Dm_build_428 = 2
 
-	Dm_build_92 = 0
+	Dm_build_429 = 0
 
-	Dm_build_93 = 1
+	Dm_build_430 = 0
 
-	Dm_build_94 = -1
+	Dm_build_431 = 1
 
-	Dm_build_95 int16 = 0
+	Dm_build_432 = -1
 
-	Dm_build_96 int16 = 1
+	Dm_build_433 int16 = 0
 
-	Dm_build_97 int16 = 2
+	Dm_build_434 int16 = 1
 
-	Dm_build_98 int16 = 3
+	Dm_build_435 int16 = 2
 
-	Dm_build_99 int16 = 4
+	Dm_build_436 int16 = 3
 
-	Dm_build_100 int16 = 127
+	Dm_build_437 int16 = 4
 
-	Dm_build_101 = Dm_build_100 + 20
-	Dm_build_102 = Dm_build_100 + 21
-	Dm_build_103 = Dm_build_100 + 22
-	Dm_build_104 = Dm_build_100 + 24
-	Dm_build_105 = Dm_build_100 + 25
-	Dm_build_106 = Dm_build_100 + 26
-	Dm_build_107 = Dm_build_100 + 30
-	Dm_build_108 = Dm_build_100 + 31
-	Dm_build_109 = Dm_build_100 + 32
-	Dm_build_110 = Dm_build_100 + 33
-	Dm_build_111 = Dm_build_100 + 35
-	Dm_build_112 = Dm_build_100 + 38
-	Dm_build_113 = Dm_build_100 + 39
-	Dm_build_114 = Dm_build_100 + 51
-	Dm_build_115 = Dm_build_100 + 71
-	Dm_build_116 = Dm_build_100 + 124
-	Dm_build_117 = Dm_build_100 + 125
-	Dm_build_118 = Dm_build_100 + 126
-	Dm_build_119 = Dm_build_100 + 127
-	Dm_build_120 = Dm_build_100 + 128
-	Dm_build_121 = Dm_build_100 + 129
+	Dm_build_438 int16 = 127
 
-	Dm_build_122 byte = 0
+	Dm_build_439 = Dm_build_438 + 20
 
-	Dm_build_123 byte = 2
+	Dm_build_440 = Dm_build_438 + 21
 
-	Dm_build_124 = 2048
+	Dm_build_441 = Dm_build_438 + 22
 
-	Dm_build_125 = -1
+	Dm_build_442 = Dm_build_438 + 24
 
-	Dm_build_126 = 0
+	Dm_build_443 = Dm_build_438 + 25
 
-	Dm_build_127 = 16000
+	Dm_build_444 = Dm_build_438 + 26
 
-	Dm_build_128 = 32000
+	Dm_build_445 = Dm_build_438 + 30
 
-	Dm_build_129 = 0x00000000
+	Dm_build_446 = Dm_build_438 + 31
 
-	Dm_build_130 = 0x00000020
+	Dm_build_447 = Dm_build_438 + 32
 
-	Dm_build_131 = 0x00000040
+	Dm_build_448 = Dm_build_438 + 33
 
-	Dm_build_132 = 0x00000FFF
+	Dm_build_449 = Dm_build_438 + 35
 
-	Dm_build_133 = 4
+	Dm_build_450 = Dm_build_438 + 37
+
+	Dm_build_451 = Dm_build_438 + 38
+
+	Dm_build_452 = Dm_build_438 + 39
+
+	Dm_build_453 = Dm_build_438 + 51
+
+	Dm_build_454 = Dm_build_438 + 71
+
+	Dm_build_455 = Dm_build_438 + 124
+
+	Dm_build_456 = Dm_build_438 + 125
+
+	Dm_build_457 = Dm_build_438 + 126
+
+	Dm_build_458 = Dm_build_438 + 127
+
+	Dm_build_459 = Dm_build_438 + 128
+
+	Dm_build_460 = Dm_build_438 + 129
+
+	Dm_build_461 byte = 0
+
+	Dm_build_462 byte = 2
+
+	Dm_build_463 = 2048
+
+	Dm_build_464 = -1
+
+	Dm_build_465 = 0
+
+	Dm_build_466 = 16000
+
+	Dm_build_467 = 32000
+
+	Dm_build_468 = 0x00000000
+
+	Dm_build_469 = 0x00000020
+
+	Dm_build_470 = 0x00000040
+
+	Dm_build_471 = 0x00000FFF
+
+	Dm_build_472 = 4
 )
 
 // fix: failed to build for windows_386: 0xffffffff (untyped int constant 4294967295) overflows int
 var maxValue uint32 = math.MaxUint32
 
-var Dm_build_134 = [8][256]uint32{
+var Dm_build_473 = [8][256]uint32{
 
 	{0x00000000, 0x77073096, 0xee0e612c, 0x990951ba, 0x076dc419, 0x706af48f, 0xe963a535,
 		0x9e6495a3, 0x0edb8832, 0x79dcb8a4, 0xe0d5e91e, 0x97d2d988, 0x09b64c2b,
@@ -622,172 +646,172 @@ var Dm_build_134 = [8][256]uint32{
 		0xf5ae1d53, 0x2c8e0fff, 0xe0240f61, 0x6eab0882, 0xa201081c, 0xa8c40105,
 		0x646e019b, 0xeae10678, 0x264b06e6}}
 
-type dm_build_135 interface {
-	dm_build_136()
-	dm_build_137() error
-	dm_build_138()
-	dm_build_139(imsg dm_build_135) error
-	dm_build_140() error
-	dm_build_141() (interface{}, error)
-	dm_build_142()
-	dm_build_143(imsg dm_build_135) (interface{}, error)
-	dm_build_144()
-	dm_build_145() error
-	dm_build_146() byte
-	dm_build_147(buffer *Dm_build_1009, startOff int32, endOff int32) uint32
-	dm_build_148() int32
-	dm_build_149(length int32)
-	dm_build_150() int16
+type dm_build_474 interface {
+	dm_build_475()
+	dm_build_476() error
+	dm_build_477()
+	dm_build_478(imsg dm_build_474) error
+	dm_build_479() error
+	dm_build_480() (interface{}, error)
+	dm_build_481()
+	dm_build_482(imsg dm_build_474) (interface{}, error)
+	dm_build_483()
+	dm_build_484() error
+	dm_build_485() byte
+	dm_build_486(buffer *Dm_build_1357, startOff int32, endOff int32) uint32
+	dm_build_487() int32
+	dm_build_488(length int32)
+	dm_build_489() int16
 }
 
-type dm_build_151 struct {
-	dm_build_152 *dm_build_1345
+type dm_build_490 struct {
+	dm_build_491 *dm_build_2
 
-	dm_build_153 int16
+	dm_build_492 int16
 
-	dm_build_154 int32
+	dm_build_493 int32
 
-	dm_build_155 *DmStatement
+	dm_build_494 *DmStatement
 }
 
-func (dm_build_157 *dm_build_151) dm_build_156(dm_build_158 *dm_build_1345, dm_build_159 int16) *dm_build_151 {
-	dm_build_157.dm_build_152 = dm_build_158
-	dm_build_157.dm_build_153 = dm_build_159
-	return dm_build_157
+func (dm_build_496 *dm_build_490) dm_build_495(dm_build_497 *dm_build_2, dm_build_498 int16) *dm_build_490 {
+	dm_build_496.dm_build_491 = dm_build_497
+	dm_build_496.dm_build_492 = dm_build_498
+	return dm_build_496
 }
 
-func (dm_build_161 *dm_build_151) dm_build_160(dm_build_162 *dm_build_1345, dm_build_163 int16, dm_build_164 *DmStatement) *dm_build_151 {
-	dm_build_161.dm_build_156(dm_build_162, dm_build_163).dm_build_155 = dm_build_164
-	return dm_build_161
+func (dm_build_500 *dm_build_490) dm_build_499(dm_build_501 *dm_build_2, dm_build_502 int16, dm_build_503 *DmStatement) *dm_build_490 {
+	dm_build_500.dm_build_495(dm_build_501, dm_build_502).dm_build_494 = dm_build_503
+	return dm_build_500
 }
 
-func dm_build_165(dm_build_166 *dm_build_1345, dm_build_167 int16) *dm_build_151 {
-	return new(dm_build_151).dm_build_156(dm_build_166, dm_build_167)
+func dm_build_504(dm_build_505 *dm_build_2, dm_build_506 int16) *dm_build_490 {
+	return new(dm_build_490).dm_build_495(dm_build_505, dm_build_506)
 }
 
-func dm_build_168(dm_build_169 *dm_build_1345, dm_build_170 int16, dm_build_171 *DmStatement) *dm_build_151 {
-	return new(dm_build_151).dm_build_160(dm_build_169, dm_build_170, dm_build_171)
+func dm_build_507(dm_build_508 *dm_build_2, dm_build_509 int16, dm_build_510 *DmStatement) *dm_build_490 {
+	return new(dm_build_490).dm_build_499(dm_build_508, dm_build_509, dm_build_510)
 }
 
-func (dm_build_173 *dm_build_151) dm_build_136() {
-	dm_build_173.dm_build_152.dm_build_1348.Dm_build_1023(0)
-	dm_build_173.dm_build_152.dm_build_1348.Dm_build_1034(Dm_build_43, true, true)
+func (dm_build_512 *dm_build_490) dm_build_475() {
+	dm_build_512.dm_build_491.dm_build_4.Dm_build_1371(0)
+	dm_build_512.dm_build_491.dm_build_4.Dm_build_1382(Dm_build_381, true, true)
 }
 
-func (dm_build_175 *dm_build_151) dm_build_137() error {
+func (dm_build_514 *dm_build_490) dm_build_476() error {
 	return nil
 }
 
-func (dm_build_177 *dm_build_151) dm_build_138() {
-	if dm_build_177.dm_build_155 == nil {
-		dm_build_177.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_45, 0)
+func (dm_build_516 *dm_build_490) dm_build_477() {
+	if dm_build_516.dm_build_494 == nil {
+		dm_build_516.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_383, 0)
 	} else {
-		dm_build_177.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_45, dm_build_177.dm_build_155.id)
+		dm_build_516.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_383, dm_build_516.dm_build_494.id)
 	}
 
-	dm_build_177.dm_build_152.dm_build_1348.Dm_build_1200(Dm_build_46, dm_build_177.dm_build_153)
-	dm_build_177.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_47, int32(dm_build_177.dm_build_152.dm_build_1348.Dm_build_1021()-Dm_build_43))
+	dm_build_516.dm_build_491.dm_build_4.Dm_build_1548(Dm_build_384, dm_build_516.dm_build_492)
+	dm_build_516.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_385, int32(dm_build_516.dm_build_491.dm_build_4.Dm_build_1369()-Dm_build_381))
 }
 
-func (dm_build_179 *dm_build_151) dm_build_140() error {
-	dm_build_179.dm_build_152.dm_build_1348.Dm_build_1026(0)
-	dm_build_179.dm_build_152.dm_build_1348.Dm_build_1034(Dm_build_43, false, true)
-	return dm_build_179.dm_build_184()
+func (dm_build_518 *dm_build_490) dm_build_479() error {
+	dm_build_518.dm_build_491.dm_build_4.Dm_build_1374(0)
+	dm_build_518.dm_build_491.dm_build_4.Dm_build_1382(Dm_build_381, false, true)
+	return dm_build_518.dm_build_523()
 }
 
-func (dm_build_181 *dm_build_151) dm_build_141() (interface{}, error) {
+func (dm_build_520 *dm_build_490) dm_build_480() (interface{}, error) {
 	return nil, nil
 }
 
-func (dm_build_183 *dm_build_151) dm_build_142() {
+func (dm_build_522 *dm_build_490) dm_build_481() {
 }
 
-func (dm_build_185 *dm_build_151) dm_build_184() error {
-	dm_build_185.dm_build_154 = dm_build_185.dm_build_152.dm_build_1348.Dm_build_1282(Dm_build_48)
-	if dm_build_185.dm_build_154 < 0 && dm_build_185.dm_build_154 != EC_RN_EXCEED_ROWSET_SIZE.ErrCode {
-		return (&DmError{dm_build_185.dm_build_154, dm_build_185.dm_build_186(), nil, ""}).throw()
-	} else if dm_build_185.dm_build_154 > 0 {
+func (dm_build_524 *dm_build_490) dm_build_523() error {
+	dm_build_524.dm_build_493 = dm_build_524.dm_build_491.dm_build_4.Dm_build_1630(Dm_build_386)
+	if dm_build_524.dm_build_493 < 0 && dm_build_524.dm_build_493 != EC_RN_EXCEED_ROWSET_SIZE.ErrCode {
+		return (&DmError{dm_build_524.dm_build_493, dm_build_524.dm_build_525(), nil, ""}).throw()
+	} else if dm_build_524.dm_build_493 > 0 {
 
-	} else if dm_build_185.dm_build_153 == Dm_build_42 || dm_build_185.dm_build_153 == Dm_build_16 {
-		dm_build_185.dm_build_186()
+	} else if dm_build_524.dm_build_492 == Dm_build_380 || dm_build_524.dm_build_492 == Dm_build_354 {
+		dm_build_524.dm_build_525()
 	}
 
 	return nil
 }
 
-func (dm_build_187 *dm_build_151) dm_build_186() string {
+func (dm_build_526 *dm_build_490) dm_build_525() string {
 
-	dm_build_188 := dm_build_187.dm_build_152.dm_build_1349.getServerEncoding()
+	dm_build_527 := dm_build_526.dm_build_491.dm_build_5.getServerEncoding()
 
-	if Locale != LANGUAGE_EN && dm_build_188 == ENCODING_EUCKR {
-		dm_build_188 = ENCODING_GB18030
+	if Locale != LANGUAGE_EN && dm_build_527 == ENCODING_EUCKR {
+		dm_build_527 = ENCODING_GB18030
 	}
 
-	if Locale == LANGUAGE_CNT_HK && dm_build_188 != ENCODING_UTF8 {
-		dm_build_188 = ENCODING_BIG5
+	if Locale == LANGUAGE_CNT_HK && dm_build_527 != ENCODING_UTF8 {
+		dm_build_527 = ENCODING_BIG5
 	}
 
-	dm_build_187.dm_build_152.dm_build_1348.Dm_build_1034(int(dm_build_187.dm_build_152.dm_build_1348.Dm_build_1138()), false, true)
+	dm_build_526.dm_build_491.dm_build_4.Dm_build_1382(int(dm_build_526.dm_build_491.dm_build_4.Dm_build_1486()), false, true)
 
-	dm_build_187.dm_build_152.dm_build_1348.Dm_build_1034(int(dm_build_187.dm_build_152.dm_build_1348.Dm_build_1138()), false, true)
+	dm_build_526.dm_build_491.dm_build_4.Dm_build_1382(int(dm_build_526.dm_build_491.dm_build_4.Dm_build_1486()), false, true)
 
-	dm_build_187.dm_build_152.dm_build_1348.Dm_build_1034(int(dm_build_187.dm_build_152.dm_build_1348.Dm_build_1138()), false, true)
+	dm_build_526.dm_build_491.dm_build_4.Dm_build_1382(int(dm_build_526.dm_build_491.dm_build_4.Dm_build_1486()), false, true)
 
-	return dm_build_187.dm_build_152.dm_build_1348.Dm_build_1180(dm_build_188, dm_build_187.dm_build_152.dm_build_1349)
+	return dm_build_526.dm_build_491.dm_build_4.Dm_build_1528(dm_build_527, dm_build_526.dm_build_491.dm_build_5)
 }
 
-func (dm_build_190 *dm_build_151) dm_build_139(dm_build_191 dm_build_135) (dm_build_192 error) {
-	dm_build_191.dm_build_136()
-	if dm_build_192 = dm_build_191.dm_build_137(); dm_build_192 != nil {
-		return dm_build_192
+func (dm_build_529 *dm_build_490) dm_build_478(dm_build_530 dm_build_474) (dm_build_531 error) {
+	dm_build_530.dm_build_475()
+	if dm_build_531 = dm_build_530.dm_build_476(); dm_build_531 != nil {
+		return dm_build_531
 	}
-	dm_build_191.dm_build_138()
+	dm_build_530.dm_build_477()
 	return nil
 }
 
-func (dm_build_194 *dm_build_151) dm_build_143(dm_build_195 dm_build_135) (dm_build_196 interface{}, dm_build_197 error) {
-	dm_build_197 = dm_build_195.dm_build_140()
-	if dm_build_197 != nil {
-		return nil, dm_build_197
+func (dm_build_533 *dm_build_490) dm_build_482(dm_build_534 dm_build_474) (dm_build_535 interface{}, dm_build_536 error) {
+	dm_build_536 = dm_build_534.dm_build_479()
+	if dm_build_536 != nil {
+		return nil, dm_build_536
 	}
-	dm_build_196, dm_build_197 = dm_build_195.dm_build_141()
-	if dm_build_197 != nil {
-		return nil, dm_build_197
+	dm_build_535, dm_build_536 = dm_build_534.dm_build_480()
+	if dm_build_536 != nil {
+		return nil, dm_build_536
 	}
-	dm_build_195.dm_build_142()
-	return dm_build_196, nil
+	dm_build_534.dm_build_481()
+	return dm_build_535, nil
 }
 
-func (dm_build_199 *dm_build_151) dm_build_144() {
-	if dm_build_199.dm_build_152.dm_build_1354 {
+func (dm_build_538 *dm_build_490) dm_build_483() {
+	if dm_build_538.dm_build_491.dm_build_10 {
 
-		var orgLen = dm_build_199.dm_build_148()
+		var orgLen = dm_build_538.dm_build_487()
 
-		dm_build_199.dm_build_149(orgLen + Dm_build_133)
-		var crc = dm_build_199.dm_build_147(dm_build_199.dm_build_152.dm_build_1348, 0, Dm_build_43+orgLen)
-		dm_build_199.dm_build_152.dm_build_1348.Dm_build_1076(crc)
+		dm_build_538.dm_build_488(orgLen + Dm_build_472)
+		var crc = dm_build_538.dm_build_486(dm_build_538.dm_build_491.dm_build_4, 0, Dm_build_381+orgLen)
+		dm_build_538.dm_build_491.dm_build_4.Dm_build_1424(crc)
 	} else {
-		dm_build_199.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_51, dm_build_199.dm_build_146())
+		dm_build_538.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_389, dm_build_538.dm_build_485())
 	}
 }
 
-func (dm_build_201 *dm_build_151) dm_build_145() error {
-	if dm_build_201.dm_build_152.dm_build_1354 {
+func (dm_build_540 *dm_build_490) dm_build_484() error {
+	if dm_build_540.dm_build_491.dm_build_10 {
 
-		var bodyLen = dm_build_201.dm_build_148() - Dm_build_133
-		var msgLen = Dm_build_43 + bodyLen
-		var recv = dm_build_201.dm_build_152.dm_build_1348.Dm_build_1300(int(msgLen))
-		var calc = dm_build_201.dm_build_147(dm_build_201.dm_build_152.dm_build_1348, 0, msgLen)
+		var bodyLen = dm_build_540.dm_build_487() - Dm_build_472
+		var msgLen = Dm_build_381 + bodyLen
+		var recv = dm_build_540.dm_build_491.dm_build_4.Dm_build_1648(int(msgLen))
+		var calc = dm_build_540.dm_build_486(dm_build_540.dm_build_491.dm_build_4, 0, msgLen)
 		if recv != calc {
 			return ECGO_MSG_CHECK_ERROR.throw()
 		}
 
-		dm_build_201.dm_build_149(bodyLen)
-		dm_build_201.dm_build_152.dm_build_1348.Dm_build_1023(int(msgLen))
+		dm_build_540.dm_build_488(bodyLen)
+		dm_build_540.dm_build_491.dm_build_4.Dm_build_1371(int(msgLen))
 		return nil
 	} else {
-		var recv = dm_build_201.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_51)
-		var calc = dm_build_201.dm_build_146()
+		var recv = dm_build_540.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_389)
+		var calc = dm_build_540.dm_build_485()
 		if recv != calc {
 			return ECGO_MSG_CHECK_ERROR.throw()
 		}
@@ -795,290 +819,294 @@ func (dm_build_201 *dm_build_151) dm_build_145() error {
 	}
 }
 
-func (dm_build_203 *dm_build_151) dm_build_146() byte {
-	dm_build_204 := dm_build_203.dm_build_152.dm_build_1348.Dm_build_1276(0)
+func (dm_build_542 *dm_build_490) dm_build_485() byte {
+	dm_build_543 := dm_build_542.dm_build_491.dm_build_4.Dm_build_1624(0)
 
-	for i := 1; i < Dm_build_51; i++ {
-		dm_build_204 ^= dm_build_203.dm_build_152.dm_build_1348.Dm_build_1276(i)
+	for i := 1; i < Dm_build_389; i++ {
+		dm_build_543 ^= dm_build_542.dm_build_491.dm_build_4.Dm_build_1624(i)
 	}
 
-	return dm_build_204
+	return dm_build_543
 }
 
-func (dm_build_206 *dm_build_151) dm_build_147(dm_build_207 *Dm_build_1009, dm_build_208 int32, dm_build_209 int32) uint32 {
+func (dm_build_545 *dm_build_490) dm_build_486(dm_build_546 *Dm_build_1357, dm_build_547 int32, dm_build_548 int32) uint32 {
 
-	var dm_build_210 uint32 = 0xFFFFFFFF
-	var dm_build_211 = dm_build_208
-	var dm_build_212 = dm_build_209 - dm_build_208
-	var dm_build_213, dm_build_214 uint32
+	var dm_build_549 uint32 = 0xFFFFFFFF
+	var dm_build_550 = dm_build_547
+	var dm_build_551 = dm_build_548 - dm_build_547
+	var dm_build_552, dm_build_553 uint32
 
-	for dm_build_212 >= 8 {
-		dm_build_213 = dm_build_207.Dm_build_1300(int(dm_build_211)) ^ dm_build_210
-		dm_build_211 += ULINT_SIZE
+	for dm_build_551 >= 8 {
+		dm_build_552 = dm_build_546.Dm_build_1648(int(dm_build_550)) ^ dm_build_549
+		dm_build_550 += ULINT_SIZE
 
-		dm_build_214 = dm_build_207.Dm_build_1300(int(dm_build_211))
-		dm_build_211 += ULINT_SIZE
+		dm_build_553 = dm_build_546.Dm_build_1648(int(dm_build_550))
+		dm_build_550 += ULINT_SIZE
 
-		dm_build_210 = Dm_build_134[7][dm_build_213&0xFF] ^ Dm_build_134[6][(dm_build_213>>8)&0xFF] ^
-			Dm_build_134[5][(dm_build_213>>16)&0xFF] ^ Dm_build_134[4][(dm_build_213>>24)&0xFF] ^
-			Dm_build_134[3][dm_build_214&0xFF] ^ Dm_build_134[2][(dm_build_214>>8)&0xFF] ^
-			Dm_build_134[1][(dm_build_214>>16)&0xFF] ^ Dm_build_134[0][(dm_build_214>>24)&0xFF]
-		dm_build_212 -= 8
+		dm_build_549 = Dm_build_473[7][dm_build_552&0xFF] ^ Dm_build_473[6][(dm_build_552>>8)&0xFF] ^
+			Dm_build_473[5][(dm_build_552>>16)&0xFF] ^ Dm_build_473[4][(dm_build_552>>24)&0xFF] ^
+			Dm_build_473[3][dm_build_553&0xFF] ^ Dm_build_473[2][(dm_build_553>>8)&0xFF] ^
+			Dm_build_473[1][(dm_build_553>>16)&0xFF] ^ Dm_build_473[0][(dm_build_553>>24)&0xFF]
+		dm_build_551 -= 8
 	}
 
-	for dm_build_212 > 0 {
-		dm_build_210 = ((dm_build_210 >> 8) & 0x00FFFFFF) ^ Dm_build_134[0][(dm_build_210&0xFF)^uint32(dm_build_207.Dm_build_1294(int(dm_build_211)))]
-		dm_build_211++
-		dm_build_212--
+	for dm_build_551 > 0 {
+		dm_build_549 = ((dm_build_549 >> 8) & 0x00FFFFFF) ^ Dm_build_473[0][(dm_build_549&0xFF)^uint32(dm_build_546.Dm_build_1642(int(dm_build_550)))]
+		dm_build_550++
+		dm_build_551--
 	}
-	return ^dm_build_210
+	return ^dm_build_549
 }
 
-func (dm_build_216 *dm_build_151) dm_build_148() int32 {
-	return dm_build_216.dm_build_152.dm_build_1348.Dm_build_1282(Dm_build_47)
+func (dm_build_555 *dm_build_490) dm_build_487() int32 {
+	return dm_build_555.dm_build_491.dm_build_4.Dm_build_1630(Dm_build_385)
 }
 
-func (dm_build_218 *dm_build_151) dm_build_149(dm_build_219 int32) {
-	dm_build_218.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_47, dm_build_219)
+func (dm_build_557 *dm_build_490) dm_build_488(dm_build_558 int32) {
+	dm_build_557.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_385, dm_build_558)
 }
 
-func (dm_build_221 *dm_build_151) dm_build_150() int16 {
-	return dm_build_221.dm_build_153
+func (dm_build_560 *dm_build_490) dm_build_489() int16 {
+	return dm_build_560.dm_build_492
 }
 
-type dm_build_222 struct {
-	dm_build_151
+type dm_build_561 struct {
+	dm_build_490
 }
 
-func dm_build_223(dm_build_224 *dm_build_1345) *dm_build_222 {
-	dm_build_225 := new(dm_build_222)
-	dm_build_225.dm_build_156(dm_build_224, Dm_build_23)
-	return dm_build_225
+func dm_build_562(dm_build_563 *dm_build_2) *dm_build_561 {
+	dm_build_564 := new(dm_build_561)
+	dm_build_564.dm_build_495(dm_build_563, Dm_build_361)
+	return dm_build_564
 }
 
-type dm_build_226 struct {
-	dm_build_151
-	dm_build_227 string
+type dm_build_565 struct {
+	dm_build_490
+	dm_build_566 string
 }
 
-func dm_build_228(dm_build_229 *dm_build_1345, dm_build_230 *DmStatement, dm_build_231 string) *dm_build_226 {
-	dm_build_232 := new(dm_build_226)
-	dm_build_232.dm_build_160(dm_build_229, Dm_build_31, dm_build_230)
-	dm_build_232.dm_build_227 = dm_build_231
-	dm_build_232.dm_build_155.cursorName = dm_build_231
-	return dm_build_232
+func dm_build_567(dm_build_568 *dm_build_2, dm_build_569 *DmStatement, dm_build_570 string) *dm_build_565 {
+	dm_build_571 := new(dm_build_565)
+	dm_build_571.dm_build_499(dm_build_568, Dm_build_369, dm_build_569)
+	dm_build_571.dm_build_566 = dm_build_570
+	dm_build_571.dm_build_494.cursorName = dm_build_570
+	return dm_build_571
 }
 
-func (dm_build_234 *dm_build_226) dm_build_137() error {
-	dm_build_234.dm_build_152.dm_build_1348.Dm_build_1126(dm_build_234.dm_build_227, dm_build_234.dm_build_152.dm_build_1349.getServerEncoding(), dm_build_234.dm_build_152.dm_build_1349)
-	dm_build_234.dm_build_152.dm_build_1348.Dm_build_1064(1)
+func (dm_build_573 *dm_build_565) dm_build_476() error {
+	dm_build_573.dm_build_491.dm_build_4.Dm_build_1474(dm_build_573.dm_build_566, dm_build_573.dm_build_491.dm_build_5.getServerEncoding(), dm_build_573.dm_build_491.dm_build_5)
+	dm_build_573.dm_build_491.dm_build_4.Dm_build_1412(1)
 	return nil
 }
 
-const Dm_build_235 = 62
+const Dm_build_574 = 62
 
-type Dm_build_236 struct {
-	dm_build_259
-	dm_build_237 []OptParameter
+type Dm_build_575 struct {
+	dm_build_598
+	dm_build_576 []OptParameter
 }
 
-func dm_build_238(dm_build_239 *dm_build_1345, dm_build_240 *DmStatement, dm_build_241 []OptParameter) *Dm_build_236 {
-	dm_build_242 := new(Dm_build_236)
-	dm_build_242.dm_build_160(dm_build_239, Dm_build_41, dm_build_240)
-	dm_build_242.dm_build_237 = dm_build_241
-	return dm_build_242
+func dm_build_577(dm_build_578 *dm_build_2, dm_build_579 *DmStatement, dm_build_580 []OptParameter) *Dm_build_575 {
+	dm_build_581 := new(Dm_build_575)
+	dm_build_581.dm_build_499(dm_build_578, Dm_build_379, dm_build_579)
+	dm_build_581.dm_build_576 = dm_build_580
+	return dm_build_581
 }
 
-func (dm_build_244 *Dm_build_236) dm_build_137() error {
-	dm_build_245 := len(dm_build_244.dm_build_237)
+func (dm_build_583 *Dm_build_575) dm_build_476() error {
+	dm_build_584 := len(dm_build_583.dm_build_576)
 
-	if err := dm_build_244.dm_build_275(int32(dm_build_245), 1); err != nil {
+	if err := dm_build_583.dm_build_614(int32(dm_build_584), 1); err != nil {
 		return err
 	}
-	dm_build_244.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_235, 0)
+	dm_build_583.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_574, 0)
 
-	if dm_build_244.dm_build_152.dm_build_1349.MsgVersion >= Dm_build_8 {
-		dm_build_244.dm_build_290()
-		dm_build_244.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_257, byte(dm_build_244.dm_build_262))
+	if dm_build_583.dm_build_491.dm_build_5.MsgVersion >= Dm_build_345 {
+		dm_build_583.dm_build_630()
+		dm_build_583.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_596, byte(dm_build_583.dm_build_601))
 	}
 
-	dm_build_244.dm_build_152.dm_build_1348.Dm_build_1126(dm_build_244.dm_build_155.nativeSql, dm_build_244.dm_build_155.dmConn.getServerEncoding(), dm_build_244.dm_build_155.dmConn)
+	dm_build_583.dm_build_491.dm_build_4.Dm_build_1474(dm_build_583.dm_build_494.nativeSql, dm_build_583.dm_build_494.dmConn.getServerEncoding(), dm_build_583.dm_build_494.dmConn)
 
-	for _, param := range dm_build_244.dm_build_237 {
-		dm_build_244.dm_build_152.dm_build_1348.Dm_build_1052(param.ioType)
-		dm_build_244.dm_build_152.dm_build_1348.Dm_build_1064(int32(param.tp))
-		dm_build_244.dm_build_152.dm_build_1348.Dm_build_1064(int32(param.prec))
-		dm_build_244.dm_build_152.dm_build_1348.Dm_build_1064(int32(param.scale))
+	for _, param := range dm_build_583.dm_build_576 {
+		dm_build_583.dm_build_491.dm_build_4.Dm_build_1400(param.ioType)
+		dm_build_583.dm_build_491.dm_build_4.Dm_build_1412(int32(param.tp))
+		dm_build_583.dm_build_491.dm_build_4.Dm_build_1412(int32(param.prec))
+		dm_build_583.dm_build_491.dm_build_4.Dm_build_1412(int32(param.scale))
 	}
 
-	for _, param := range dm_build_244.dm_build_237 {
+	for _, param := range dm_build_583.dm_build_576 {
 		if param.bytes == nil {
-			dm_build_244.dm_build_152.dm_build_1348.Dm_build_1072(uint16(Dm_build_60))
+			dm_build_583.dm_build_491.dm_build_4.Dm_build_1420(uint16(Dm_build_398))
 		} else {
 			var dataBytes = param.bytes[:len(param.bytes)]
-			if len(dataBytes) > int(Dm_build_57) {
-				if dm_build_244.dm_build_152.dm_build_1349.MsgVersion >= Dm_build_11 && uint32(len(dataBytes)) < maxValue &&
+			if len(dataBytes) > int(Dm_build_395) {
+				if dm_build_583.dm_build_491.dm_build_5.MsgVersion >= Dm_build_348 && uint32(len(dataBytes)) < maxValue &&
 					isComplexType(param.tp, param.scale) {
-					dm_build_244.dm_build_152.dm_build_1348.Dm_build_1072(uint16(Dm_build_61))
-					dm_build_244.dm_build_152.dm_build_1348.Dm_build_1096(dataBytes)
+					dm_build_583.dm_build_491.dm_build_4.Dm_build_1420(uint16(Dm_build_399))
+					dm_build_583.dm_build_491.dm_build_4.Dm_build_1444(dataBytes)
 					continue
 				}
 				return ECGO_DATA_TOO_LONG.throw()
 			}
-			dm_build_244.dm_build_152.dm_build_1348.Dm_build_1102(dataBytes)
+			dm_build_583.dm_build_491.dm_build_4.Dm_build_1450(dataBytes)
 		}
 	}
 	return nil
 }
 
-func (dm_build_247 *Dm_build_236) dm_build_141() (interface{}, error) {
-	return dm_build_247.dm_build_259.dm_build_141()
+func (dm_build_586 *Dm_build_575) dm_build_480() (interface{}, error) {
+	return dm_build_586.dm_build_598.dm_build_480()
 }
 
 const (
-	Dm_build_248 int = 0x01
+	Dm_build_587 int = 0x01
 
-	Dm_build_249 int = 0x02
+	Dm_build_588 int = 0x02
 
-	Dm_build_250 int = 0x04
+	Dm_build_589 int = 0x04
 
-	Dm_build_251 int = 0x08
+	Dm_build_590 int = 0x08
 
-	Dm_build_252 int = 0x0100
+	Dm_build_591 int = 0x0100
 
-	Dm_build_253 int32 = 0x00
+	Dm_build_592 int32 = 0x00
 
-	Dm_build_254 int32 = 0x01
+	Dm_build_593 int32 = 0x01
 
-	Dm_build_255 int32 = 0x02
+	Dm_build_594 int32 = 0x02
 
-	Dm_build_256 int32 = 0x03
+	Dm_build_595 int32 = 0x03
 
-	Dm_build_257 = 48
+	Dm_build_596 = 48
 
-	Dm_build_258 = 59
+	Dm_build_597 = 59
 )
 
-type dm_build_259 struct {
-	dm_build_151
-	dm_build_260 [][]interface{}
-	dm_build_261 []parameter
+type dm_build_598 struct {
+	dm_build_490
+	dm_build_599 [][]interface{}
+	dm_build_600 []parameter
 
-	dm_build_262 int32
-	dm_build_263 int32
-	dm_build_264 int32
+	dm_build_601 int32
+	dm_build_602 int32
+	dm_build_603 int32
 }
 
-func dm_build_265(dm_build_266 *dm_build_1345, dm_build_267 int16, dm_build_268 *DmStatement) *dm_build_259 {
-	dm_build_269 := new(dm_build_259)
-	dm_build_269.dm_build_160(dm_build_266, dm_build_267, dm_build_268)
+func dm_build_604(dm_build_605 *dm_build_2, dm_build_606 int16, dm_build_607 *DmStatement) *dm_build_598 {
+	dm_build_608 := new(dm_build_598)
+	dm_build_608.dm_build_499(dm_build_605, dm_build_606, dm_build_607)
 
-	return dm_build_269
+	return dm_build_608
 }
 
-func dm_build_270(dm_build_271 *dm_build_1345, dm_build_272 *DmStatement, dm_build_273 [][]interface{}) *dm_build_259 {
-	dm_build_274 := new(dm_build_259)
+func dm_build_609(dm_build_610 *dm_build_2, dm_build_611 *DmStatement, dm_build_612 [][]interface{}) *dm_build_598 {
+	dm_build_613 := new(dm_build_598)
 
-	if dm_build_271.dm_build_1349.Execute2 {
-		dm_build_274.dm_build_160(dm_build_271, Dm_build_25, dm_build_272)
+	if dm_build_610.dm_build_5.Execute2 {
+		dm_build_613.dm_build_499(dm_build_610, Dm_build_363, dm_build_611)
 	} else {
-		dm_build_274.dm_build_160(dm_build_271, Dm_build_21, dm_build_272)
+		dm_build_613.dm_build_499(dm_build_610, Dm_build_359, dm_build_611)
 	}
 
-	dm_build_274.dm_build_261 = dm_build_272.bindParams
-	dm_build_274.dm_build_260 = dm_build_273
+	dm_build_613.dm_build_600 = dm_build_611.bindParams
+	dm_build_613.dm_build_599 = dm_build_612
 
-	return dm_build_274
+	return dm_build_613
 }
 
-func (dm_build_276 *dm_build_259) dm_build_275(dm_build_277 int32, dm_build_278 int64) error {
+func (dm_build_615 *dm_build_598) dm_build_614(dm_build_616 int32, dm_build_617 int64) error {
 
-	dm_build_279 := Dm_build_44
+	dm_build_618 := Dm_build_382
 
-	if dm_build_276.dm_build_152.dm_build_1349.autoCommit {
-		dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_279, 1)
+	if dm_build_615.dm_build_491.dm_build_5.autoCommit {
+		dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1544(dm_build_618, 1)
 	} else {
-		dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_279, 0)
+		dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1544(dm_build_618, 0)
 	}
 
-	if dm_build_277 > PARAM_COUNT_LIMIT {
+	if dm_build_616 > PARAM_COUNT_LIMIT {
 		return ECGO_PARAM_COUNT_LIMIT.throw()
 	}
-	dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1224(dm_build_279, uint16(dm_build_277))
+	dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1572(dm_build_618, uint16(dm_build_616))
 
-	dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_279, 1)
+	dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1544(dm_build_618, 1)
 
-	dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1208(dm_build_279, dm_build_278)
+	dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1556(dm_build_618, dm_build_617)
 
-	dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1208(dm_build_279, dm_build_276.dm_build_155.cursorUpdateRow)
+	dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1556(dm_build_618, dm_build_615.dm_build_494.cursorUpdateRow)
 
-	if dm_build_276.dm_build_155.maxRows <= 0 || dm_build_276.dm_build_155.dmConn.dmConnector.enRsCache {
-		dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1208(dm_build_279, INT64_MAX)
+	if dm_build_615.dm_build_494.maxRows <= 0 || dm_build_615.dm_build_494.dmConn.dmConnector.enRsCache {
+		dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1556(dm_build_618, INT64_MAX)
 	} else {
-		dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1208(dm_build_279, dm_build_276.dm_build_155.maxRows)
+		dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1556(dm_build_618, dm_build_615.dm_build_494.maxRows)
 	}
 
-	dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_279, 1)
+	dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1544(dm_build_618, 1)
 
-	if dm_build_276.dm_build_152.dm_build_1349.dmConnector.continueBatchOnError {
-		dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_279, 1)
-	} else {
-		dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_279, 0)
+	var dm_build_619 byte = 0
+	if dm_build_615.dm_build_491.dm_build_5.dmConnector.continueBatchOnError {
+		dm_build_619 = 1
 	}
 
-	dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_279, 0)
+	if dm_build_615.dm_build_494.multiRowsError {
+		dm_build_619 = dm_build_619 | (1 << 7)
+	}
+	dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1544(dm_build_618, dm_build_619)
 
-	dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_279, 0)
+	dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1544(dm_build_618, 0)
 
-	if dm_build_276.dm_build_155.queryTimeout == 0 {
-		dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1204(dm_build_279, -1)
+	dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1544(dm_build_618, 0)
+
+	if dm_build_615.dm_build_494.queryTimeout == 0 {
+		dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1552(dm_build_618, -1)
 	} else {
-		dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1204(dm_build_279, dm_build_276.dm_build_155.queryTimeout)
+		dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1552(dm_build_618, dm_build_615.dm_build_494.queryTimeout)
 	}
 
-	dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1204(dm_build_279, dm_build_276.dm_build_152.dm_build_1349.dmConnector.batchAllowMaxErrors)
+	dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1552(dm_build_618, dm_build_615.dm_build_491.dm_build_5.dmConnector.batchAllowMaxErrors)
 
-	if dm_build_276.dm_build_155.innerExec {
-		dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_279, 1)
+	if dm_build_615.dm_build_494.innerExec {
+		dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1544(dm_build_618, 1)
 	} else {
-		dm_build_279 += dm_build_276.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_279, 0)
+		dm_build_618 += dm_build_615.dm_build_491.dm_build_4.Dm_build_1544(dm_build_618, 0)
 	}
 	return nil
 }
 
-func (dm_build_281 *dm_build_259) dm_build_137() error {
-	var dm_build_282 int32
-	var dm_build_283 int64
+func (dm_build_621 *dm_build_598) dm_build_476() error {
+	var dm_build_622 int32
+	var dm_build_623 int64
 
-	if dm_build_281.dm_build_261 != nil {
-		dm_build_282 = int32(len(dm_build_281.dm_build_261))
+	if dm_build_621.dm_build_600 != nil {
+		dm_build_622 = int32(len(dm_build_621.dm_build_600))
 	} else {
-		dm_build_282 = 0
+		dm_build_622 = 0
 	}
 
-	if dm_build_281.dm_build_260 != nil {
-		dm_build_283 = int64(len(dm_build_281.dm_build_260))
+	if dm_build_621.dm_build_599 != nil {
+		dm_build_623 = int64(len(dm_build_621.dm_build_599))
 	} else {
-		dm_build_283 = 0
+		dm_build_623 = 0
 	}
 
-	if err := dm_build_281.dm_build_275(dm_build_282, dm_build_283); err != nil {
+	if err := dm_build_621.dm_build_614(dm_build_622, dm_build_623); err != nil {
 		return err
 	}
 
-	if dm_build_281.dm_build_152.dm_build_1349.MsgVersion >= Dm_build_8 {
-		dm_build_281.dm_build_290()
-		dm_build_281.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_257, byte(dm_build_281.dm_build_262))
+	if dm_build_621.dm_build_491.dm_build_5.MsgVersion >= Dm_build_345 {
+		dm_build_621.dm_build_630()
+		dm_build_621.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_596, byte(dm_build_621.dm_build_601))
 	}
 
-	if dm_build_282 > 0 {
-		err := dm_build_281.dm_build_284(dm_build_281.dm_build_261)
+	if dm_build_622 > 0 {
+		err := dm_build_621.dm_build_624(dm_build_621.dm_build_600)
 		if err != nil {
 			return err
 		}
-		if dm_build_281.dm_build_260 != nil && len(dm_build_281.dm_build_260) > 0 {
-			for _, paramObject := range dm_build_281.dm_build_260 {
-				if err := dm_build_281.dm_build_287(paramObject); err != nil {
+		if dm_build_621.dm_build_599 != nil && len(dm_build_621.dm_build_599) > 0 {
+			for _, paramObject := range dm_build_621.dm_build_599 {
+				if err := dm_build_621.dm_build_627(paramObject); err != nil {
 					return err
 				}
 			}
@@ -1088,8 +1116,8 @@ func (dm_build_281 *dm_build_259) dm_build_137() error {
 	return nil
 }
 
-func (dm_build_285 *dm_build_259) dm_build_284(dm_build_286 []parameter) error {
-	for _, param := range dm_build_286 {
+func (dm_build_625 *dm_build_598) dm_build_624(dm_build_626 []parameter) error {
+	for _, param := range dm_build_626 {
 		if param.mask == MASK_ORACLE_DATE {
 
 			param.scale = param.scale | ORACLE_DATE_SCALE_MASK
@@ -1103,12 +1131,12 @@ func (dm_build_285 *dm_build_259) dm_build_284(dm_build_286 []parameter) error {
 		}
 
 		if param.colType == CURSOR && param.ioType == IO_TYPE_OUT {
-			dm_build_285.dm_build_152.dm_build_1348.Dm_build_1056(IO_TYPE_INOUT)
+			dm_build_625.dm_build_491.dm_build_4.Dm_build_1404(IO_TYPE_INOUT)
 		} else {
-			dm_build_285.dm_build_152.dm_build_1348.Dm_build_1056(param.ioType)
+			dm_build_625.dm_build_491.dm_build_4.Dm_build_1404(param.ioType)
 		}
 
-		dm_build_285.dm_build_152.dm_build_1348.Dm_build_1064(param.colType)
+		dm_build_625.dm_build_491.dm_build_4.Dm_build_1412(param.colType)
 
 		lprec := param.prec
 		lscale := param.scale
@@ -1141,25 +1169,25 @@ func (dm_build_285 *dm_build_259) dm_build_284(dm_build_286 []parameter) error {
 			}
 		}
 
-		dm_build_285.dm_build_152.dm_build_1348.Dm_build_1064(lprec)
+		dm_build_625.dm_build_491.dm_build_4.Dm_build_1412(lprec)
 
-		dm_build_285.dm_build_152.dm_build_1348.Dm_build_1064(lscale)
+		dm_build_625.dm_build_491.dm_build_4.Dm_build_1412(lscale)
 
 		switch param.colType {
 		case ARRAY, SARRAY:
-			err := packArray(typeDesc, dm_build_285.dm_build_152.dm_build_1348)
+			err := packArray(typeDesc, dm_build_625.dm_build_491.dm_build_4)
 			if err != nil {
 				return err
 			}
 
 		case PLTYPE_RECORD:
-			err := packRecord(typeDesc, dm_build_285.dm_build_152.dm_build_1348)
+			err := packRecord(typeDesc, dm_build_625.dm_build_491.dm_build_4)
 			if err != nil {
 				return err
 			}
 
 		case CLASS:
-			err := packClass(typeDesc, dm_build_285.dm_build_152.dm_build_1348)
+			err := packClass(typeDesc, dm_build_625.dm_build_491.dm_build_4)
 			if err != nil {
 				return err
 			}
@@ -1170,45 +1198,45 @@ func (dm_build_285 *dm_build_259) dm_build_284(dm_build_286 []parameter) error {
 	return nil
 }
 
-func (dm_build_288 *dm_build_259) dm_build_287(dm_build_289 []interface{}) error {
-	for i := 0; i < len(dm_build_288.dm_build_261); i++ {
+func (dm_build_628 *dm_build_598) dm_build_627(dm_build_629 []interface{}) error {
+	for i := 0; i < len(dm_build_628.dm_build_600); i++ {
 
-		if dm_build_288.dm_build_261[i].colType == CURSOR {
-			dm_build_288.dm_build_152.dm_build_1348.Dm_build_1060(ULINT_SIZE)
-			dm_build_288.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_288.dm_build_261[i].cursorStmt.id)
+		if dm_build_628.dm_build_600[i].colType == CURSOR {
+			dm_build_628.dm_build_491.dm_build_4.Dm_build_1408(ULINT_SIZE)
+			dm_build_628.dm_build_491.dm_build_4.Dm_build_1412(dm_build_628.dm_build_600[i].cursorStmt.id)
 			continue
 		}
 
-		if dm_build_288.dm_build_261[i].ioType == IO_TYPE_OUT {
+		if dm_build_628.dm_build_600[i].ioType == IO_TYPE_OUT {
 			continue
 		}
 
-		if dm_build_289[i] == nil {
-			dm_build_288.dm_build_152.dm_build_1348.Dm_build_1072(uint16(Dm_build_60))
+		if dm_build_629[i] == nil {
+			dm_build_628.dm_build_491.dm_build_4.Dm_build_1420(uint16(Dm_build_398))
 		} else {
-			switch dm_build_289[i].(type) {
+			switch dm_build_629[i].(type) {
 			case []byte:
-				if dataBytes, ok := dm_build_289[i].([]byte); ok {
-					if len(dataBytes) > int(Dm_build_57) {
-						if dm_build_288.dm_build_152.dm_build_1349.MsgVersion >= Dm_build_11 && uint32(len(dataBytes)) < maxValue &&
-							isComplexType(int(dm_build_288.dm_build_261[i].colType), int(dm_build_288.dm_build_261[i].scale)) {
-							dm_build_288.dm_build_152.dm_build_1348.Dm_build_1072(uint16(Dm_build_61))
-							dm_build_288.dm_build_152.dm_build_1348.Dm_build_1096(dataBytes)
+				if dataBytes, ok := dm_build_629[i].([]byte); ok {
+					if len(dataBytes) > int(Dm_build_395) {
+						if dm_build_628.dm_build_491.dm_build_5.MsgVersion >= Dm_build_348 && uint32(len(dataBytes)) < maxValue &&
+							isComplexType(int(dm_build_628.dm_build_600[i].colType), int(dm_build_628.dm_build_600[i].scale)) {
+							dm_build_628.dm_build_491.dm_build_4.Dm_build_1420(uint16(Dm_build_399))
+							dm_build_628.dm_build_491.dm_build_4.Dm_build_1444(dataBytes)
 							continue
 						}
 						return ECGO_DATA_TOO_LONG.throw()
 					}
-					dm_build_288.dm_build_152.dm_build_1348.Dm_build_1102(dataBytes)
+					dm_build_628.dm_build_491.dm_build_4.Dm_build_1450(dataBytes)
 				}
 			case int:
-				if dm_build_289[i] == ParamDataEnum_Null {
-					dm_build_288.dm_build_152.dm_build_1348.Dm_build_1072(uint16(Dm_build_60))
-				} else if dm_build_289[i] == ParamDataEnum_OFF_ROW {
-					dm_build_288.dm_build_152.dm_build_1348.Dm_build_1060(0)
+				if dm_build_629[i] == ParamDataEnum_Null {
+					dm_build_628.dm_build_491.dm_build_4.Dm_build_1420(uint16(Dm_build_398))
+				} else if dm_build_629[i] == ParamDataEnum_OFF_ROW {
+					dm_build_628.dm_build_491.dm_build_4.Dm_build_1408(0)
 				}
 			case lobCtl:
-				dm_build_288.dm_build_152.dm_build_1348.Dm_build_1072(uint16(Dm_build_58))
-				dm_build_288.dm_build_152.dm_build_1348.Dm_build_1092(dm_build_289[i].(lobCtl).value)
+				dm_build_628.dm_build_491.dm_build_4.Dm_build_1420(uint16(Dm_build_396))
+				dm_build_628.dm_build_491.dm_build_4.Dm_build_1440(dm_build_629[i].(lobCtl).value)
 			default:
 				return fmt.Errorf("Bind param data failed by invalid param data type: ")
 			}
@@ -1218,343 +1246,346 @@ func (dm_build_288 *dm_build_259) dm_build_287(dm_build_289 []interface{}) error
 	return nil
 }
 
-func (dm_build_291 *dm_build_259) dm_build_290() int32 {
-	dm_build_291.dm_build_262 = Dm_build_254
-	dm_build_291.dm_build_263 = 1
-	return dm_build_291.dm_build_262
+func (dm_build_631 *dm_build_598) dm_build_630() int32 {
+	dm_build_631.dm_build_601 = Dm_build_593
+	dm_build_631.dm_build_602 = 1
+	return dm_build_631.dm_build_601
 }
 
-func (dm_build_293 *dm_build_259) dm_build_141() (interface{}, error) {
-	dm_build_294 := execRetInfo{}
-	dm_build_295 := dm_build_293.dm_build_155.dmConn
+func (dm_build_633 *dm_build_598) dm_build_480() (interface{}, error) {
+	dm_build_634 := execRetInfo{}
 
-	dm_build_296 := Dm_build_44
+	dm_build_634.nativeSQL = dm_build_633.dm_build_494.nativeSql
 
-	dm_build_294.retSqlType = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1279(dm_build_296)
-	dm_build_296 += USINT_SIZE
+	dm_build_635 := dm_build_633.dm_build_494.dmConn
 
-	dm_build_297 := dm_build_293.dm_build_152.dm_build_1348.Dm_build_1279(dm_build_296)
-	dm_build_296 += USINT_SIZE
+	dm_build_636 := Dm_build_382
 
-	dm_build_294.updateCount = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1285(dm_build_296)
-	dm_build_296 += DDWORD_SIZE
+	dm_build_634.retSqlType = dm_build_633.dm_build_491.dm_build_4.Dm_build_1627(dm_build_636)
+	dm_build_636 += USINT_SIZE
 
-	dm_build_298 := dm_build_293.dm_build_152.dm_build_1348.Dm_build_1297(dm_build_296)
-	dm_build_296 += USINT_SIZE
+	dm_build_637 := dm_build_633.dm_build_491.dm_build_4.Dm_build_1627(dm_build_636)
+	dm_build_636 += USINT_SIZE
 
-	dm_build_294.rsUpdatable = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1276(dm_build_296) != 0
-	dm_build_296 += BYTE_SIZE
+	dm_build_634.updateCount = dm_build_633.dm_build_491.dm_build_4.Dm_build_1633(dm_build_636)
+	dm_build_636 += DDWORD_SIZE
 
-	dm_build_299 := dm_build_293.dm_build_152.dm_build_1348.Dm_build_1279(dm_build_296)
-	dm_build_296 += ULINT_SIZE
+	dm_build_638 := dm_build_633.dm_build_491.dm_build_4.Dm_build_1645(dm_build_636)
+	dm_build_636 += USINT_SIZE
 
-	dm_build_294.printLen = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1282(dm_build_296)
-	dm_build_296 += ULINT_SIZE
+	dm_build_634.rsUpdatable = dm_build_633.dm_build_491.dm_build_4.Dm_build_1624(dm_build_636) != 0
+	dm_build_636 += BYTE_SIZE
 
-	var dm_build_300 int16 = -1
-	if dm_build_294.retSqlType == Dm_build_110 || dm_build_294.retSqlType == Dm_build_111 {
-		dm_build_294.rowid = 0
+	dm_build_639 := dm_build_633.dm_build_491.dm_build_4.Dm_build_1627(dm_build_636)
+	dm_build_636 += ULINT_SIZE
 
-		dm_build_294.rsBdta = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1276(dm_build_296) == Dm_build_123
-		dm_build_296 += BYTE_SIZE
+	dm_build_634.printLen = dm_build_633.dm_build_491.dm_build_4.Dm_build_1630(dm_build_636)
+	dm_build_636 += ULINT_SIZE
 
-		dm_build_300 = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1279(dm_build_296)
-		dm_build_296 += USINT_SIZE
-		dm_build_296 += 5
+	var dm_build_640 int16 = -1
+	if dm_build_634.retSqlType == Dm_build_448 || dm_build_634.retSqlType == Dm_build_449 {
+		dm_build_634.rowid = 0
+
+		dm_build_634.rsBdta = dm_build_633.dm_build_491.dm_build_4.Dm_build_1624(dm_build_636) == Dm_build_462
+		dm_build_636 += BYTE_SIZE
+
+		dm_build_640 = dm_build_633.dm_build_491.dm_build_4.Dm_build_1627(dm_build_636)
+		dm_build_636 += USINT_SIZE
+		dm_build_636 += 5
 	} else {
-		dm_build_294.rowid = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1285(dm_build_296)
-		dm_build_296 += DDWORD_SIZE
+		dm_build_634.rowid = dm_build_633.dm_build_491.dm_build_4.Dm_build_1633(dm_build_636)
+		dm_build_636 += DDWORD_SIZE
 	}
 
-	dm_build_294.execId = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1282(dm_build_296)
-	dm_build_296 += ULINT_SIZE
+	dm_build_634.execId = dm_build_633.dm_build_491.dm_build_4.Dm_build_1630(dm_build_636)
+	dm_build_636 += ULINT_SIZE
 
-	dm_build_294.rsCacheOffset = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1282(dm_build_296)
-	dm_build_296 += ULINT_SIZE
+	dm_build_634.rsCacheOffset = dm_build_633.dm_build_491.dm_build_4.Dm_build_1630(dm_build_636)
+	dm_build_636 += ULINT_SIZE
 
-	dm_build_301 := dm_build_293.dm_build_152.dm_build_1348.Dm_build_1276(dm_build_296)
-	dm_build_296 += BYTE_SIZE
-	dm_build_302 := (dm_build_301 & 0x01) == 0x01
+	dm_build_641 := dm_build_633.dm_build_491.dm_build_4.Dm_build_1624(dm_build_636)
+	dm_build_636 += BYTE_SIZE
+	dm_build_642 := (dm_build_641 & 0x01) == 0x01
 
-	dm_build_295.TrxStatus = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1282(dm_build_296)
-	dm_build_295.setTrxFinish(dm_build_295.TrxStatus)
-	dm_build_296 += ULINT_SIZE
+	dm_build_635.TrxStatus = dm_build_633.dm_build_491.dm_build_4.Dm_build_1630(dm_build_636)
+	dm_build_635.setTrxFinish(dm_build_635.TrxStatus)
+	dm_build_636 += ULINT_SIZE
 
-	if dm_build_294.printLen > 0 {
-		bytes := dm_build_293.dm_build_152.dm_build_1348.Dm_build_1159(int(dm_build_294.printLen))
-		dm_build_294.printMsg = Dm_build_650.Dm_build_807(bytes, 0, len(bytes), dm_build_295.getServerEncoding(), dm_build_295)
+	if dm_build_634.printLen > 0 {
+		bytes := dm_build_633.dm_build_491.dm_build_4.Dm_build_1507(int(dm_build_634.printLen))
+		dm_build_634.printMsg = Dm_build_998.Dm_build_1155(bytes, 0, len(bytes), dm_build_635.getServerEncoding(), dm_build_635)
 	}
 
-	if dm_build_298 > 0 {
-		dm_build_294.outParamDatas = dm_build_293.dm_build_303(int(dm_build_298))
+	if dm_build_638 > 0 {
+		dm_build_634.outParamDatas = dm_build_633.dm_build_643(int(dm_build_638))
 	}
 
-	switch dm_build_294.retSqlType {
-	case Dm_build_112:
-		dm_build_295.dmConnector.localTimezone = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1135()
-	case Dm_build_110:
-		dm_build_294.hasResultSet = true
-		if dm_build_297 > 0 {
-			dm_build_293.dm_build_155.columns = dm_build_293.dm_build_312(int(dm_build_297), dm_build_294.rsBdta)
+	switch dm_build_634.retSqlType {
+	case Dm_build_451:
+		dm_build_635.dmConnector.localTimezone = dm_build_633.dm_build_491.dm_build_4.Dm_build_1483()
+	case Dm_build_448:
+		dm_build_634.hasResultSet = true
+		if dm_build_637 > 0 {
+			dm_build_633.dm_build_494.columns = dm_build_633.dm_build_652(int(dm_build_637), dm_build_634.rsBdta)
 		}
-		dm_build_293.dm_build_322(&dm_build_294, len(dm_build_293.dm_build_155.columns), int(dm_build_299), int(dm_build_300))
-	case Dm_build_111:
-		if dm_build_297 > 0 || dm_build_299 > 0 {
-			dm_build_294.hasResultSet = true
+		dm_build_633.dm_build_662(&dm_build_634, len(dm_build_633.dm_build_494.columns), int(dm_build_639), int(dm_build_640))
+	case Dm_build_449:
+		if dm_build_637 > 0 || dm_build_639 > 0 {
+			dm_build_634.hasResultSet = true
 		}
-		if dm_build_297 > 0 {
-			dm_build_293.dm_build_155.columns = dm_build_293.dm_build_312(int(dm_build_297), dm_build_294.rsBdta)
+		if dm_build_637 > 0 {
+			dm_build_633.dm_build_494.columns = dm_build_633.dm_build_652(int(dm_build_637), dm_build_634.rsBdta)
 		}
-		dm_build_293.dm_build_322(&dm_build_294, len(dm_build_293.dm_build_155.columns), int(dm_build_299), int(dm_build_300))
-	case Dm_build_113:
-		dm_build_295.IsoLevel = int32(dm_build_293.dm_build_152.dm_build_1348.Dm_build_1135())
-		dm_build_295.ReadOnly = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1132() == 1
-	case Dm_build_106:
-		dm_build_295.Schema = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1180(dm_build_295.getServerEncoding(), dm_build_295)
-	case Dm_build_103:
-		dm_build_294.explain = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1180(dm_build_295.getServerEncoding(), dm_build_295)
+		dm_build_633.dm_build_662(&dm_build_634, len(dm_build_633.dm_build_494.columns), int(dm_build_639), int(dm_build_640))
+	case Dm_build_452:
+		dm_build_635.IsoLevel = int32(dm_build_633.dm_build_491.dm_build_4.Dm_build_1483())
+		dm_build_635.ReadOnly = dm_build_633.dm_build_491.dm_build_4.Dm_build_1480() == 1
+	case Dm_build_444:
+		dm_build_635.Schema = dm_build_633.dm_build_491.dm_build_4.Dm_build_1528(dm_build_635.getServerEncoding(), dm_build_635)
+	case Dm_build_441:
+		dm_build_634.explain = dm_build_633.dm_build_491.dm_build_4.Dm_build_1528(dm_build_635.getServerEncoding(), dm_build_635)
 
-	case Dm_build_107, Dm_build_109, Dm_build_108:
-		if dm_build_302 {
+	case Dm_build_445, Dm_build_447, Dm_build_446:
+		if dm_build_642 {
 
-			counts := dm_build_293.dm_build_152.dm_build_1348.Dm_build_1138()
+			counts := dm_build_633.dm_build_491.dm_build_4.Dm_build_1486()
 			rowCounts := make([]int64, counts)
 			for i := 0; i < int(counts); i++ {
-				rowCounts[i] = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1141()
+				rowCounts[i] = dm_build_633.dm_build_491.dm_build_4.Dm_build_1489()
 			}
-			dm_build_294.updateCounts = rowCounts
+			dm_build_634.updateCounts = rowCounts
 		}
 
-		_ = dm_build_293.dm_build_334(&dm_build_294)
+		_ = dm_build_633.dm_build_674(&dm_build_634)
 
-		if dm_build_293.dm_build_154 == EC_BP_WITH_ERROR.ErrCode {
-			_ = dm_build_293.dm_build_328(dm_build_294.updateCounts)
+		if dm_build_633.dm_build_493 == EC_BP_WITH_ERROR.ErrCode {
+			_ = dm_build_633.dm_build_668(dm_build_634.updateCounts)
 		}
-	case Dm_build_116:
-		length := dm_build_293.dm_build_152.dm_build_1348.Dm_build_1150()
-		dm_build_295.FormatDate = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1175(int(length), dm_build_295.getServerEncoding(), dm_build_295)
-	case Dm_build_118:
+	case Dm_build_455:
+		len := dm_build_633.dm_build_491.dm_build_4.Dm_build_1498()
+		dm_build_635.FormatDate = dm_build_633.dm_build_491.dm_build_4.Dm_build_1523(int(len), dm_build_635.getServerEncoding(), dm_build_635)
+	case Dm_build_457:
 
-		length := dm_build_293.dm_build_152.dm_build_1348.Dm_build_1150()
-		dm_build_295.FormatTimestamp = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1175(int(length), dm_build_295.getServerEncoding(), dm_build_295)
-	case Dm_build_119:
+		len := dm_build_633.dm_build_491.dm_build_4.Dm_build_1498()
+		dm_build_635.FormatTimestamp = dm_build_633.dm_build_491.dm_build_4.Dm_build_1523(int(len), dm_build_635.getServerEncoding(), dm_build_635)
+	case Dm_build_458:
 
-		length := dm_build_293.dm_build_152.dm_build_1348.Dm_build_1150()
-		dm_build_295.FormatTimestampTZ = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1175(int(length), dm_build_295.getServerEncoding(), dm_build_295)
-	case Dm_build_117:
-		length := dm_build_293.dm_build_152.dm_build_1348.Dm_build_1150()
-		dm_build_295.FormatTime = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1175(int(length), dm_build_295.getServerEncoding(), dm_build_295)
-	case Dm_build_120:
-		length := dm_build_293.dm_build_152.dm_build_1348.Dm_build_1150()
-		dm_build_295.FormatTimeTZ = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1175(int(length), dm_build_295.getServerEncoding(), dm_build_295)
-	case Dm_build_121:
-		dm_build_295.OracleDateLanguage = dm_build_293.dm_build_152.dm_build_1348.Dm_build_1150()
+		len := dm_build_633.dm_build_491.dm_build_4.Dm_build_1498()
+		dm_build_635.FormatTimestampTZ = dm_build_633.dm_build_491.dm_build_4.Dm_build_1523(int(len), dm_build_635.getServerEncoding(), dm_build_635)
+	case Dm_build_456:
+		len := dm_build_633.dm_build_491.dm_build_4.Dm_build_1498()
+		dm_build_635.FormatTime = dm_build_633.dm_build_491.dm_build_4.Dm_build_1523(int(len), dm_build_635.getServerEncoding(), dm_build_635)
+	case Dm_build_459:
+		len := dm_build_633.dm_build_491.dm_build_4.Dm_build_1498()
+		dm_build_635.FormatTimeTZ = dm_build_633.dm_build_491.dm_build_4.Dm_build_1523(int(len), dm_build_635.getServerEncoding(), dm_build_635)
+	case Dm_build_460:
+		dm_build_635.OracleDateLanguage = dm_build_633.dm_build_491.dm_build_4.Dm_build_1498()
 	}
 
-	return &dm_build_294, nil
+	return &dm_build_634, nil
 }
 
-func (dm_build_304 *dm_build_259) dm_build_303(dm_build_305 int) [][]byte {
-	dm_build_306 := make([]int, dm_build_305)
+func (dm_build_644 *dm_build_598) dm_build_643(dm_build_645 int) [][]byte {
+	dm_build_646 := make([]int, dm_build_645)
 
-	dm_build_307 := 0
-	for i := 0; i < len(dm_build_304.dm_build_261); i++ {
-		if dm_build_304.dm_build_261[i].ioType == IO_TYPE_INOUT || dm_build_304.dm_build_261[i].ioType == IO_TYPE_OUT {
-			dm_build_306[dm_build_307] = i
-			dm_build_307++
+	dm_build_647 := 0
+	for i := 0; i < len(dm_build_644.dm_build_600); i++ {
+		if dm_build_644.dm_build_600[i].ioType == IO_TYPE_INOUT || dm_build_644.dm_build_600[i].ioType == IO_TYPE_OUT {
+			dm_build_646[dm_build_647] = i
+			dm_build_647++
 		}
 	}
 
-	dm_build_308 := make([][]byte, len(dm_build_304.dm_build_261))
-	var dm_build_309 int32
-	var dm_build_310 bool
-	var dm_build_311 []byte = nil
-	for i := 0; i < dm_build_305; i++ {
-		dm_build_310 = false
-		dm_build_309 = int32(dm_build_304.dm_build_152.dm_build_1348.Dm_build_1153())
+	dm_build_648 := make([][]byte, len(dm_build_644.dm_build_600))
+	var dm_build_649 int32
+	var dm_build_650 bool
+	var dm_build_651 []byte = nil
+	for i := 0; i < dm_build_645; i++ {
+		dm_build_650 = false
+		dm_build_649 = int32(dm_build_644.dm_build_491.dm_build_4.Dm_build_1501())
 
-		if dm_build_309 == Dm_build_60 {
-			dm_build_309 = 0
-			dm_build_310 = true
-		} else if dm_build_309 == Dm_build_61 {
-			dm_build_309 = dm_build_304.dm_build_152.dm_build_1348.Dm_build_1138()
+		if dm_build_649 == Dm_build_398 {
+			dm_build_649 = 0
+			dm_build_650 = true
+		} else if dm_build_649 == Dm_build_399 {
+			dm_build_649 = dm_build_644.dm_build_491.dm_build_4.Dm_build_1486()
 		}
 
-		if dm_build_310 {
-			dm_build_308[dm_build_306[i]] = nil
+		if dm_build_650 {
+			dm_build_648[dm_build_646[i]] = nil
 		} else {
-			dm_build_311 = dm_build_304.dm_build_152.dm_build_1348.Dm_build_1159(int(dm_build_309))
-			dm_build_308[dm_build_306[i]] = dm_build_311
+			dm_build_651 = dm_build_644.dm_build_491.dm_build_4.Dm_build_1507(int(dm_build_649))
+			dm_build_648[dm_build_646[i]] = dm_build_651
 		}
 	}
 
-	return dm_build_308
+	return dm_build_648
 }
 
-func (dm_build_313 *dm_build_259) dm_build_312(dm_build_314 int, _ bool) []column {
-	dm_build_316 := dm_build_313.dm_build_152.dm_build_1349.getServerEncoding()
-	var dm_build_317, dm_build_318, dm_build_319, dm_build_320 int16
-	dm_build_321 := make([]column, dm_build_314)
-	for i := 0; i < dm_build_314; i++ {
-		dm_build_321[i].InitColumn()
+func (dm_build_653 *dm_build_598) dm_build_652(dm_build_654 int, _ bool) []column {
+	dm_build_656 := dm_build_653.dm_build_491.dm_build_5.getServerEncoding()
+	var dm_build_657, dm_build_658, dm_build_659, dm_build_660 int16
+	dm_build_661 := make([]column, dm_build_654)
+	for i := 0; i < dm_build_654; i++ {
+		dm_build_661[i].InitColumn()
 
-		dm_build_321[i].colType = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1138()
+		dm_build_661[i].colType = dm_build_653.dm_build_491.dm_build_4.Dm_build_1486()
 
-		dm_build_321[i].prec = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1138()
+		dm_build_661[i].prec = dm_build_653.dm_build_491.dm_build_4.Dm_build_1486()
 
-		dm_build_321[i].scale = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1138()
+		dm_build_661[i].scale = dm_build_653.dm_build_491.dm_build_4.Dm_build_1486()
 
-		dm_build_321[i].nullable = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1138() != 0
+		dm_build_661[i].nullable = dm_build_653.dm_build_491.dm_build_4.Dm_build_1486() != 0
 
-		itemFlag := dm_build_313.dm_build_152.dm_build_1348.Dm_build_1135()
-		dm_build_321[i].lob = int(itemFlag)&Dm_build_249 != 0
-		dm_build_321[i].identity = int(itemFlag)&Dm_build_248 != 0
-		dm_build_321[i].readonly = int(itemFlag)&Dm_build_250 != 0
+		itemFlag := dm_build_653.dm_build_491.dm_build_4.Dm_build_1483()
+		dm_build_661[i].lob = int(itemFlag)&Dm_build_588 != 0
+		dm_build_661[i].identity = int(itemFlag)&Dm_build_587 != 0
+		dm_build_661[i].readonly = int(itemFlag)&Dm_build_589 != 0
 
-		dm_build_313.dm_build_152.dm_build_1348.Dm_build_1034(4, false, true)
+		dm_build_653.dm_build_491.dm_build_4.Dm_build_1382(4, false, true)
 
-		dm_build_313.dm_build_152.dm_build_1348.Dm_build_1034(2, false, true)
+		dm_build_653.dm_build_491.dm_build_4.Dm_build_1382(2, false, true)
 
-		dm_build_317 = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1135()
+		dm_build_657 = dm_build_653.dm_build_491.dm_build_4.Dm_build_1483()
 
-		dm_build_318 = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1135()
+		dm_build_658 = dm_build_653.dm_build_491.dm_build_4.Dm_build_1483()
 
-		dm_build_319 = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1135()
+		dm_build_659 = dm_build_653.dm_build_491.dm_build_4.Dm_build_1483()
 
-		dm_build_320 = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1135()
-		dm_build_321[i].name = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1175(int(dm_build_317), dm_build_316, dm_build_313.dm_build_152.dm_build_1349)
-		dm_build_321[i].typeName = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1175(int(dm_build_318), dm_build_316, dm_build_313.dm_build_152.dm_build_1349)
-		dm_build_321[i].tableName = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1175(int(dm_build_319), dm_build_316, dm_build_313.dm_build_152.dm_build_1349)
-		dm_build_321[i].schemaName = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1175(int(dm_build_320), dm_build_316, dm_build_313.dm_build_152.dm_build_1349)
+		dm_build_660 = dm_build_653.dm_build_491.dm_build_4.Dm_build_1483()
+		dm_build_661[i].name = dm_build_653.dm_build_491.dm_build_4.Dm_build_1523(int(dm_build_657), dm_build_656, dm_build_653.dm_build_491.dm_build_5)
+		dm_build_661[i].typeName = dm_build_653.dm_build_491.dm_build_4.Dm_build_1523(int(dm_build_658), dm_build_656, dm_build_653.dm_build_491.dm_build_5)
+		dm_build_661[i].tableName = dm_build_653.dm_build_491.dm_build_4.Dm_build_1523(int(dm_build_659), dm_build_656, dm_build_653.dm_build_491.dm_build_5)
+		dm_build_661[i].schemaName = dm_build_653.dm_build_491.dm_build_4.Dm_build_1523(int(dm_build_660), dm_build_656, dm_build_653.dm_build_491.dm_build_5)
 
-		if dm_build_313.dm_build_155.readBaseColName {
-			dm_build_321[i].baseName = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1188(dm_build_316, dm_build_313.dm_build_152.dm_build_1349)
+		if dm_build_653.dm_build_494.readBaseColName {
+			dm_build_661[i].baseName = dm_build_653.dm_build_491.dm_build_4.Dm_build_1536(dm_build_656, dm_build_653.dm_build_491.dm_build_5)
 		}
 
-		if dm_build_321[i].lob {
-			dm_build_321[i].lobTabId = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1138()
-			dm_build_321[i].lobColId = dm_build_313.dm_build_152.dm_build_1348.Dm_build_1135()
+		if dm_build_661[i].lob {
+			dm_build_661[i].lobTabId = dm_build_653.dm_build_491.dm_build_4.Dm_build_1486()
+			dm_build_661[i].lobColId = dm_build_653.dm_build_491.dm_build_4.Dm_build_1483()
 		}
 
-		if dm_build_321[i].colType == DATETIME || dm_build_321[i].colType == DATETIME2 {
-			if (dm_build_321[i].scale & LOCAL_DATETIME_SCALE_MASK) != 0 {
+		if dm_build_661[i].colType == DATETIME || dm_build_661[i].colType == DATETIME2 {
+			if (dm_build_661[i].scale & LOCAL_DATETIME_SCALE_MASK) != 0 {
 
-				dm_build_321[i].scale = dm_build_321[i].scale & ^LOCAL_DATETIME_SCALE_MASK
-				dm_build_321[i].mask = MASK_LOCAL_DATETIME
-			} else if (dm_build_321[i].scale & ORACLE_DATE_SCALE_MASK) != 0 {
+				dm_build_661[i].scale = dm_build_661[i].scale & ^LOCAL_DATETIME_SCALE_MASK
+				dm_build_661[i].mask = MASK_LOCAL_DATETIME
+			} else if (dm_build_661[i].scale & ORACLE_DATE_SCALE_MASK) != 0 {
 
-				dm_build_321[i].scale = dm_build_321[i].scale & ^ORACLE_DATE_SCALE_MASK
-				dm_build_321[i].mask = MASK_ORACLE_DATE
+				dm_build_661[i].scale = dm_build_661[i].scale & ^ORACLE_DATE_SCALE_MASK
+				dm_build_661[i].mask = MASK_ORACLE_DATE
 			}
 		}
 
-		if dm_build_321[i].colType == DECIMAL && dm_build_321[i].scale == ORACLE_FLOAT_SCALE_MASK {
-			dm_build_321[i].prec = int32(math.Round(float64(dm_build_321[i].prec)*0.30103) + 1)
-			dm_build_321[i].scale = -1
-			dm_build_321[i].mask = MASK_ORACLE_FLOAT
+		if dm_build_661[i].colType == DECIMAL && dm_build_661[i].scale == ORACLE_FLOAT_SCALE_MASK {
+			dm_build_661[i].prec = int32(math.Round(float64(dm_build_661[i].prec)*0.30103) + 1)
+			dm_build_661[i].scale = -1
+			dm_build_661[i].mask = MASK_ORACLE_FLOAT
 		}
 
-		if dm_build_321[i].colType == VARCHAR && dm_build_321[i].prec == BFILE_PREC && dm_build_321[i].scale == BFILE_SCALE {
-			dm_build_321[i].mask = MASK_BFILE
-		}
-	}
-
-	for i := 0; i < dm_build_314; i++ {
-
-		if isComplexType(int(dm_build_321[i].colType), int(dm_build_321[i].scale)) {
-			strDesc := newTypeDescriptor(dm_build_313.dm_build_152.dm_build_1349)
-			_ = strDesc.unpack(dm_build_313.dm_build_152.dm_build_1348)
-			dm_build_321[i].typeDescriptor = strDesc
+		if dm_build_661[i].colType == VARCHAR && dm_build_661[i].prec == BFILE_PREC && dm_build_661[i].scale == BFILE_SCALE {
+			dm_build_661[i].mask = MASK_BFILE
 		}
 	}
 
-	return dm_build_321
+	for i := 0; i < dm_build_654; i++ {
+
+		if isComplexType(int(dm_build_661[i].colType), int(dm_build_661[i].scale)) {
+			strDesc := newTypeDescriptor(dm_build_653.dm_build_491.dm_build_5)
+			_ = strDesc.unpack(dm_build_653.dm_build_491.dm_build_4)
+			dm_build_661[i].typeDescriptor = strDesc
+		}
+	}
+
+	return dm_build_661
 }
 
-func (dm_build_323 *dm_build_259) dm_build_322(dm_build_324 *execRetInfo, dm_build_325 int, dm_build_326 int, dm_build_327 int) {
-	if dm_build_326 > 0 {
-		startOffset := dm_build_323.dm_build_152.dm_build_1348.Dm_build_1029()
-		if dm_build_324.rsBdta {
-			dm_build_324.rsDatas = dm_build_323.dm_build_347(dm_build_323.dm_build_155.columns, dm_build_327)
+func (dm_build_663 *dm_build_598) dm_build_662(dm_build_664 *execRetInfo, dm_build_665 int, dm_build_666 int, dm_build_667 int) {
+	if dm_build_666 > 0 {
+		startOffset := dm_build_663.dm_build_491.dm_build_4.Dm_build_1377()
+		if dm_build_664.rsBdta {
+			dm_build_664.rsDatas = dm_build_663.dm_build_687(dm_build_663.dm_build_494.columns, dm_build_667)
 		} else {
-			datas := make([][][]byte, dm_build_326)
+			datas := make([][][]byte, dm_build_666)
 
-			for i := 0; i < dm_build_326; i++ {
+			for i := 0; i < dm_build_666; i++ {
 
-				datas[i] = make([][]byte, dm_build_325+1)
+				datas[i] = make([][]byte, dm_build_665+1)
 
-				dm_build_323.dm_build_152.dm_build_1348.Dm_build_1034(2, false, true)
+				dm_build_663.dm_build_491.dm_build_4.Dm_build_1382(2, false, true)
 
-				datas[i][0] = dm_build_323.dm_build_152.dm_build_1348.Dm_build_1159(LINT64_SIZE)
+				datas[i][0] = dm_build_663.dm_build_491.dm_build_4.Dm_build_1507(LINT64_SIZE)
 
-				dm_build_323.dm_build_152.dm_build_1348.Dm_build_1034(2*dm_build_325, false, true)
+				dm_build_663.dm_build_491.dm_build_4.Dm_build_1382(2*dm_build_665, false, true)
 
-				for j := 1; j < dm_build_325+1; j++ {
+				for j := 1; j < dm_build_665+1; j++ {
 
-					colLen := dm_build_323.dm_build_152.dm_build_1348.Dm_build_1153()
-					if colLen == Dm_build_64 {
+					colLen := dm_build_663.dm_build_491.dm_build_4.Dm_build_1501()
+					if colLen == Dm_build_402 {
 						datas[i][j] = nil
-					} else if colLen != Dm_build_65 {
-						datas[i][j] = dm_build_323.dm_build_152.dm_build_1348.Dm_build_1159(int(colLen))
+					} else if colLen != Dm_build_403 {
+						datas[i][j] = dm_build_663.dm_build_491.dm_build_4.Dm_build_1507(int(colLen))
 					} else {
-						datas[i][j] = dm_build_323.dm_build_152.dm_build_1348.Dm_build_1163()
+						datas[i][j] = dm_build_663.dm_build_491.dm_build_4.Dm_build_1511()
 					}
 				}
 			}
 
-			dm_build_324.rsDatas = datas
+			dm_build_664.rsDatas = datas
 		}
-		dm_build_324.rsSizeof = dm_build_323.dm_build_152.dm_build_1348.Dm_build_1029() - startOffset
+		dm_build_664.rsSizeof = dm_build_663.dm_build_491.dm_build_4.Dm_build_1377() - startOffset
 	}
 
-	if dm_build_324.rsCacheOffset > 0 {
-		tbCount := dm_build_323.dm_build_152.dm_build_1348.Dm_build_1135()
+	if dm_build_664.rsCacheOffset > 0 {
+		tbCount := dm_build_663.dm_build_491.dm_build_4.Dm_build_1483()
 
 		ids := make([]int32, tbCount)
 		tss := make([]int64, tbCount)
 
 		for i := 0; i < int(tbCount); i++ {
-			ids[i] = dm_build_323.dm_build_152.dm_build_1348.Dm_build_1138()
-			tss[i] = dm_build_323.dm_build_152.dm_build_1348.Dm_build_1141()
+			ids[i] = dm_build_663.dm_build_491.dm_build_4.Dm_build_1486()
+			tss[i] = dm_build_663.dm_build_491.dm_build_4.Dm_build_1489()
 		}
 
-		dm_build_324.tbIds = ids[:]
-		dm_build_324.tbTss = tss[:]
+		dm_build_664.tbIds = ids[:]
+		dm_build_664.tbTss = tss[:]
 	}
 }
 
-func (dm_build_329 *dm_build_259) dm_build_328(dm_build_330 []int64) error {
+func (dm_build_669 *dm_build_598) dm_build_668(dm_build_670 []int64) error {
 
-	dm_build_329.dm_build_152.dm_build_1348.Dm_build_1034(4, false, true)
+	dm_build_669.dm_build_491.dm_build_4.Dm_build_1382(4, false, true)
 
-	dm_build_331 := dm_build_329.dm_build_152.dm_build_1348.Dm_build_1138()
+	dm_build_671 := dm_build_669.dm_build_491.dm_build_4.Dm_build_1486()
 
-	dm_build_332 := dm_build_329.dm_build_152.dm_build_1349.getServerEncoding()
+	dm_build_672 := dm_build_669.dm_build_491.dm_build_5.getServerEncoding()
 
-	if Locale != LANGUAGE_EN && dm_build_332 == ENCODING_EUCKR {
-		dm_build_332 = ENCODING_GB18030
+	if Locale != LANGUAGE_EN && dm_build_672 == ENCODING_EUCKR {
+		dm_build_672 = ENCODING_GB18030
 	}
 
-	if Locale == LANGUAGE_CNT_HK && dm_build_332 != ENCODING_UTF8 {
-		dm_build_332 = ENCODING_BIG5
+	if Locale == LANGUAGE_CNT_HK && dm_build_672 != ENCODING_UTF8 {
+		dm_build_672 = ENCODING_BIG5
 	}
 
-	dm_build_333 := make([]string, 0, 8)
-	for i := 0; i < int(dm_build_331); i++ {
-		irow := dm_build_329.dm_build_152.dm_build_1348.Dm_build_1138()
+	dm_build_673 := make([]string, 0, 8)
+	for i := 0; i < int(dm_build_671); i++ {
+		irow := dm_build_669.dm_build_491.dm_build_4.Dm_build_1486()
 
-		dm_build_330[irow] = -3
+		dm_build_670[irow] = -3
 
-		code := dm_build_329.dm_build_152.dm_build_1348.Dm_build_1138()
+		code := dm_build_669.dm_build_491.dm_build_4.Dm_build_1486()
 
-		errStr := dm_build_329.dm_build_152.dm_build_1348.Dm_build_1188(dm_build_332, dm_build_329.dm_build_152.dm_build_1349)
+		errStr := dm_build_669.dm_build_491.dm_build_4.Dm_build_1536(dm_build_672, dm_build_669.dm_build_491.dm_build_5)
 
-		dm_build_333 = append(dm_build_333, "row["+strconv.Itoa(int(irow))+"]:"+strconv.Itoa(int(code))+", "+errStr)
+		dm_build_673 = append(dm_build_673, "row["+strconv.Itoa(int(irow))+"]:"+strconv.Itoa(int(code))+", "+errStr)
 	}
 
-	if len(dm_build_333) > 0 {
+	if len(dm_build_673) > 0 {
 		builder := &strings.Builder{}
-		for _, str := range dm_build_333 {
+		for _, str := range dm_build_673 {
 			builder.WriteString(util.LINE_SEPARATOR)
 			builder.WriteString(str)
 		}
@@ -1564,26 +1595,26 @@ func (dm_build_329 *dm_build_259) dm_build_328(dm_build_330 []int64) error {
 	return nil
 }
 
-func (dm_build_335 *dm_build_259) dm_build_334(dm_build_336 *execRetInfo) error {
-	dm_build_337 := dm_build_335.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_258)
-	dm_build_338 := (dm_build_337 & 0x02) == 0x02
-	if !dm_build_338 {
+func (dm_build_675 *dm_build_598) dm_build_674(dm_build_676 *execRetInfo) error {
+	dm_build_677 := dm_build_675.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_597)
+	dm_build_678 := (dm_build_677 & 0x02) == 0x02
+	if !dm_build_678 {
 
-		if dm_build_336.updateCount == 1 {
+		if dm_build_676.updateCount == 1 {
 
-			dm_build_336.lastInsertId = dm_build_336.rowid
+			dm_build_676.lastInsertId = dm_build_676.rowid
 		}
 		return nil
 	}
 
-	if dm_build_335.dm_build_152.dm_build_1349.MsgVersion < Dm_build_8 || dm_build_335.dm_build_262 == Dm_build_254 {
+	if dm_build_675.dm_build_491.dm_build_5.MsgVersion < Dm_build_345 || dm_build_675.dm_build_601 == Dm_build_593 {
 
-		rows := dm_build_335.dm_build_152.dm_build_1348.Dm_build_1138()
+		rows := dm_build_675.dm_build_491.dm_build_4.Dm_build_1486()
 		var lastInsertId int64
 		for i := 0; i < int(rows); i++ {
-			lastInsertId = dm_build_335.dm_build_152.dm_build_1348.Dm_build_1141()
+			lastInsertId = dm_build_675.dm_build_491.dm_build_4.Dm_build_1489()
 		}
-		dm_build_336.lastInsertId = lastInsertId
+		dm_build_676.lastInsertId = lastInsertId
 	} else {
 
 	}
@@ -1592,1087 +1623,1111 @@ func (dm_build_335 *dm_build_259) dm_build_334(dm_build_336 *execRetInfo) error 
 }
 
 const (
-	Dm_build_339 = 0
+	Dm_build_679 = 0
 
-	Dm_build_340 = Dm_build_339 + ULINT_SIZE
+	Dm_build_680 = Dm_build_679 + ULINT_SIZE
 
-	Dm_build_341 = Dm_build_340 + USINT_SIZE
+	Dm_build_681 = Dm_build_680 + USINT_SIZE
 
-	Dm_build_342 = Dm_build_341 + ULINT_SIZE
+	Dm_build_682 = Dm_build_681 + ULINT_SIZE
 
-	Dm_build_343 = Dm_build_342 + ULINT_SIZE
+	Dm_build_683 = Dm_build_682 + ULINT_SIZE
 
-	Dm_build_344 = Dm_build_343 + BYTE_SIZE
+	Dm_build_684 = Dm_build_683 + BYTE_SIZE
 
-	Dm_build_345 = -2
+	Dm_build_685 = -2
 
-	Dm_build_346 = -3
+	Dm_build_686 = -3
 )
 
-func (dm_build_348 *dm_build_259) dm_build_347(dm_build_349 []column, dm_build_350 int) [][][]byte {
+func (dm_build_688 *dm_build_598) dm_build_687(dm_build_689 []column, dm_build_690 int) [][][]byte {
 
-	dm_build_351 := dm_build_348.dm_build_152.dm_build_1348.Dm_build_1156()
+	dm_build_691 := dm_build_688.dm_build_491.dm_build_4.Dm_build_1504()
 
-	dm_build_352 := dm_build_348.dm_build_152.dm_build_1348.Dm_build_1153()
+	dm_build_692 := dm_build_688.dm_build_491.dm_build_4.Dm_build_1501()
 
-	var dm_build_353 bool
+	var dm_build_693 bool
 
-	if dm_build_350 >= 0 && int(dm_build_352) == len(dm_build_349)+1 {
-		dm_build_353 = true
+	if dm_build_690 >= 0 && int(dm_build_692) == len(dm_build_689)+1 {
+		dm_build_693 = true
 	} else {
-		dm_build_353 = false
+		dm_build_693 = false
 	}
 
-	dm_build_348.dm_build_152.dm_build_1348.Dm_build_1034(ULINT_SIZE, false, true)
+	dm_build_688.dm_build_491.dm_build_4.Dm_build_1382(ULINT_SIZE, false, true)
 
-	dm_build_348.dm_build_152.dm_build_1348.Dm_build_1034(ULINT_SIZE, false, true)
+	dm_build_688.dm_build_491.dm_build_4.Dm_build_1382(ULINT_SIZE, false, true)
 
-	dm_build_348.dm_build_152.dm_build_1348.Dm_build_1034(BYTE_SIZE, false, true)
+	dm_build_688.dm_build_491.dm_build_4.Dm_build_1382(BYTE_SIZE, false, true)
 
-	dm_build_354 := make([]uint16, dm_build_352)
-	for icol := 0; icol < int(dm_build_352); icol++ {
-		dm_build_354[icol] = dm_build_348.dm_build_152.dm_build_1348.Dm_build_1153()
+	dm_build_694 := make([]uint16, dm_build_692)
+	for icol := 0; icol < int(dm_build_692); icol++ {
+		dm_build_694[icol] = dm_build_688.dm_build_491.dm_build_4.Dm_build_1501()
 	}
 
-	dm_build_355 := make([]uint32, dm_build_352)
-	dm_build_356 := make([][][]byte, dm_build_351)
+	dm_build_695 := make([]uint32, dm_build_692)
+	dm_build_696 := make([][][]byte, dm_build_691)
 
-	for i := uint32(0); i < dm_build_351; i++ {
-		dm_build_356[i] = make([][]byte, len(dm_build_349)+1)
+	for i := uint32(0); i < dm_build_691; i++ {
+		dm_build_696[i] = make([][]byte, len(dm_build_689)+1)
 	}
 
-	for icol := 0; icol < int(dm_build_352); icol++ {
-		dm_build_355[icol] = dm_build_348.dm_build_152.dm_build_1348.Dm_build_1156()
+	for icol := 0; icol < int(dm_build_692); icol++ {
+		dm_build_695[icol] = dm_build_688.dm_build_491.dm_build_4.Dm_build_1504()
 	}
 
-	for icol := 0; icol < int(dm_build_352); icol++ {
+	for icol := 0; icol < int(dm_build_692); icol++ {
 
 		dataCol := icol + 1
-		if dm_build_353 && icol == dm_build_350 {
+		if dm_build_693 && icol == dm_build_690 {
 			dataCol = 0
-		} else if dm_build_353 && icol > dm_build_350 {
+		} else if dm_build_693 && icol > dm_build_690 {
 			dataCol = icol
 		}
 
-		allNotNull := dm_build_348.dm_build_152.dm_build_1348.Dm_build_1138() == 1
+		allNotNull := dm_build_688.dm_build_491.dm_build_4.Dm_build_1486() == 1
 		var isNull []bool = nil
 		if !allNotNull {
-			isNull = make([]bool, dm_build_351)
-			for irow := uint32(0); irow < dm_build_351; irow++ {
-				isNull[irow] = dm_build_348.dm_build_152.dm_build_1348.Dm_build_1132() == 0
+			isNull = make([]bool, dm_build_691)
+			for irow := uint32(0); irow < dm_build_691; irow++ {
+				isNull[irow] = dm_build_688.dm_build_491.dm_build_4.Dm_build_1480() == 0
 			}
 		}
 
-		for irow := uint32(0); irow < dm_build_351; irow++ {
+		for irow := uint32(0); irow < dm_build_691; irow++ {
 			if allNotNull || !isNull[irow] {
-				dm_build_356[irow][dataCol] = dm_build_348.dm_build_357(int(dm_build_354[icol]))
+				dm_build_696[irow][dataCol] = dm_build_688.dm_build_697(int(dm_build_694[icol]))
 			}
 		}
 	}
 
-	if !dm_build_353 && dm_build_350 >= 0 {
-		for irow := uint32(0); irow < dm_build_351; irow++ {
-			dm_build_356[irow][0] = dm_build_356[irow][dm_build_350+1]
+	if !dm_build_693 && dm_build_690 >= 0 {
+		for irow := uint32(0); irow < dm_build_691; irow++ {
+			dm_build_696[irow][0] = dm_build_696[irow][dm_build_690+1]
 		}
 	}
 
-	return dm_build_356
+	return dm_build_696
 }
 
-func (dm_build_358 *dm_build_259) dm_build_357(dm_build_359 int) []byte {
+func (dm_build_698 *dm_build_598) dm_build_697(dm_build_699 int) []byte {
 
-	dm_build_360 := dm_build_358.dm_build_363(dm_build_359)
+	dm_build_700 := dm_build_698.dm_build_703(dm_build_699)
 
-	dm_build_361 := int32(0)
-	if dm_build_360 == Dm_build_345 {
-		dm_build_361 = dm_build_358.dm_build_152.dm_build_1348.Dm_build_1138()
-		dm_build_360 = int(dm_build_358.dm_build_152.dm_build_1348.Dm_build_1138())
-	} else if dm_build_360 == Dm_build_346 {
-		dm_build_360 = int(dm_build_358.dm_build_152.dm_build_1348.Dm_build_1138())
+	dm_build_701 := int32(0)
+	if dm_build_700 == Dm_build_685 {
+		dm_build_701 = dm_build_698.dm_build_491.dm_build_4.Dm_build_1486()
+		dm_build_700 = int(dm_build_698.dm_build_491.dm_build_4.Dm_build_1486())
+	} else if dm_build_700 == Dm_build_686 {
+		dm_build_700 = int(dm_build_698.dm_build_491.dm_build_4.Dm_build_1486())
 	}
 
-	dm_build_362 := dm_build_358.dm_build_152.dm_build_1348.Dm_build_1159(dm_build_360 + int(dm_build_361))
-	if dm_build_361 == 0 {
-		return dm_build_362
+	dm_build_702 := dm_build_698.dm_build_491.dm_build_4.Dm_build_1507(dm_build_700 + int(dm_build_701))
+	if dm_build_701 == 0 {
+		return dm_build_702
 	}
 
-	for i := dm_build_360; i < len(dm_build_362); i++ {
-		dm_build_362[i] = ' '
+	for i := dm_build_700; i < len(dm_build_702); i++ {
+		dm_build_702[i] = ' '
 	}
-	return dm_build_362
+	return dm_build_702
 }
 
-func (dm_build_364 *dm_build_259) dm_build_363(dm_build_365 int) int {
+func (dm_build_704 *dm_build_598) dm_build_703(dm_build_705 int) int {
 
-	dm_build_366 := 0
-	switch dm_build_365 {
+	dm_build_706 := 0
+	switch dm_build_705 {
 	case INT, BIT, TINYINT, SMALLINT, BOOLEAN, NULL:
-		dm_build_366 = 4
+		dm_build_706 = 4
 
 	case BIGINT:
 
-		dm_build_366 = 8
+		dm_build_706 = 8
 
 	case CHAR, VARCHAR2, VARCHAR, BINARY, VARBINARY, BLOB, CLOB:
-		dm_build_366 = Dm_build_345
+		dm_build_706 = Dm_build_685
 
 	case DECIMAL:
-		dm_build_366 = Dm_build_346
+		dm_build_706 = Dm_build_686
 
 	case REAL:
-		dm_build_366 = 4
+		dm_build_706 = 4
 
 	case DOUBLE:
-		dm_build_366 = 8
+		dm_build_706 = 8
 
 	case DATE, TIME, DATETIME, TIME_TZ, DATETIME_TZ:
-		dm_build_366 = 12
+		dm_build_706 = 12
 
 	case DATETIME2, DATETIME2_TZ:
-		dm_build_366 = 13
+		dm_build_706 = 13
 
 	case INTERVAL_YM:
-		dm_build_366 = 12
+		dm_build_706 = 12
 
 	case INTERVAL_DT:
-		dm_build_366 = 24
+		dm_build_706 = 24
 
 	default:
-		dm_build_366 = 0
+		dm_build_706 = 0
 	}
-	return dm_build_366
+	return dm_build_706
 }
 
 const (
-	Dm_build_367 = Dm_build_44
+	Dm_build_707 = Dm_build_382
 
-	Dm_build_368 = Dm_build_367 + DDWORD_SIZE
+	Dm_build_708 = Dm_build_707 + DDWORD_SIZE
 
-	Dm_build_369 = Dm_build_368 + LINT64_SIZE
+	Dm_build_709 = Dm_build_708 + LINT64_SIZE
 
-	Dm_build_370 = Dm_build_369 + USINT_SIZE
+	Dm_build_710 = Dm_build_709 + USINT_SIZE
 
-	Dm_build_371 = Dm_build_44
+	Dm_build_711 = Dm_build_382
 
-	Dm_build_372 = Dm_build_371 + DDWORD_SIZE
+	Dm_build_712 = Dm_build_711 + DDWORD_SIZE
 )
 
-type dm_build_373 struct {
-	dm_build_259
-	dm_build_374 *innerRows
-	dm_build_375 int64
-	dm_build_376 int64
+type dm_build_713 struct {
+	dm_build_598
+	dm_build_714 *innerRows
+	dm_build_715 int64
+	dm_build_716 int64
 }
 
-func dm_build_377(dm_build_378 *dm_build_1345, dm_build_379 *innerRows, dm_build_380 int64, dm_build_381 int64) *dm_build_373 {
-	dm_build_382 := new(dm_build_373)
-	dm_build_382.dm_build_160(dm_build_378, Dm_build_22, dm_build_379.dmStmt)
-	dm_build_382.dm_build_374 = dm_build_379
-	dm_build_382.dm_build_375 = dm_build_380
-	dm_build_382.dm_build_376 = dm_build_381
-	return dm_build_382
+func dm_build_717(dm_build_718 *dm_build_2, dm_build_719 *innerRows, dm_build_720 int64, dm_build_721 int64) *dm_build_713 {
+	dm_build_722 := new(dm_build_713)
+	dm_build_722.dm_build_499(dm_build_718, Dm_build_360, dm_build_719.dmStmt)
+	dm_build_722.dm_build_714 = dm_build_719
+	dm_build_722.dm_build_715 = dm_build_720
+	dm_build_722.dm_build_716 = dm_build_721
+	return dm_build_722
 }
 
-func (dm_build_384 *dm_build_373) dm_build_137() error {
+func (dm_build_724 *dm_build_713) dm_build_476() error {
 
-	dm_build_384.dm_build_152.dm_build_1348.Dm_build_1208(Dm_build_367, dm_build_384.dm_build_375)
+	dm_build_724.dm_build_491.dm_build_4.Dm_build_1556(Dm_build_707, dm_build_724.dm_build_715)
 
-	dm_build_384.dm_build_152.dm_build_1348.Dm_build_1208(Dm_build_368, dm_build_384.dm_build_376)
+	dm_build_724.dm_build_491.dm_build_4.Dm_build_1556(Dm_build_708, dm_build_724.dm_build_716)
 
-	dm_build_384.dm_build_152.dm_build_1348.Dm_build_1200(Dm_build_369, dm_build_384.dm_build_374.id)
+	dm_build_724.dm_build_491.dm_build_4.Dm_build_1548(Dm_build_709, dm_build_724.dm_build_714.id)
 
-	dm_build_385 := dm_build_384.dm_build_374.dmStmt.dmConn.dmConnector.bufPrefetch
-	var dm_build_386 int32
-	if dm_build_384.dm_build_374.sizeOfRow != 0 && dm_build_384.dm_build_374.fetchSize != 0 {
-		if dm_build_384.dm_build_374.sizeOfRow*dm_build_384.dm_build_374.fetchSize > int(INT32_MAX) {
-			dm_build_386 = INT32_MAX
+	dm_build_725 := dm_build_724.dm_build_714.dmStmt.dmConn.dmConnector.bufPrefetch
+	var dm_build_726 int32
+	if dm_build_724.dm_build_714.sizeOfRow != 0 && dm_build_724.dm_build_714.fetchSize != 0 {
+		if dm_build_724.dm_build_714.sizeOfRow*dm_build_724.dm_build_714.fetchSize > int(INT32_MAX) {
+			dm_build_726 = INT32_MAX
 		} else {
-			dm_build_386 = int32(dm_build_384.dm_build_374.sizeOfRow * dm_build_384.dm_build_374.fetchSize)
+			dm_build_726 = int32(dm_build_724.dm_build_714.sizeOfRow * dm_build_724.dm_build_714.fetchSize)
 		}
 
-		if dm_build_386 < Dm_build_76 {
-			dm_build_385 = int(Dm_build_76)
-		} else if dm_build_386 > Dm_build_77 {
-			dm_build_385 = int(Dm_build_77)
+		if dm_build_726 < Dm_build_414 {
+			dm_build_725 = int(Dm_build_414)
+		} else if dm_build_726 > Dm_build_415 {
+			dm_build_725 = int(Dm_build_415)
 		} else {
-			dm_build_385 = int(dm_build_386)
+			dm_build_725 = int(dm_build_726)
 		}
 
-		dm_build_384.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_370, int32(dm_build_385))
+		dm_build_724.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_710, int32(dm_build_725))
 	}
 
 	return nil
 }
 
-func (dm_build_388 *dm_build_373) dm_build_141() (interface{}, error) {
-	dm_build_389 := execRetInfo{}
-	dm_build_389.rsBdta = dm_build_388.dm_build_374.isBdta
+func (dm_build_728 *dm_build_713) dm_build_480() (interface{}, error) {
+	dm_build_729 := execRetInfo{}
+	dm_build_729.rsBdta = dm_build_728.dm_build_714.isBdta
 
-	dm_build_389.updateCount = dm_build_388.dm_build_152.dm_build_1348.Dm_build_1285(Dm_build_371)
-	dm_build_390 := dm_build_388.dm_build_152.dm_build_1348.Dm_build_1282(Dm_build_372)
+	dm_build_729.updateCount = dm_build_728.dm_build_491.dm_build_4.Dm_build_1633(Dm_build_711)
+	dm_build_730 := dm_build_728.dm_build_491.dm_build_4.Dm_build_1630(Dm_build_712)
 
-	dm_build_388.dm_build_322(&dm_build_389, len(dm_build_388.dm_build_374.columns), int(dm_build_390), -1)
+	dm_build_728.dm_build_662(&dm_build_729, len(dm_build_728.dm_build_714.columns), int(dm_build_730), -1)
 
-	return &dm_build_389, nil
+	return &dm_build_729, nil
 }
 
-type dm_build_391 struct {
-	dm_build_151
-	dm_build_392 *lob
-	dm_build_393 int
-	dm_build_394 int
+type dm_build_731 struct {
+	dm_build_490
+	dm_build_732 *lob
+	dm_build_733 int
+	dm_build_734 int
 }
 
-func dm_build_395(dm_build_396 *dm_build_1345, dm_build_397 *lob, dm_build_398 int, dm_build_399 int) *dm_build_391 {
-	dm_build_400 := new(dm_build_391)
-	dm_build_400.dm_build_156(dm_build_396, Dm_build_35)
-	dm_build_400.dm_build_392 = dm_build_397
-	dm_build_400.dm_build_393 = dm_build_398
-	dm_build_400.dm_build_394 = dm_build_399
-	return dm_build_400
+func dm_build_735(dm_build_736 *dm_build_2, dm_build_737 *lob, dm_build_738 int, dm_build_739 int) *dm_build_731 {
+	dm_build_740 := new(dm_build_731)
+	dm_build_740.dm_build_495(dm_build_736, Dm_build_373)
+	dm_build_740.dm_build_732 = dm_build_737
+	dm_build_740.dm_build_733 = dm_build_738
+	dm_build_740.dm_build_734 = dm_build_739
+	return dm_build_740
 }
 
-func (dm_build_402 *dm_build_391) dm_build_137() error {
+func (dm_build_742 *dm_build_731) dm_build_476() error {
 
-	dm_build_402.dm_build_152.dm_build_1348.Dm_build_1052(byte(dm_build_402.dm_build_392.lobFlag))
+	dm_build_742.dm_build_491.dm_build_4.Dm_build_1400(byte(dm_build_742.dm_build_732.lobFlag))
 
-	dm_build_402.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_402.dm_build_392.tabId)
+	dm_build_742.dm_build_491.dm_build_4.Dm_build_1412(dm_build_742.dm_build_732.tabId)
 
-	dm_build_402.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_402.dm_build_392.colId)
+	dm_build_742.dm_build_491.dm_build_4.Dm_build_1408(dm_build_742.dm_build_732.colId)
 
-	dm_build_402.dm_build_152.dm_build_1348.Dm_build_1080(uint64(dm_build_402.dm_build_392.blobId))
+	dm_build_742.dm_build_491.dm_build_4.Dm_build_1428(uint64(dm_build_742.dm_build_732.blobId))
 
-	dm_build_402.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_402.dm_build_392.groupId)
+	dm_build_742.dm_build_491.dm_build_4.Dm_build_1408(dm_build_742.dm_build_732.groupId)
 
-	dm_build_402.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_402.dm_build_392.fileId)
+	dm_build_742.dm_build_491.dm_build_4.Dm_build_1408(dm_build_742.dm_build_732.fileId)
 
-	dm_build_402.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_402.dm_build_392.pageNo)
+	dm_build_742.dm_build_491.dm_build_4.Dm_build_1412(dm_build_742.dm_build_732.pageNo)
 
-	dm_build_402.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_402.dm_build_392.curFileId)
+	dm_build_742.dm_build_491.dm_build_4.Dm_build_1408(dm_build_742.dm_build_732.curFileId)
 
-	dm_build_402.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_402.dm_build_392.curPageNo)
+	dm_build_742.dm_build_491.dm_build_4.Dm_build_1412(dm_build_742.dm_build_732.curPageNo)
 
-	dm_build_402.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_402.dm_build_392.totalOffset)
+	dm_build_742.dm_build_491.dm_build_4.Dm_build_1412(dm_build_742.dm_build_732.totalOffset)
 
-	dm_build_402.dm_build_152.dm_build_1348.Dm_build_1064(int32(dm_build_402.dm_build_393))
+	dm_build_742.dm_build_491.dm_build_4.Dm_build_1412(int32(dm_build_742.dm_build_733))
 
-	dm_build_402.dm_build_152.dm_build_1348.Dm_build_1064(int32(dm_build_402.dm_build_394))
+	dm_build_742.dm_build_491.dm_build_4.Dm_build_1412(int32(dm_build_742.dm_build_734))
 
-	if dm_build_402.dm_build_152.dm_build_1349.NewLobFlag {
-		dm_build_402.dm_build_152.dm_build_1348.Dm_build_1080(uint64(dm_build_402.dm_build_392.rowId))
-		dm_build_402.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_402.dm_build_392.exGroupId)
-		dm_build_402.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_402.dm_build_392.exFileId)
-		dm_build_402.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_402.dm_build_392.exPageNo)
+	if dm_build_742.dm_build_491.dm_build_5.NewLobFlag {
+		dm_build_742.dm_build_491.dm_build_4.Dm_build_1428(uint64(dm_build_742.dm_build_732.rowId))
+		dm_build_742.dm_build_491.dm_build_4.Dm_build_1408(dm_build_742.dm_build_732.exGroupId)
+		dm_build_742.dm_build_491.dm_build_4.Dm_build_1408(dm_build_742.dm_build_732.exFileId)
+		dm_build_742.dm_build_491.dm_build_4.Dm_build_1412(dm_build_742.dm_build_732.exPageNo)
 	}
 
 	return nil
 }
 
-func (dm_build_404 *dm_build_391) dm_build_141() (interface{}, error) {
+func (dm_build_744 *dm_build_731) dm_build_480() (interface{}, error) {
 
-	dm_build_404.dm_build_392.readOver = dm_build_404.dm_build_152.dm_build_1348.Dm_build_1132() == 1
-	var dm_build_405 = dm_build_404.dm_build_152.dm_build_1348.Dm_build_1156()
-	if dm_build_405 <= 0 {
+	dm_build_744.dm_build_732.readOver = dm_build_744.dm_build_491.dm_build_4.Dm_build_1480() == 1
+	var dm_build_745 = dm_build_744.dm_build_491.dm_build_4.Dm_build_1504()
+	if dm_build_745 <= 0 {
 		return &lobRetInfo{0, []byte{}}, nil
 	}
-	dm_build_404.dm_build_392.curFileId = dm_build_404.dm_build_152.dm_build_1348.Dm_build_1135()
-	dm_build_404.dm_build_392.curPageNo = dm_build_404.dm_build_152.dm_build_1348.Dm_build_1138()
-	dm_build_404.dm_build_392.totalOffset = dm_build_404.dm_build_152.dm_build_1348.Dm_build_1138()
+	dm_build_744.dm_build_732.curFileId = dm_build_744.dm_build_491.dm_build_4.Dm_build_1483()
+	dm_build_744.dm_build_732.curPageNo = dm_build_744.dm_build_491.dm_build_4.Dm_build_1486()
+	dm_build_744.dm_build_732.totalOffset = dm_build_744.dm_build_491.dm_build_4.Dm_build_1486()
 
-	var dm_build_406 = dm_build_404.dm_build_152.dm_build_1348.Dm_build_1169(int(dm_build_405))
-	var dm_build_407 int64 = -1
-	if dm_build_404.dm_build_152.dm_build_1348.Dm_build_1031(false) > 0 {
-		dm_build_407 = int64(dm_build_404.dm_build_152.dm_build_1348.Dm_build_1156())
+	var dm_build_746 = dm_build_744.dm_build_491.dm_build_4.Dm_build_1517(int(dm_build_745))
+	var dm_build_747 int64 = -1
+	if dm_build_744.dm_build_491.dm_build_4.Dm_build_1379(false) > 0 {
+		dm_build_747 = int64(dm_build_744.dm_build_491.dm_build_4.Dm_build_1504())
 	}
-	return &lobRetInfo{dm_build_407, dm_build_406}, nil
+	return &lobRetInfo{dm_build_747, dm_build_746}, nil
 }
 
-type dm_build_408 struct {
-	dm_build_151
-	dm_build_409 *lob
+type dm_build_748 struct {
+	dm_build_490
+	dm_build_749 *lob
 }
 
-func dm_build_410(dm_build_411 *dm_build_1345, dm_build_412 *lob) *dm_build_408 {
-	dm_build_413 := new(dm_build_408)
-	dm_build_413.dm_build_156(dm_build_411, Dm_build_32)
-	dm_build_413.dm_build_409 = dm_build_412
-	return dm_build_413
+func dm_build_750(dm_build_751 *dm_build_2, dm_build_752 *lob) *dm_build_748 {
+	dm_build_753 := new(dm_build_748)
+	dm_build_753.dm_build_495(dm_build_751, Dm_build_370)
+	dm_build_753.dm_build_749 = dm_build_752
+	return dm_build_753
 }
 
-func (dm_build_415 *dm_build_408) dm_build_137() error {
+func (dm_build_755 *dm_build_748) dm_build_476() error {
 
-	dm_build_415.dm_build_152.dm_build_1348.Dm_build_1052(byte(dm_build_415.dm_build_409.lobFlag))
+	dm_build_755.dm_build_491.dm_build_4.Dm_build_1400(byte(dm_build_755.dm_build_749.lobFlag))
 
-	dm_build_415.dm_build_152.dm_build_1348.Dm_build_1080(uint64(dm_build_415.dm_build_409.blobId))
+	dm_build_755.dm_build_491.dm_build_4.Dm_build_1428(uint64(dm_build_755.dm_build_749.blobId))
 
-	dm_build_415.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_415.dm_build_409.groupId)
+	dm_build_755.dm_build_491.dm_build_4.Dm_build_1408(dm_build_755.dm_build_749.groupId)
 
-	dm_build_415.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_415.dm_build_409.fileId)
+	dm_build_755.dm_build_491.dm_build_4.Dm_build_1408(dm_build_755.dm_build_749.fileId)
 
-	dm_build_415.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_415.dm_build_409.pageNo)
+	dm_build_755.dm_build_491.dm_build_4.Dm_build_1412(dm_build_755.dm_build_749.pageNo)
 
-	if dm_build_415.dm_build_152.dm_build_1349.NewLobFlag {
-		dm_build_415.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_415.dm_build_409.tabId)
-		dm_build_415.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_415.dm_build_409.colId)
-		dm_build_415.dm_build_152.dm_build_1348.Dm_build_1080(uint64(dm_build_415.dm_build_409.rowId))
+	if dm_build_755.dm_build_491.dm_build_5.NewLobFlag {
+		dm_build_755.dm_build_491.dm_build_4.Dm_build_1412(dm_build_755.dm_build_749.tabId)
+		dm_build_755.dm_build_491.dm_build_4.Dm_build_1408(dm_build_755.dm_build_749.colId)
+		dm_build_755.dm_build_491.dm_build_4.Dm_build_1428(uint64(dm_build_755.dm_build_749.rowId))
 
-		dm_build_415.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_415.dm_build_409.exGroupId)
-		dm_build_415.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_415.dm_build_409.exFileId)
-		dm_build_415.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_415.dm_build_409.exPageNo)
+		dm_build_755.dm_build_491.dm_build_4.Dm_build_1408(dm_build_755.dm_build_749.exGroupId)
+		dm_build_755.dm_build_491.dm_build_4.Dm_build_1408(dm_build_755.dm_build_749.exFileId)
+		dm_build_755.dm_build_491.dm_build_4.Dm_build_1412(dm_build_755.dm_build_749.exPageNo)
 	}
 
 	return nil
 }
 
-func (dm_build_417 *dm_build_408) dm_build_141() (interface{}, error) {
+func (dm_build_757 *dm_build_748) dm_build_480() (interface{}, error) {
 
-	if dm_build_417.dm_build_152.dm_build_1348.Dm_build_1031(false) == 8 {
-		return dm_build_417.dm_build_152.dm_build_1348.Dm_build_1141(), nil
+	if dm_build_757.dm_build_491.dm_build_4.Dm_build_1379(false) == 8 {
+		return dm_build_757.dm_build_491.dm_build_4.Dm_build_1489(), nil
 	} else {
-		return int64(dm_build_417.dm_build_152.dm_build_1348.Dm_build_1156()), nil
+		return int64(dm_build_757.dm_build_491.dm_build_4.Dm_build_1504()), nil
 	}
 }
 
-type dm_build_418 struct {
-	dm_build_151
-	dm_build_419 *lob
-	dm_build_420 int
+type dm_build_758 struct {
+	dm_build_490
+	dm_build_759 *lob
+	dm_build_760 int
 }
 
-func dm_build_421(dm_build_422 *dm_build_1345, dm_build_423 *lob, dm_build_424 int) *dm_build_418 {
-	dm_build_425 := new(dm_build_418)
-	dm_build_425.dm_build_156(dm_build_422, Dm_build_34)
-	dm_build_425.dm_build_419 = dm_build_423
-	dm_build_425.dm_build_420 = dm_build_424
-	return dm_build_425
+func dm_build_761(dm_build_762 *dm_build_2, dm_build_763 *lob, dm_build_764 int) *dm_build_758 {
+	dm_build_765 := new(dm_build_758)
+	dm_build_765.dm_build_495(dm_build_762, Dm_build_372)
+	dm_build_765.dm_build_759 = dm_build_763
+	dm_build_765.dm_build_760 = dm_build_764
+	return dm_build_765
 }
 
-func (dm_build_427 *dm_build_418) dm_build_137() error {
+func (dm_build_767 *dm_build_758) dm_build_476() error {
 
-	dm_build_427.dm_build_152.dm_build_1348.Dm_build_1052(byte(dm_build_427.dm_build_419.lobFlag))
+	dm_build_767.dm_build_491.dm_build_4.Dm_build_1400(byte(dm_build_767.dm_build_759.lobFlag))
 
-	dm_build_427.dm_build_152.dm_build_1348.Dm_build_1080(uint64(dm_build_427.dm_build_419.blobId))
+	dm_build_767.dm_build_491.dm_build_4.Dm_build_1428(uint64(dm_build_767.dm_build_759.blobId))
 
-	dm_build_427.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_427.dm_build_419.groupId)
+	dm_build_767.dm_build_491.dm_build_4.Dm_build_1408(dm_build_767.dm_build_759.groupId)
 
-	dm_build_427.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_427.dm_build_419.fileId)
+	dm_build_767.dm_build_491.dm_build_4.Dm_build_1408(dm_build_767.dm_build_759.fileId)
 
-	dm_build_427.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_427.dm_build_419.pageNo)
+	dm_build_767.dm_build_491.dm_build_4.Dm_build_1412(dm_build_767.dm_build_759.pageNo)
 
-	dm_build_427.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_427.dm_build_419.tabId)
-	dm_build_427.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_427.dm_build_419.colId)
-	dm_build_427.dm_build_152.dm_build_1348.Dm_build_1080(uint64(dm_build_427.dm_build_419.rowId))
-	dm_build_427.dm_build_152.dm_build_1348.Dm_build_1092(Dm_build_650.Dm_build_855(uint32(dm_build_427.dm_build_420)))
+	dm_build_767.dm_build_491.dm_build_4.Dm_build_1412(dm_build_767.dm_build_759.tabId)
+	dm_build_767.dm_build_491.dm_build_4.Dm_build_1408(dm_build_767.dm_build_759.colId)
+	dm_build_767.dm_build_491.dm_build_4.Dm_build_1428(uint64(dm_build_767.dm_build_759.rowId))
+	dm_build_767.dm_build_491.dm_build_4.Dm_build_1440(Dm_build_998.Dm_build_1203(uint32(dm_build_767.dm_build_760)))
 
-	if dm_build_427.dm_build_152.dm_build_1349.NewLobFlag {
-		dm_build_427.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_427.dm_build_419.exGroupId)
-		dm_build_427.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_427.dm_build_419.exFileId)
-		dm_build_427.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_427.dm_build_419.exPageNo)
+	if dm_build_767.dm_build_491.dm_build_5.NewLobFlag {
+		dm_build_767.dm_build_491.dm_build_4.Dm_build_1408(dm_build_767.dm_build_759.exGroupId)
+		dm_build_767.dm_build_491.dm_build_4.Dm_build_1408(dm_build_767.dm_build_759.exFileId)
+		dm_build_767.dm_build_491.dm_build_4.Dm_build_1412(dm_build_767.dm_build_759.exPageNo)
 	}
 	return nil
 }
 
-func (dm_build_429 *dm_build_418) dm_build_141() (interface{}, error) {
+func (dm_build_769 *dm_build_758) dm_build_480() (interface{}, error) {
 
-	dm_build_430 := dm_build_429.dm_build_152.dm_build_1348.Dm_build_1156()
-	dm_build_429.dm_build_419.blobId = dm_build_429.dm_build_152.dm_build_1348.Dm_build_1141()
-	dm_build_429.dm_build_419.resetCurrentInfo()
-	return int64(dm_build_430), nil
+	dm_build_770 := dm_build_769.dm_build_491.dm_build_4.Dm_build_1504()
+	dm_build_769.dm_build_759.blobId = dm_build_769.dm_build_491.dm_build_4.Dm_build_1489()
+	dm_build_769.dm_build_759.resetCurrentInfo()
+	return int64(dm_build_770), nil
 }
 
 const (
-	Dm_build_431 = Dm_build_44
+	Dm_build_771 = Dm_build_382
 
-	Dm_build_432 = Dm_build_431 + ULINT_SIZE
+	Dm_build_772 = Dm_build_771 + ULINT_SIZE
 
-	Dm_build_433 = Dm_build_432 + ULINT_SIZE
+	Dm_build_773 = Dm_build_772 + ULINT_SIZE
 
-	Dm_build_434 = Dm_build_433 + ULINT_SIZE
+	Dm_build_774 = Dm_build_773 + ULINT_SIZE
 
-	Dm_build_435 = Dm_build_434 + BYTE_SIZE
+	Dm_build_775 = Dm_build_774 + BYTE_SIZE
 
-	Dm_build_436 = Dm_build_435 + USINT_SIZE
+	Dm_build_776 = Dm_build_775 + USINT_SIZE
 
-	Dm_build_437 = Dm_build_436 + ULINT_SIZE
+	Dm_build_777 = Dm_build_776 + ULINT_SIZE
 
-	Dm_build_438 = Dm_build_437 + BYTE_SIZE
+	Dm_build_778 = Dm_build_777 + BYTE_SIZE
 
-	Dm_build_439 = Dm_build_438 + BYTE_SIZE
+	Dm_build_779 = Dm_build_778 + BYTE_SIZE
 
-	Dm_build_440 = Dm_build_439 + BYTE_SIZE
+	Dm_build_780 = Dm_build_779 + BYTE_SIZE
 
-	Dm_build_441 = Dm_build_44
+	Dm_build_781 = Dm_build_382
 
-	Dm_build_442 = Dm_build_441 + ULINT_SIZE
+	Dm_build_782 = Dm_build_781 + ULINT_SIZE
 
-	Dm_build_443 = Dm_build_442 + ULINT_SIZE
+	Dm_build_783 = Dm_build_782 + ULINT_SIZE
 
-	Dm_build_444 = Dm_build_443 + BYTE_SIZE
+	Dm_build_784 = Dm_build_783 + BYTE_SIZE
 
-	Dm_build_445 = Dm_build_444 + ULINT_SIZE
+	Dm_build_785 = Dm_build_784 + ULINT_SIZE
 
-	Dm_build_446 = Dm_build_445 + BYTE_SIZE
+	Dm_build_786 = Dm_build_785 + BYTE_SIZE
 
-	Dm_build_447 = Dm_build_446 + BYTE_SIZE
+	Dm_build_787 = Dm_build_786 + BYTE_SIZE
 
-	Dm_build_448 = Dm_build_447 + USINT_SIZE
+	Dm_build_788 = Dm_build_787 + USINT_SIZE
 
-	Dm_build_449 = Dm_build_448 + USINT_SIZE
+	Dm_build_789 = Dm_build_788 + USINT_SIZE
 
-	Dm_build_450 = Dm_build_449 + BYTE_SIZE
+	Dm_build_790 = Dm_build_789 + BYTE_SIZE
 
-	Dm_build_451 = Dm_build_450 + USINT_SIZE
+	Dm_build_791 = Dm_build_790 + USINT_SIZE
 
-	Dm_build_452 = Dm_build_451 + BYTE_SIZE
+	Dm_build_792 = Dm_build_791 + BYTE_SIZE
 
-	Dm_build_453 = Dm_build_452 + BYTE_SIZE
+	Dm_build_793 = Dm_build_792 + BYTE_SIZE
 
-	Dm_build_454 = Dm_build_453 + ULINT_SIZE
+	Dm_build_794 = Dm_build_793 + ULINT_SIZE
 
-	Dm_build_455 = Dm_build_454 + USINT_SIZE
+	Dm_build_795 = Dm_build_794 + USINT_SIZE
+
+	Dm_build_796 = 55
 )
 
-type dm_build_456 struct {
-	dm_build_151
+type dm_build_797 struct {
+	dm_build_490
 
-	dm_build_457 *DmConnection
+	dm_build_798 *DmConnection
 
-	dm_build_458 bool
+	dm_build_799 bool
 }
 
-func dm_build_459(dm_build_460 *dm_build_1345) *dm_build_456 {
-	dm_build_461 := new(dm_build_456)
-	dm_build_461.dm_build_156(dm_build_460, Dm_build_16)
-	dm_build_461.dm_build_457 = dm_build_460.dm_build_1349
-	return dm_build_461
+func dm_build_800(dm_build_801 *dm_build_2) *dm_build_797 {
+	dm_build_802 := new(dm_build_797)
+	dm_build_802.dm_build_495(dm_build_801, Dm_build_354)
+	dm_build_802.dm_build_798 = dm_build_801.dm_build_5
+	return dm_build_802
 }
 
-func (dm_build_463 *dm_build_456) dm_build_137() error {
+func (dm_build_804 *dm_build_797) dm_build_476() error {
 
-	if dm_build_463.dm_build_457.dmConnector.newClientType {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_431, Dm_build_55)
+	if dm_build_804.dm_build_798.dmConnector.newClientType {
+		dm_build_804.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_771, Dm_build_393)
 	} else {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_431, Dm_build_54)
+		dm_build_804.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_771, Dm_build_392)
 	}
 
-	dm_build_463.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_432, g2dbIsoLevel(dm_build_463.dm_build_457.IsoLevel))
-	dm_build_463.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_433, int32(Locale))
-	dm_build_463.dm_build_152.dm_build_1348.Dm_build_1200(Dm_build_435, dm_build_463.dm_build_457.dmConnector.localTimezone)
+	dm_build_804.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_772, g2dbIsoLevel(dm_build_804.dm_build_798.IsoLevel))
+	dm_build_804.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_773, int32(Locale))
+	dm_build_804.dm_build_491.dm_build_4.Dm_build_1548(Dm_build_775, dm_build_804.dm_build_798.dmConnector.localTimezone)
 
-	if dm_build_463.dm_build_457.ReadOnly {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_434, Dm_build_79)
+	if dm_build_804.dm_build_798.ReadOnly {
+		dm_build_804.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_774, Dm_build_417)
 	} else {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_434, Dm_build_78)
+		dm_build_804.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_774, Dm_build_416)
 	}
 
-	dm_build_463.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_436, int32(dm_build_463.dm_build_457.dmConnector.sessionTimeout))
+	dm_build_804.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_776, int32(dm_build_804.dm_build_798.dmConnector.sessionTimeout))
 
-	if dm_build_463.dm_build_457.dmConnector.mppLocal {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_437, 1)
+	if dm_build_804.dm_build_798.dmConnector.mppLocal {
+		dm_build_804.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_777, 1)
 	} else {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_437, 0)
+		dm_build_804.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_777, 0)
 	}
 
-	if dm_build_463.dm_build_457.dmConnector.rwSeparate {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_438, 1)
+	var dm_build_805 byte = 0
+	if dm_build_804.dm_build_798.dmConnector.rwSeparate == RW_SEPARATE_DB_APPLY_WAIT {
+		dm_build_805 = 4
+	} else if dm_build_804.dm_build_798.dmConnector.rwSeparate > 0 {
+		dm_build_805 = 1
+	}
+	dm_build_804.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_778, dm_build_805)
+
+	if dm_build_804.dm_build_798.NewLobFlag {
+		dm_build_804.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_779, 1)
 	} else {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_438, 0)
+		dm_build_804.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_779, 0)
 	}
 
-	if dm_build_463.dm_build_457.NewLobFlag {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_439, 1)
-	} else {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_439, 0)
-	}
+	dm_build_804.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_780, dm_build_804.dm_build_798.dmConnector.osAuthType)
 
-	dm_build_463.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_440, dm_build_463.dm_build_457.dmConnector.osAuthType)
+	dm_build_806 := dm_build_804.dm_build_798.getServerEncoding()
 
-	dm_build_464 := dm_build_463.dm_build_457.getServerEncoding()
-
-	if dm_build_463.dm_build_152.dm_build_1355 != "" {
+	if dm_build_804.dm_build_491.dm_build_11 != "" {
 
 	}
 
-	dm_build_465 := Dm_build_650.Dm_build_866(dm_build_463.dm_build_457.dmConnector.user, dm_build_464, dm_build_463.dm_build_152.dm_build_1349)
-	dm_build_466 := Dm_build_650.Dm_build_866(dm_build_463.dm_build_457.dmConnector.password, dm_build_464, dm_build_463.dm_build_152.dm_build_1349)
-	if len(dm_build_465) > Dm_build_52 {
+	dm_build_807 := Dm_build_998.Dm_build_1214(dm_build_804.dm_build_798.dmConnector.user, dm_build_806, dm_build_804.dm_build_491.dm_build_5)
+	dm_build_808 := Dm_build_998.Dm_build_1214(dm_build_804.dm_build_798.dmConnector.password, dm_build_806, dm_build_804.dm_build_491.dm_build_5)
+	if len(dm_build_807) > Dm_build_390 {
 		return ECGO_USERNAME_TOO_LONG.throw()
 	}
-	if len(dm_build_466) > Dm_build_52 {
+	if len(dm_build_808) > Dm_build_390 {
 		return ECGO_PASSWORD_TOO_LONG.throw()
 	}
 
-	if dm_build_463.dm_build_152.dm_build_1351 && dm_build_463.dm_build_457.dmConnector.loginCertificate != "" {
+	if dm_build_804.dm_build_491.dm_build_7 && dm_build_804.dm_build_798.dmConnector.loginCertificate != "" {
 
-	} else if dm_build_463.dm_build_152.dm_build_1351 {
-		dm_build_465 = dm_build_463.dm_build_152.dm_build_1350.Encrypt(dm_build_465, false)
-		dm_build_466 = dm_build_463.dm_build_152.dm_build_1350.Encrypt(dm_build_466, false)
+	} else if dm_build_804.dm_build_491.dm_build_7 {
+		dm_build_807 = dm_build_804.dm_build_491.dm_build_6.Encrypt(dm_build_807, false)
+		dm_build_808 = dm_build_804.dm_build_491.dm_build_6.Encrypt(dm_build_808, false)
 	}
 
-	dm_build_463.dm_build_152.dm_build_1348.Dm_build_1096(dm_build_465)
-	dm_build_463.dm_build_152.dm_build_1348.Dm_build_1096(dm_build_466)
+	dm_build_804.dm_build_491.dm_build_4.Dm_build_1444(dm_build_807)
+	dm_build_804.dm_build_491.dm_build_4.Dm_build_1444(dm_build_808)
 
-	dm_build_463.dm_build_152.dm_build_1348.Dm_build_1108(dm_build_463.dm_build_457.dmConnector.appName, dm_build_464, dm_build_463.dm_build_152.dm_build_1349)
-	dm_build_463.dm_build_152.dm_build_1348.Dm_build_1108(dm_build_463.dm_build_457.dmConnector.osName, dm_build_464, dm_build_463.dm_build_152.dm_build_1349)
+	dm_build_804.dm_build_491.dm_build_4.Dm_build_1456(dm_build_804.dm_build_798.dmConnector.appName, dm_build_806, dm_build_804.dm_build_491.dm_build_5)
+	dm_build_804.dm_build_491.dm_build_4.Dm_build_1456(dm_build_804.dm_build_798.dmConnector.osName, dm_build_806, dm_build_804.dm_build_491.dm_build_5)
 
 	if hostName, err := os.Hostname(); err != nil {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1108(hostName, dm_build_464, dm_build_463.dm_build_152.dm_build_1349)
+		dm_build_804.dm_build_491.dm_build_4.Dm_build_1456(hostName, dm_build_806, dm_build_804.dm_build_491.dm_build_5)
 	} else {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1108("", dm_build_464, dm_build_463.dm_build_152.dm_build_1349)
+		dm_build_804.dm_build_491.dm_build_4.Dm_build_1456("", dm_build_806, dm_build_804.dm_build_491.dm_build_5)
 	}
 
-	if dm_build_463.dm_build_457.dmConnector.rwStandby {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1052(1)
+	if dm_build_804.dm_build_798.dmConnector.rwStandby {
+		dm_build_804.dm_build_491.dm_build_4.Dm_build_1400(1)
 	} else {
-		dm_build_463.dm_build_152.dm_build_1348.Dm_build_1052(0)
+		dm_build_804.dm_build_491.dm_build_4.Dm_build_1400(0)
 	}
+
+	var dm_build_809 = ""
+	if len(dm_build_804.dm_build_798.dmConnector.serverOption) > 0 {
+		dm_build_809 = strings.Join(dm_build_804.dm_build_798.dmConnector.serverOption, ",")
+		if strings.HasPrefix(dm_build_809, "{") && strings.HasSuffix(dm_build_809, "}") {
+			dm_build_809 = dm_build_809[1 : len(dm_build_809)-1]
+		}
+	}
+	dm_build_804.dm_build_491.dm_build_4.Dm_build_1468(dm_build_809, dm_build_806, dm_build_804.dm_build_491.dm_build_5)
 
 	return nil
 }
 
-func (dm_build_468 *dm_build_456) dm_build_141() (interface{}, error) {
+func (dm_build_811 *dm_build_797) dm_build_480() (interface{}, error) {
 
-	dm_build_468.dm_build_457.MaxRowSize = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1282(Dm_build_441)
-	dm_build_468.dm_build_457.DDLAutoCommit = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_443) == 1
-	dm_build_468.dm_build_457.IsoLevel = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1282(Dm_build_444)
-	dm_build_468.dm_build_457.dmConnector.caseSensitive = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_445) == 1
-	dm_build_468.dm_build_457.BackSlashFlag = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_446) == 1
-	dm_build_468.dm_build_457.SvrStat = int32(dm_build_468.dm_build_152.dm_build_1348.Dm_build_1279(Dm_build_448))
-	dm_build_468.dm_build_457.SvrMode = int32(dm_build_468.dm_build_152.dm_build_1348.Dm_build_1279(Dm_build_447))
-	dm_build_468.dm_build_457.ConstParaOpt = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_449) == 1
-	dm_build_468.dm_build_457.DbTimezone = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1279(Dm_build_450)
-	dm_build_468.dm_build_457.NewLobFlag = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_452) == 1
+	dm_build_811.dm_build_798.MaxRowSize = dm_build_811.dm_build_491.dm_build_4.Dm_build_1630(Dm_build_781)
+	dm_build_811.dm_build_798.DDLAutoCommit = dm_build_811.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_783) == 1
+	dm_build_811.dm_build_798.IsoLevel = dm_build_811.dm_build_491.dm_build_4.Dm_build_1630(Dm_build_784)
+	dm_build_811.dm_build_798.dmConnector.caseSensitive = dm_build_811.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_785) == 1
+	dm_build_811.dm_build_798.BackSlashFlag = dm_build_811.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_786) == 1
+	dm_build_811.dm_build_798.SvrStat = int32(dm_build_811.dm_build_491.dm_build_4.Dm_build_1627(Dm_build_788))
+	dm_build_811.dm_build_798.SvrMode = int32(dm_build_811.dm_build_491.dm_build_4.Dm_build_1627(Dm_build_787))
+	dm_build_811.dm_build_798.ConstParaOpt = dm_build_811.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_789) == 1
+	dm_build_811.dm_build_798.DbTimezone = dm_build_811.dm_build_491.dm_build_4.Dm_build_1627(Dm_build_790)
+	dm_build_811.dm_build_798.NewLobFlag = dm_build_811.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_792) == 1
 
-	if dm_build_468.dm_build_457.dmConnector.bufPrefetch == 0 {
-		dm_build_468.dm_build_457.dmConnector.bufPrefetch = int(dm_build_468.dm_build_152.dm_build_1348.Dm_build_1282(Dm_build_453))
+	dm_build_812 := dm_build_811.dm_build_491.dm_build_4.Dm_build_1630(Dm_build_796)
+
+	if dm_build_811.dm_build_798.dmConnector.bufPrefetch == 0 {
+		dm_build_811.dm_build_798.dmConnector.bufPrefetch = int(dm_build_811.dm_build_491.dm_build_4.Dm_build_1630(Dm_build_793))
 	}
 
-	dm_build_468.dm_build_457.LifeTimeRemainder = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1279(Dm_build_454)
-	dm_build_468.dm_build_457.dscControl = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_455) == 1
+	dm_build_811.dm_build_798.LifeTimeRemainder = dm_build_811.dm_build_491.dm_build_4.Dm_build_1627(Dm_build_794)
+	dm_build_811.dm_build_798.dscControl = dm_build_811.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_795) == 1
 
-	dm_build_469 := dm_build_468.dm_build_457.getServerEncoding()
+	dm_build_813 := dm_build_811.dm_build_798.getServerEncoding()
 
-	dm_build_468.dm_build_457.InstanceName = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1180(dm_build_469, dm_build_468.dm_build_152.dm_build_1349)
+	dm_build_811.dm_build_798.InstanceName = dm_build_811.dm_build_491.dm_build_4.Dm_build_1528(dm_build_813, dm_build_811.dm_build_491.dm_build_5)
 
-	var dm_build_470 = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1138()
-	if dm_build_470 == 0 && dm_build_468.dm_build_457.MsgVersion > 0 {
-		dm_build_468.dm_build_457.Schema = strings.ToUpper(dm_build_468.dm_build_457.dmConnector.user)
+	var dm_build_814 = dm_build_811.dm_build_491.dm_build_4.Dm_build_1486()
+	if dm_build_814 == 0 && dm_build_811.dm_build_798.MsgVersion > 0 {
+		dm_build_811.dm_build_798.Schema = strings.ToUpper(dm_build_811.dm_build_798.dmConnector.user)
 	} else {
-		dm_build_468.dm_build_457.Schema = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1175(int(dm_build_470), dm_build_469, dm_build_468.dm_build_152.dm_build_1349)
+		dm_build_811.dm_build_798.Schema = dm_build_811.dm_build_491.dm_build_4.Dm_build_1523(int(dm_build_814), dm_build_813, dm_build_811.dm_build_491.dm_build_5)
 	}
 
-	dm_build_468.dm_build_457.LastLoginIP = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1180(dm_build_469, dm_build_468.dm_build_152.dm_build_1349)
-	dm_build_468.dm_build_457.LastLoginTime = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1180(dm_build_469, dm_build_468.dm_build_152.dm_build_1349)
-	dm_build_468.dm_build_457.FailedAttempts = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1138()
-	dm_build_468.dm_build_457.LoginWarningID = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1138()
-	dm_build_468.dm_build_457.GraceTimeRemainder = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1138()
-	dm_build_468.dm_build_457.Guid = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1180(dm_build_469, dm_build_468.dm_build_152.dm_build_1349)
-	dm_build_468.dm_build_457.DbName = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1180(dm_build_469, dm_build_468.dm_build_152.dm_build_1349)
+	dm_build_811.dm_build_798.LastLoginIP = dm_build_811.dm_build_491.dm_build_4.Dm_build_1528(dm_build_813, dm_build_811.dm_build_491.dm_build_5)
+	dm_build_811.dm_build_798.LastLoginTime = dm_build_811.dm_build_491.dm_build_4.Dm_build_1528(dm_build_813, dm_build_811.dm_build_491.dm_build_5)
+	dm_build_811.dm_build_798.FailedAttempts = dm_build_811.dm_build_491.dm_build_4.Dm_build_1486()
+	dm_build_811.dm_build_798.LoginWarningID = dm_build_811.dm_build_491.dm_build_4.Dm_build_1486()
+	dm_build_811.dm_build_798.GraceTimeRemainder = dm_build_811.dm_build_491.dm_build_4.Dm_build_1486()
+	dm_build_811.dm_build_798.Guid = dm_build_811.dm_build_491.dm_build_4.Dm_build_1528(dm_build_813, dm_build_811.dm_build_491.dm_build_5)
+	dm_build_811.dm_build_798.DbName = dm_build_811.dm_build_491.dm_build_4.Dm_build_1528(dm_build_813, dm_build_811.dm_build_491.dm_build_5)
 
-	if dm_build_468.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_451) == 1 {
-		dm_build_468.dm_build_457.StandbyHost = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1180(dm_build_469, dm_build_468.dm_build_152.dm_build_1349)
-		dm_build_468.dm_build_457.StandbyPort = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1138()
-		dm_build_468.dm_build_457.StandbyCount = int32(dm_build_468.dm_build_152.dm_build_1348.Dm_build_1153())
+	if dm_build_811.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_791) == 1 {
+		dm_build_811.dm_build_798.StandbyHost = dm_build_811.dm_build_491.dm_build_4.Dm_build_1528(dm_build_813, dm_build_811.dm_build_491.dm_build_5)
+		dm_build_811.dm_build_798.StandbyPort = dm_build_811.dm_build_491.dm_build_4.Dm_build_1486()
+		dm_build_811.dm_build_798.StandbyCount = int32(dm_build_811.dm_build_491.dm_build_4.Dm_build_1501())
 	}
 
-	if dm_build_468.dm_build_152.dm_build_1348.Dm_build_1031(false) > 0 {
-		dm_build_468.dm_build_457.SessionID = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1141()
+	if dm_build_811.dm_build_491.dm_build_4.Dm_build_1379(false) > 0 {
+		dm_build_811.dm_build_798.SessionID = dm_build_811.dm_build_491.dm_build_4.Dm_build_1489()
 	}
 
-	if dm_build_468.dm_build_152.dm_build_1348.Dm_build_1031(false) > 0 {
-		if dm_build_468.dm_build_152.dm_build_1348.Dm_build_1132() == 1 {
+	if dm_build_811.dm_build_491.dm_build_4.Dm_build_1379(false) > 0 {
+		if dm_build_811.dm_build_491.dm_build_4.Dm_build_1480() == 1 {
 
-			dm_build_468.dm_build_457.FormatDate = "DD-MON-YY"
+			dm_build_811.dm_build_798.FormatDate = "DD-MON-YY"
 
-			dm_build_468.dm_build_457.FormatTime = "HH12.MI.SS.FF6 AM"
+			dm_build_811.dm_build_798.FormatTime = "HH12.MI.SS.FF6 AM"
 
-			dm_build_468.dm_build_457.FormatTimestamp = "DD-MON-YY HH12.MI.SS.FF6 AM"
+			dm_build_811.dm_build_798.FormatTimestamp = "DD-MON-YY HH12.MI.SS.FF6 AM"
 
-			dm_build_468.dm_build_457.FormatTimestampTZ = "DD-MON-YY HH12.MI.SS.FF6 AM +TZH:TZM"
+			dm_build_811.dm_build_798.FormatTimestampTZ = "DD-MON-YY HH12.MI.SS.FF6 AM +TZH:TZM"
 
-			dm_build_468.dm_build_457.FormatTimeTZ = "HH12.MI.SS.FF6 AM +TZH:TZM"
+			dm_build_811.dm_build_798.FormatTimeTZ = "HH12.MI.SS.FF6 AM +TZH:TZM"
 		}
 	}
 
-	if dm_build_468.dm_build_152.dm_build_1348.Dm_build_1031(false) > 0 {
+	if dm_build_811.dm_build_491.dm_build_4.Dm_build_1379(false) > 0 {
 
-		format := dm_build_468.dm_build_152.dm_build_1348.Dm_build_1184(dm_build_469, dm_build_468.dm_build_152.dm_build_1349)
+		format := dm_build_811.dm_build_491.dm_build_4.Dm_build_1532(dm_build_813, dm_build_811.dm_build_491.dm_build_5)
 		if format != "" {
-			dm_build_468.dm_build_457.FormatDate = format
+			dm_build_811.dm_build_798.FormatDate = format
 		}
-		format = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1184(dm_build_469, dm_build_468.dm_build_152.dm_build_1349)
+		format = dm_build_811.dm_build_491.dm_build_4.Dm_build_1532(dm_build_813, dm_build_811.dm_build_491.dm_build_5)
 		if format != "" {
-			dm_build_468.dm_build_457.FormatTime = format
+			dm_build_811.dm_build_798.FormatTime = format
 		}
-		format = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1184(dm_build_469, dm_build_468.dm_build_152.dm_build_1349)
+		format = dm_build_811.dm_build_491.dm_build_4.Dm_build_1532(dm_build_813, dm_build_811.dm_build_491.dm_build_5)
 		if format != "" {
-			dm_build_468.dm_build_457.FormatTimestamp = format
+			dm_build_811.dm_build_798.FormatTimestamp = format
 		}
-		format = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1184(dm_build_469, dm_build_468.dm_build_152.dm_build_1349)
+		format = dm_build_811.dm_build_491.dm_build_4.Dm_build_1532(dm_build_813, dm_build_811.dm_build_491.dm_build_5)
 		if format != "" {
-			dm_build_468.dm_build_457.FormatTimestampTZ = format
+			dm_build_811.dm_build_798.FormatTimestampTZ = format
 		}
-		format = dm_build_468.dm_build_152.dm_build_1348.Dm_build_1184(dm_build_469, dm_build_468.dm_build_152.dm_build_1349)
+		format = dm_build_811.dm_build_491.dm_build_4.Dm_build_1532(dm_build_813, dm_build_811.dm_build_491.dm_build_5)
 		if format != "" {
-			dm_build_468.dm_build_457.FormatTimeTZ = format
+			dm_build_811.dm_build_798.FormatTimeTZ = format
 		}
+	}
+
+	if dm_build_811.dm_build_491.dm_build_4.Dm_build_1379(false) > 0 && dm_build_812 > 0 {
+		serverVersion := dm_build_811.dm_build_491.dm_build_4.Dm_build_1671(int(dm_build_812), dm_build_813, dm_build_811.dm_build_491.dm_build_5)
+		if dm_build_945(serverVersion, Dm_build_338) < 0 {
+			return nil, ECGO_ERROR_SERVER_VERSION.throw()
+		}
+
+		dm_build_965(dm_build_811.dm_build_798, serverVersion)
 	}
 
 	return nil, nil
 }
 
 const (
-	Dm_build_471 = Dm_build_44
+	Dm_build_815 = Dm_build_382
 )
 
-type dm_build_472 struct {
-	dm_build_259
-	dm_build_473 int16
+type dm_build_816 struct {
+	dm_build_598
+	dm_build_817 int16
 }
 
-func dm_build_474(dm_build_475 *dm_build_1345, dm_build_476 *DmStatement, dm_build_477 int16) *dm_build_472 {
-	dm_build_478 := new(dm_build_472)
-	dm_build_478.dm_build_160(dm_build_475, Dm_build_36, dm_build_476)
-	dm_build_478.dm_build_473 = dm_build_477
-	return dm_build_478
+func dm_build_818(dm_build_819 *dm_build_2, dm_build_820 *DmStatement, dm_build_821 int16) *dm_build_816 {
+	dm_build_822 := new(dm_build_816)
+	dm_build_822.dm_build_499(dm_build_819, Dm_build_374, dm_build_820)
+	dm_build_822.dm_build_817 = dm_build_821
+	return dm_build_822
 }
 
-func (dm_build_480 *dm_build_472) dm_build_137() error {
-	dm_build_480.dm_build_152.dm_build_1348.Dm_build_1200(Dm_build_471, dm_build_480.dm_build_473)
+func (dm_build_824 *dm_build_816) dm_build_476() error {
+	dm_build_824.dm_build_491.dm_build_4.Dm_build_1548(Dm_build_815, dm_build_824.dm_build_817)
 	return nil
 }
 
-func (dm_build_482 *dm_build_472) dm_build_141() (interface{}, error) {
-	return dm_build_482.dm_build_259.dm_build_141()
+func (dm_build_826 *dm_build_816) dm_build_480() (interface{}, error) {
+	return dm_build_826.dm_build_598.dm_build_480()
 }
 
 const (
-	Dm_build_483 = Dm_build_44
-	Dm_build_484 = Dm_build_483 + USINT_SIZE
+	Dm_build_827 = Dm_build_382
+	Dm_build_828 = Dm_build_827 + USINT_SIZE
 )
 
-type dm_build_485 struct {
-	dm_build_495
-	dm_build_486 []parameter
+type dm_build_829 struct {
+	dm_build_839
+	dm_build_830 []parameter
 }
 
-func dm_build_487(dm_build_488 *dm_build_1345, dm_build_489 *DmStatement, dm_build_490 []parameter) *dm_build_485 {
-	dm_build_491 := new(dm_build_485)
-	dm_build_491.dm_build_160(dm_build_488, Dm_build_40, dm_build_489)
-	dm_build_491.dm_build_486 = dm_build_490
-	return dm_build_491
+func dm_build_831(dm_build_832 *dm_build_2, dm_build_833 *DmStatement, dm_build_834 []parameter) *dm_build_829 {
+	dm_build_835 := new(dm_build_829)
+	dm_build_835.dm_build_499(dm_build_832, Dm_build_378, dm_build_833)
+	dm_build_835.dm_build_830 = dm_build_834
+	return dm_build_835
 }
 
-func (dm_build_493 *dm_build_485) dm_build_137() error {
+func (dm_build_837 *dm_build_829) dm_build_476() error {
 
-	if dm_build_493.dm_build_486 == nil {
-		dm_build_493.dm_build_152.dm_build_1348.Dm_build_1200(Dm_build_483, 0)
+	if dm_build_837.dm_build_830 == nil {
+		dm_build_837.dm_build_491.dm_build_4.Dm_build_1548(Dm_build_827, 0)
 	} else {
-		dm_build_493.dm_build_152.dm_build_1348.Dm_build_1200(Dm_build_483, int16(len(dm_build_493.dm_build_486)))
+		dm_build_837.dm_build_491.dm_build_4.Dm_build_1548(Dm_build_827, int16(len(dm_build_837.dm_build_830)))
 	}
 
-	dm_build_493.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_484, 0)
+	dm_build_837.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_828, 0)
 
-	return dm_build_493.dm_build_284(dm_build_493.dm_build_486)
+	return dm_build_837.dm_build_624(dm_build_837.dm_build_830)
 }
 
-const Dm_build_494 = 38
+const Dm_build_838 = 38
 
-type dm_build_495 struct {
-	dm_build_259
-	dm_build_496 bool
-	dm_build_497 int16
+type dm_build_839 struct {
+	dm_build_598
+	dm_build_840 bool
+	dm_build_841 int16
 }
 
-func dm_build_498(dm_build_499 *dm_build_1345, dm_build_500 *DmStatement, dm_build_501 bool, dm_build_502 int16) *dm_build_495 {
-	dm_build_503 := new(dm_build_495)
-	dm_build_503.dm_build_160(dm_build_499, Dm_build_20, dm_build_500)
-	dm_build_503.dm_build_496 = dm_build_501
-	dm_build_503.dm_build_497 = dm_build_502
-	return dm_build_503
+func dm_build_842(dm_build_843 *dm_build_2, dm_build_844 *DmStatement, dm_build_845 bool, dm_build_846 int16) *dm_build_839 {
+	dm_build_847 := new(dm_build_839)
+	dm_build_847.dm_build_499(dm_build_843, Dm_build_358, dm_build_844)
+	dm_build_847.dm_build_840 = dm_build_845
+	dm_build_847.dm_build_841 = dm_build_846
+	return dm_build_847
 }
 
-func (dm_build_505 *dm_build_495) dm_build_137() error {
+func (dm_build_849 *dm_build_839) dm_build_476() error {
 
-	dm_build_506 := Dm_build_44
+	dm_build_850 := Dm_build_382
 
-	if dm_build_505.dm_build_152.dm_build_1349.autoCommit {
-		dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, 1)
+	if dm_build_849.dm_build_491.dm_build_5.autoCommit {
+		dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, 1)
 	} else {
-		dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, 0)
+		dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, 0)
 	}
 
-	if dm_build_505.dm_build_496 {
-		dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, 1)
+	if dm_build_849.dm_build_840 {
+		dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, 1)
 	} else {
-		dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, 0)
+		dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, 0)
 	}
 
-	dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, 0)
+	dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, 0)
 
-	dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, 1)
+	dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, 1)
 
-	dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, 0)
+	dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, 0)
 
-	dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1200(dm_build_506, Dm_build_95)
+	dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1548(dm_build_850, Dm_build_433)
 
-	if dm_build_505.dm_build_155.maxRows <= 0 || dm_build_505.dm_build_152.dm_build_1349.dmConnector.enRsCache {
-		dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1208(dm_build_506, INT64_MAX)
+	if dm_build_849.dm_build_494.maxRows <= 0 || dm_build_849.dm_build_491.dm_build_5.dmConnector.enRsCache {
+		dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1556(dm_build_850, INT64_MAX)
 	} else {
-		dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1208(dm_build_506, dm_build_505.dm_build_155.maxRows)
+		dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1556(dm_build_850, dm_build_849.dm_build_494.maxRows)
 	}
 
-	if dm_build_505.dm_build_152.dm_build_1349.dmConnector.isBdtaRS {
-		dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, Dm_build_123)
+	if dm_build_849.dm_build_491.dm_build_5.dmConnector.isBdtaRS {
+		dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, Dm_build_462)
 	} else {
-		dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, Dm_build_122)
+		dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, Dm_build_461)
 	}
 
-	dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1200(dm_build_506, 0)
+	dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1548(dm_build_850, 0)
 
-	dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, 1)
+	dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, 1)
 
-	dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, 0)
+	dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, 0)
 
-	dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, 0)
+	dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, 0)
 
-	dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1204(dm_build_506, dm_build_505.dm_build_155.queryTimeout)
+	dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1552(dm_build_850, dm_build_849.dm_build_494.queryTimeout)
 
-	if dm_build_505.dm_build_155.innerExec {
-		dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, 1)
+	if dm_build_849.dm_build_494.innerExec {
+		dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, 1)
 	} else {
-		dm_build_506 += dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(dm_build_506, 0)
+		dm_build_850 += dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(dm_build_850, 0)
 	}
 
-	if dm_build_505.dm_build_152.dm_build_1349.MsgVersion >= Dm_build_8 {
-		if dm_build_505.dm_build_496 {
-			dm_build_505.dm_build_262 = dm_build_505.dm_build_290()
+	if dm_build_849.dm_build_491.dm_build_5.MsgVersion >= Dm_build_345 {
+		if dm_build_849.dm_build_840 {
+			dm_build_849.dm_build_601 = dm_build_849.dm_build_630()
 		} else {
-			dm_build_505.dm_build_262 = Dm_build_253
+			dm_build_849.dm_build_601 = Dm_build_592
 		}
-		dm_build_505.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_494, byte(dm_build_505.dm_build_262))
+		dm_build_849.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_838, byte(dm_build_849.dm_build_601))
 	}
 
-	dm_build_505.dm_build_152.dm_build_1348.Dm_build_1126(dm_build_505.dm_build_155.nativeSql, dm_build_505.dm_build_152.dm_build_1349.getServerEncoding(), dm_build_505.dm_build_152.dm_build_1349)
+	dm_build_849.dm_build_491.dm_build_4.Dm_build_1474(dm_build_849.dm_build_494.nativeSql, dm_build_849.dm_build_491.dm_build_5.getServerEncoding(), dm_build_849.dm_build_491.dm_build_5)
 
 	return nil
 }
 
-func (dm_build_508 *dm_build_495) dm_build_141() (interface{}, error) {
+func (dm_build_852 *dm_build_839) dm_build_480() (interface{}, error) {
 
-	if dm_build_508.dm_build_496 {
-		return dm_build_508.dm_build_259.dm_build_141()
+	if dm_build_852.dm_build_840 {
+		return dm_build_852.dm_build_598.dm_build_480()
 	}
 
-	dm_build_509 := NewExceInfo()
-	dm_build_510 := Dm_build_44
+	dm_build_853 := NewExceInfo()
+	dm_build_854 := Dm_build_382
 
-	dm_build_509.retSqlType = dm_build_508.dm_build_152.dm_build_1348.Dm_build_1279(dm_build_510)
-	dm_build_510 += USINT_SIZE
+	dm_build_853.retSqlType = dm_build_852.dm_build_491.dm_build_4.Dm_build_1627(dm_build_854)
+	dm_build_854 += USINT_SIZE
 
-	dm_build_511 := dm_build_508.dm_build_152.dm_build_1348.Dm_build_1297(dm_build_510)
-	dm_build_510 += USINT_SIZE
+	dm_build_855 := dm_build_852.dm_build_491.dm_build_4.Dm_build_1645(dm_build_854)
+	dm_build_854 += USINT_SIZE
 
-	dm_build_512 := dm_build_508.dm_build_152.dm_build_1348.Dm_build_1279(dm_build_510)
-	dm_build_510 += USINT_SIZE
+	dm_build_856 := dm_build_852.dm_build_491.dm_build_4.Dm_build_1627(dm_build_854)
+	dm_build_854 += USINT_SIZE
 
-	dm_build_508.dm_build_152.dm_build_1348.Dm_build_1285(dm_build_510)
-	dm_build_510 += DDWORD_SIZE
+	dm_build_852.dm_build_491.dm_build_4.Dm_build_1633(dm_build_854)
+	dm_build_854 += DDWORD_SIZE
 
-	dm_build_508.dm_build_152.dm_build_1349.TrxStatus = dm_build_508.dm_build_152.dm_build_1348.Dm_build_1282(dm_build_510)
-	dm_build_510 += ULINT_SIZE
+	dm_build_852.dm_build_491.dm_build_5.TrxStatus = dm_build_852.dm_build_491.dm_build_4.Dm_build_1630(dm_build_854)
+	dm_build_854 += ULINT_SIZE
 
-	dm_build_509.serverParams = dm_build_508.dm_build_513(int(dm_build_511))
+	dm_build_853.serverParams = dm_build_852.dm_build_857(int(dm_build_855))
 
-	if dm_build_512 > 0 {
-		dm_build_508.dm_build_155.columns = dm_build_508.dm_build_312(int(dm_build_512), dm_build_509.rsBdta)
+	if dm_build_856 > 0 {
+		dm_build_852.dm_build_494.columns = dm_build_852.dm_build_652(int(dm_build_856), dm_build_853.rsBdta)
 	} else {
-		dm_build_508.dm_build_155.columns = make([]column, 0)
+		dm_build_852.dm_build_494.columns = make([]column, 0)
 	}
 
-	return dm_build_509, nil
+	return dm_build_853, nil
 }
 
-func (dm_build_514 *dm_build_495) dm_build_513(dm_build_515 int) []parameter {
+func (dm_build_858 *dm_build_839) dm_build_857(dm_build_859 int) []parameter {
 
-	var dm_build_516, dm_build_517, dm_build_518, dm_build_519 int16
+	var dm_build_860, dm_build_861, dm_build_862, dm_build_863 int16
 
-	dm_build_520 := make([]parameter, dm_build_515)
-	for i := 0; i < dm_build_515; i++ {
+	dm_build_864 := make([]parameter, dm_build_859)
+	for i := 0; i < dm_build_859; i++ {
 
-		dm_build_520[i].InitParameter()
+		dm_build_864[i].InitParameter()
 
-		dm_build_520[i].colType = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1138()
+		dm_build_864[i].colType = dm_build_858.dm_build_491.dm_build_4.Dm_build_1486()
 
-		dm_build_520[i].prec = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1138()
+		dm_build_864[i].prec = dm_build_858.dm_build_491.dm_build_4.Dm_build_1486()
 
-		dm_build_520[i].scale = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1138()
+		dm_build_864[i].scale = dm_build_858.dm_build_491.dm_build_4.Dm_build_1486()
 
-		dm_build_520[i].nullable = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1138() != 0
+		dm_build_864[i].nullable = dm_build_858.dm_build_491.dm_build_4.Dm_build_1486() != 0
 
-		itemFlag := dm_build_514.dm_build_152.dm_build_1348.Dm_build_1135()
+		itemFlag := dm_build_858.dm_build_491.dm_build_4.Dm_build_1483()
 
-		dm_build_520[i].hasDefault = int(itemFlag)&Dm_build_252 != 0
+		dm_build_864[i].hasDefault = int(itemFlag)&Dm_build_591 != 0
 
-		if int(itemFlag)&Dm_build_251 != 0 {
-			dm_build_520[i].typeFlag = TYPE_FLAG_RECOMMEND
+		if int(itemFlag)&Dm_build_590 != 0 {
+			dm_build_864[i].typeFlag = TYPE_FLAG_RECOMMEND
 		} else {
-			dm_build_520[i].typeFlag = TYPE_FLAG_EXACT
+			dm_build_864[i].typeFlag = TYPE_FLAG_EXACT
 		}
 
-		dm_build_520[i].lob = int(itemFlag)&Dm_build_249 != 0
+		dm_build_864[i].lob = int(itemFlag)&Dm_build_588 != 0
 
-		dm_build_514.dm_build_152.dm_build_1348.Dm_build_1138()
+		dm_build_858.dm_build_491.dm_build_4.Dm_build_1486()
 
-		dm_build_520[i].ioType = int8(dm_build_514.dm_build_152.dm_build_1348.Dm_build_1135())
+		dm_build_864[i].ioType = int8(dm_build_858.dm_build_491.dm_build_4.Dm_build_1483())
 
-		dm_build_516 = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1135()
+		dm_build_860 = dm_build_858.dm_build_491.dm_build_4.Dm_build_1483()
 
-		dm_build_517 = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1135()
+		dm_build_861 = dm_build_858.dm_build_491.dm_build_4.Dm_build_1483()
 
-		dm_build_518 = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1135()
+		dm_build_862 = dm_build_858.dm_build_491.dm_build_4.Dm_build_1483()
 
-		dm_build_519 = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1135()
-		dm_build_520[i].name = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1175(int(dm_build_516), dm_build_514.dm_build_152.dm_build_1349.getServerEncoding(), dm_build_514.dm_build_152.dm_build_1349)
-		dm_build_520[i].typeName = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1175(int(dm_build_517), dm_build_514.dm_build_152.dm_build_1349.getServerEncoding(), dm_build_514.dm_build_152.dm_build_1349)
-		dm_build_520[i].tableName = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1175(int(dm_build_518), dm_build_514.dm_build_152.dm_build_1349.getServerEncoding(), dm_build_514.dm_build_152.dm_build_1349)
-		dm_build_520[i].schemaName = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1175(int(dm_build_519), dm_build_514.dm_build_152.dm_build_1349.getServerEncoding(), dm_build_514.dm_build_152.dm_build_1349)
+		dm_build_863 = dm_build_858.dm_build_491.dm_build_4.Dm_build_1483()
+		dm_build_864[i].name = dm_build_858.dm_build_491.dm_build_4.Dm_build_1523(int(dm_build_860), dm_build_858.dm_build_491.dm_build_5.getServerEncoding(), dm_build_858.dm_build_491.dm_build_5)
+		dm_build_864[i].typeName = dm_build_858.dm_build_491.dm_build_4.Dm_build_1523(int(dm_build_861), dm_build_858.dm_build_491.dm_build_5.getServerEncoding(), dm_build_858.dm_build_491.dm_build_5)
+		dm_build_864[i].tableName = dm_build_858.dm_build_491.dm_build_4.Dm_build_1523(int(dm_build_862), dm_build_858.dm_build_491.dm_build_5.getServerEncoding(), dm_build_858.dm_build_491.dm_build_5)
+		dm_build_864[i].schemaName = dm_build_858.dm_build_491.dm_build_4.Dm_build_1523(int(dm_build_863), dm_build_858.dm_build_491.dm_build_5.getServerEncoding(), dm_build_858.dm_build_491.dm_build_5)
 
-		if dm_build_520[i].lob {
-			dm_build_520[i].lobTabId = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1138()
-			dm_build_520[i].lobColId = dm_build_514.dm_build_152.dm_build_1348.Dm_build_1135()
+		if dm_build_864[i].lob {
+			dm_build_864[i].lobTabId = dm_build_858.dm_build_491.dm_build_4.Dm_build_1486()
+			dm_build_864[i].lobColId = dm_build_858.dm_build_491.dm_build_4.Dm_build_1483()
 		}
 
-		if dm_build_520[i].colType == DATETIME || dm_build_520[i].colType == DATETIME2 {
-			if (dm_build_520[i].scale & LOCAL_DATETIME_SCALE_MASK) != 0 {
+		if dm_build_864[i].colType == DATETIME || dm_build_864[i].colType == DATETIME2 {
+			if (dm_build_864[i].scale & LOCAL_DATETIME_SCALE_MASK) != 0 {
 
-				dm_build_520[i].scale = dm_build_520[i].scale & ^LOCAL_DATETIME_SCALE_MASK
-				dm_build_520[i].mask = MASK_LOCAL_DATETIME
-			} else if (dm_build_520[i].scale & ORACLE_DATE_SCALE_MASK) != 0 {
+				dm_build_864[i].scale = dm_build_864[i].scale & ^LOCAL_DATETIME_SCALE_MASK
+				dm_build_864[i].mask = MASK_LOCAL_DATETIME
+			} else if (dm_build_864[i].scale & ORACLE_DATE_SCALE_MASK) != 0 {
 
-				dm_build_520[i].scale = dm_build_520[i].scale & ^ORACLE_DATE_SCALE_MASK
-				dm_build_520[i].mask = MASK_ORACLE_DATE
+				dm_build_864[i].scale = dm_build_864[i].scale & ^ORACLE_DATE_SCALE_MASK
+				dm_build_864[i].mask = MASK_ORACLE_DATE
 			}
 		}
 
-		if dm_build_520[i].colType == DECIMAL && dm_build_520[i].scale == ORACLE_FLOAT_SCALE_MASK {
-			dm_build_520[i].prec = int32(math.Round(float64(dm_build_520[i].prec)*0.30103) + 1)
-			dm_build_520[i].scale = -1
-			dm_build_520[i].mask = MASK_ORACLE_FLOAT
+		if dm_build_864[i].colType == DECIMAL && dm_build_864[i].scale == ORACLE_FLOAT_SCALE_MASK {
+			dm_build_864[i].prec = int32(math.Round(float64(dm_build_864[i].prec)*0.30103) + 1)
+			dm_build_864[i].scale = -1
+			dm_build_864[i].mask = MASK_ORACLE_FLOAT
 		}
 
-		if dm_build_520[i].colType == VARCHAR && dm_build_520[i].prec == BFILE_PREC && dm_build_520[i].scale == BFILE_SCALE {
-			dm_build_520[i].mask = MASK_BFILE
-		}
-	}
-
-	for i := 0; i < dm_build_515; i++ {
-
-		if isComplexType(int(dm_build_520[i].colType), int(dm_build_520[i].scale)) {
-
-			strDesc := newTypeDescriptor(dm_build_514.dm_build_152.dm_build_1349)
-			_ = strDesc.unpack(dm_build_514.dm_build_152.dm_build_1348)
-			dm_build_520[i].typeDescriptor = strDesc
+		if dm_build_864[i].colType == VARCHAR && dm_build_864[i].prec == BFILE_PREC && dm_build_864[i].scale == BFILE_SCALE {
+			dm_build_864[i].mask = MASK_BFILE
 		}
 	}
 
-	return dm_build_520
+	for i := 0; i < dm_build_859; i++ {
+
+		if isComplexType(int(dm_build_864[i].colType), int(dm_build_864[i].scale)) {
+
+			strDesc := newTypeDescriptor(dm_build_858.dm_build_491.dm_build_5)
+			_ = strDesc.unpack(dm_build_858.dm_build_491.dm_build_4)
+			dm_build_864[i].typeDescriptor = strDesc
+		}
+	}
+
+	return dm_build_864
 }
 
 const (
-	Dm_build_521 = Dm_build_44
+	Dm_build_865 = Dm_build_382
 )
 
-type dm_build_522 struct {
-	dm_build_151
-	dm_build_523 int16
-	dm_build_524 *Dm_build_931
-	dm_build_525 int32
+type dm_build_866 struct {
+	dm_build_490
+	dm_build_867 int16
+	dm_build_868 *Dm_build_1279
+	dm_build_869 int32
 }
 
-func dm_build_526(dm_build_527 *dm_build_1345, dm_build_528 *DmStatement, dm_build_529 int16, dm_build_530 *Dm_build_931, dm_build_531 int32) *dm_build_522 {
-	dm_build_532 := new(dm_build_522)
-	dm_build_532.dm_build_160(dm_build_527, Dm_build_26, dm_build_528)
-	dm_build_532.dm_build_523 = dm_build_529
-	dm_build_532.dm_build_524 = dm_build_530
-	dm_build_532.dm_build_525 = dm_build_531
-	return dm_build_532
+func dm_build_870(dm_build_871 *dm_build_2, dm_build_872 *DmStatement, dm_build_873 int16, dm_build_874 *Dm_build_1279, dm_build_875 int32) *dm_build_866 {
+	dm_build_876 := new(dm_build_866)
+	dm_build_876.dm_build_499(dm_build_871, Dm_build_364, dm_build_872)
+	dm_build_876.dm_build_867 = dm_build_873
+	dm_build_876.dm_build_868 = dm_build_874
+	dm_build_876.dm_build_869 = dm_build_875
+	return dm_build_876
 }
 
-func (dm_build_534 *dm_build_522) dm_build_137() error {
-	dm_build_534.dm_build_152.dm_build_1348.Dm_build_1200(Dm_build_521, dm_build_534.dm_build_523)
+func (dm_build_878 *dm_build_866) dm_build_476() error {
+	dm_build_878.dm_build_491.dm_build_4.Dm_build_1548(Dm_build_865, dm_build_878.dm_build_867)
 
-	dm_build_534.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_534.dm_build_525)
+	dm_build_878.dm_build_491.dm_build_4.Dm_build_1412(dm_build_878.dm_build_869)
 
-	if dm_build_534.dm_build_152.dm_build_1349.NewLobFlag {
-		dm_build_534.dm_build_152.dm_build_1348.Dm_build_1064(-1)
+	if dm_build_878.dm_build_491.dm_build_5.NewLobFlag {
+		dm_build_878.dm_build_491.dm_build_4.Dm_build_1412(-1)
 	}
-	dm_build_534.dm_build_524.Dm_build_938(dm_build_534.dm_build_152.dm_build_1348, int(dm_build_534.dm_build_525))
+	dm_build_878.dm_build_868.Dm_build_1286(dm_build_878.dm_build_491.dm_build_4, int(dm_build_878.dm_build_869))
 	return nil
 }
 
-type dm_build_535 struct {
-	dm_build_151
+type dm_build_879 struct {
+	dm_build_490
 }
 
-func dm_build_536(dm_build_537 *dm_build_1345) *dm_build_535 {
-	dm_build_538 := new(dm_build_535)
-	dm_build_538.dm_build_156(dm_build_537, Dm_build_24)
-	return dm_build_538
+func dm_build_880(dm_build_881 *dm_build_2) *dm_build_879 {
+	dm_build_882 := new(dm_build_879)
+	dm_build_882.dm_build_495(dm_build_881, Dm_build_362)
+	return dm_build_882
 }
 
-type dm_build_539 struct {
-	dm_build_151
-	dm_build_540 int32
+type dm_build_883 struct {
+	dm_build_490
+	dm_build_884 int32
 }
 
-func dm_build_541(dm_build_542 *dm_build_1345, dm_build_543 int32) *dm_build_539 {
-	dm_build_544 := new(dm_build_539)
-	dm_build_544.dm_build_156(dm_build_542, Dm_build_37)
-	dm_build_544.dm_build_540 = dm_build_543
-	return dm_build_544
+func dm_build_885(dm_build_886 *dm_build_2, dm_build_887 int32) *dm_build_883 {
+	dm_build_888 := new(dm_build_883)
+	dm_build_888.dm_build_495(dm_build_886, Dm_build_375)
+	dm_build_888.dm_build_884 = dm_build_887
+	return dm_build_888
 }
 
-func (dm_build_546 *dm_build_539) dm_build_137() error {
+func (dm_build_890 *dm_build_883) dm_build_476() error {
 
-	dm_build_547 := Dm_build_44
-	dm_build_547 += dm_build_546.dm_build_152.dm_build_1348.Dm_build_1204(dm_build_547, g2dbIsoLevel(dm_build_546.dm_build_540))
+	dm_build_891 := Dm_build_382
+	dm_build_891 += dm_build_890.dm_build_491.dm_build_4.Dm_build_1552(dm_build_891, g2dbIsoLevel(dm_build_890.dm_build_884))
 	return nil
 }
 
-type dm_build_548 struct {
-	dm_build_151
-	dm_build_549 *lob
-	dm_build_550 byte
-	dm_build_551 int
-	dm_build_552 []byte
-	dm_build_553 int
-	dm_build_554 int
+type dm_build_892 struct {
+	dm_build_490
+	dm_build_893 *lob
+	dm_build_894 byte
+	dm_build_895 int
+	dm_build_896 []byte
+	dm_build_897 int
+	dm_build_898 int
 }
 
-func dm_build_555(dm_build_556 *dm_build_1345, dm_build_557 *lob, dm_build_558 byte, dm_build_559 int, dm_build_560 []byte,
-	dm_build_561 int, dm_build_562 int) *dm_build_548 {
-	dm_build_563 := new(dm_build_548)
-	dm_build_563.dm_build_156(dm_build_556, Dm_build_33)
-	dm_build_563.dm_build_549 = dm_build_557
-	dm_build_563.dm_build_550 = dm_build_558
-	dm_build_563.dm_build_551 = dm_build_559
-	dm_build_563.dm_build_552 = dm_build_560
-	dm_build_563.dm_build_553 = dm_build_561
-	dm_build_563.dm_build_554 = dm_build_562
-	return dm_build_563
+func dm_build_899(dm_build_900 *dm_build_2, dm_build_901 *lob, dm_build_902 byte, dm_build_903 int, dm_build_904 []byte,
+	dm_build_905 int, dm_build_906 int) *dm_build_892 {
+	dm_build_907 := new(dm_build_892)
+	dm_build_907.dm_build_495(dm_build_900, Dm_build_371)
+	dm_build_907.dm_build_893 = dm_build_901
+	dm_build_907.dm_build_894 = dm_build_902
+	dm_build_907.dm_build_895 = dm_build_903
+	dm_build_907.dm_build_896 = dm_build_904
+	dm_build_907.dm_build_897 = dm_build_905
+	dm_build_907.dm_build_898 = dm_build_906
+	return dm_build_907
 }
 
-func (dm_build_565 *dm_build_548) dm_build_137() error {
+func (dm_build_909 *dm_build_892) dm_build_476() error {
 
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1052(byte(dm_build_565.dm_build_549.lobFlag))
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1052(dm_build_565.dm_build_550)
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1080(uint64(dm_build_565.dm_build_549.blobId))
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_565.dm_build_549.groupId)
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_565.dm_build_549.fileId)
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_565.dm_build_549.pageNo)
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_565.dm_build_549.curFileId)
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_565.dm_build_549.curPageNo)
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_565.dm_build_549.totalOffset)
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_565.dm_build_549.tabId)
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_565.dm_build_549.colId)
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1080(uint64(dm_build_565.dm_build_549.rowId))
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1400(byte(dm_build_909.dm_build_893.lobFlag))
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1400(dm_build_909.dm_build_894)
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1428(uint64(dm_build_909.dm_build_893.blobId))
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1408(dm_build_909.dm_build_893.groupId)
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1408(dm_build_909.dm_build_893.fileId)
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1412(dm_build_909.dm_build_893.pageNo)
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1408(dm_build_909.dm_build_893.curFileId)
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1412(dm_build_909.dm_build_893.curPageNo)
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1412(dm_build_909.dm_build_893.totalOffset)
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1412(dm_build_909.dm_build_893.tabId)
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1408(dm_build_909.dm_build_893.colId)
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1428(uint64(dm_build_909.dm_build_893.rowId))
 
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1064(int32(dm_build_565.dm_build_551))
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1064(int32(dm_build_565.dm_build_554))
-	dm_build_565.dm_build_152.dm_build_1348.Dm_build_1092(dm_build_565.dm_build_552)
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1412(int32(dm_build_909.dm_build_895))
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1412(int32(dm_build_909.dm_build_898))
+	dm_build_909.dm_build_491.dm_build_4.Dm_build_1440(dm_build_909.dm_build_896)
 
-	if dm_build_565.dm_build_152.dm_build_1349.NewLobFlag {
-		dm_build_565.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_565.dm_build_549.exGroupId)
-		dm_build_565.dm_build_152.dm_build_1348.Dm_build_1060(dm_build_565.dm_build_549.exFileId)
-		dm_build_565.dm_build_152.dm_build_1348.Dm_build_1064(dm_build_565.dm_build_549.exPageNo)
+	if dm_build_909.dm_build_491.dm_build_5.NewLobFlag {
+		dm_build_909.dm_build_491.dm_build_4.Dm_build_1408(dm_build_909.dm_build_893.exGroupId)
+		dm_build_909.dm_build_491.dm_build_4.Dm_build_1408(dm_build_909.dm_build_893.exFileId)
+		dm_build_909.dm_build_491.dm_build_4.Dm_build_1412(dm_build_909.dm_build_893.exPageNo)
 	}
 	return nil
 }
 
-func (dm_build_567 *dm_build_548) dm_build_141() (interface{}, error) {
+func (dm_build_911 *dm_build_892) dm_build_480() (interface{}, error) {
 
-	var dm_build_568 = dm_build_567.dm_build_152.dm_build_1348.Dm_build_1138()
-	dm_build_567.dm_build_549.blobId = dm_build_567.dm_build_152.dm_build_1348.Dm_build_1141()
-	dm_build_567.dm_build_549.fileId = dm_build_567.dm_build_152.dm_build_1348.Dm_build_1135()
-	dm_build_567.dm_build_549.pageNo = dm_build_567.dm_build_152.dm_build_1348.Dm_build_1138()
-	dm_build_567.dm_build_549.curFileId = dm_build_567.dm_build_152.dm_build_1348.Dm_build_1135()
-	dm_build_567.dm_build_549.curPageNo = dm_build_567.dm_build_152.dm_build_1348.Dm_build_1138()
-	dm_build_567.dm_build_549.totalOffset = dm_build_567.dm_build_152.dm_build_1348.Dm_build_1138()
-	return dm_build_568, nil
+	var dm_build_912 = dm_build_911.dm_build_491.dm_build_4.Dm_build_1486()
+	dm_build_911.dm_build_893.blobId = dm_build_911.dm_build_491.dm_build_4.Dm_build_1489()
+	dm_build_911.dm_build_893.fileId = dm_build_911.dm_build_491.dm_build_4.Dm_build_1483()
+	dm_build_911.dm_build_893.pageNo = dm_build_911.dm_build_491.dm_build_4.Dm_build_1486()
+	dm_build_911.dm_build_893.curFileId = dm_build_911.dm_build_491.dm_build_4.Dm_build_1483()
+	dm_build_911.dm_build_893.curPageNo = dm_build_911.dm_build_491.dm_build_4.Dm_build_1486()
+	dm_build_911.dm_build_893.totalOffset = dm_build_911.dm_build_491.dm_build_4.Dm_build_1486()
+	return dm_build_912, nil
 }
 
 const (
-	Dm_build_569 = Dm_build_44
+	Dm_build_913 = Dm_build_382
 
-	Dm_build_570 = Dm_build_569 + ULINT_SIZE
+	Dm_build_914 = Dm_build_913 + ULINT_SIZE
 
-	Dm_build_571 = Dm_build_570 + ULINT_SIZE
+	Dm_build_915 = Dm_build_914 + ULINT_SIZE
 
-	Dm_build_572 = Dm_build_571 + BYTE_SIZE
+	Dm_build_916 = Dm_build_915 + BYTE_SIZE
 
-	Dm_build_573 = Dm_build_572 + BYTE_SIZE
+	Dm_build_917 = Dm_build_916 + BYTE_SIZE
 
-	Dm_build_574 = Dm_build_573 + BYTE_SIZE
+	Dm_build_918 = Dm_build_917 + BYTE_SIZE
 
-	Dm_build_575 = Dm_build_574 + BYTE_SIZE
+	Dm_build_919 = Dm_build_918 + BYTE_SIZE
 
-	Dm_build_576 = Dm_build_575 + BYTE_SIZE
+	Dm_build_920 = Dm_build_919 + BYTE_SIZE
 
-	Dm_build_577 = Dm_build_576 + BYTE_SIZE
+	Dm_build_921 = Dm_build_920 + BYTE_SIZE
 
-	Dm_build_578 = Dm_build_577 + BYTE_SIZE
+	Dm_build_922 = Dm_build_921 + BYTE_SIZE
 
-	Dm_build_579 = Dm_build_44
+	Dm_build_923 = Dm_build_382
 
-	Dm_build_580 = Dm_build_579 + ULINT_SIZE
+	Dm_build_924 = Dm_build_923 + ULINT_SIZE
 
-	Dm_build_581 = Dm_build_580 + ULINT_SIZE
+	Dm_build_925 = Dm_build_924 + ULINT_SIZE
 
-	Dm_build_582 = Dm_build_581 + ULINT_SIZE
+	Dm_build_926 = Dm_build_925 + ULINT_SIZE
 
-	Dm_build_583 = Dm_build_582 + ULINT_SIZE
+	Dm_build_927 = Dm_build_926 + ULINT_SIZE
 
-	Dm_build_584 = Dm_build_583 + ULINT_SIZE
+	Dm_build_928 = Dm_build_927 + ULINT_SIZE
 
-	Dm_build_585 = Dm_build_584 + BYTE_SIZE
+	Dm_build_929 = Dm_build_928 + BYTE_SIZE
 
-	Dm_build_586 = Dm_build_585 + BYTE_SIZE
+	Dm_build_930 = Dm_build_929 + BYTE_SIZE
 
-	Dm_build_587 = Dm_build_586 + BYTE_SIZE
+	Dm_build_931 = Dm_build_930 + BYTE_SIZE
 
-	Dm_build_588 = Dm_build_587 + BYTE_SIZE
+	Dm_build_932 = Dm_build_931 + BYTE_SIZE
 
-	Dm_build_589 = Dm_build_588 + BYTE_SIZE
+	Dm_build_933 = Dm_build_932 + BYTE_SIZE
 
-	Dm_build_590 = Dm_build_589 + USINT_SIZE
+	Dm_build_934 = Dm_build_933 + USINT_SIZE
 
-	Dm_build_591 = Dm_build_590 + BYTE_SIZE
+	Dm_build_935 = Dm_build_934 + BYTE_SIZE
 )
 
-type dm_build_592 struct {
-	dm_build_151
-	dm_build_593 *DmConnection
-	dm_build_594 int
-	Dm_build_595 int32
-	Dm_build_596 []byte
-	dm_build_597 byte
+type dm_build_936 struct {
+	dm_build_490
+	dm_build_937 *DmConnection
+	dm_build_938 int
+	Dm_build_939 int32
+	Dm_build_940 []byte
+	dm_build_941 byte
 }
 
-func dm_build_598(dm_build_599 *dm_build_1345) *dm_build_592 {
-	dm_build_600 := new(dm_build_592)
-	dm_build_600.dm_build_156(dm_build_599, Dm_build_42)
-	dm_build_600.dm_build_593 = dm_build_599.dm_build_1349
-	return dm_build_600
+func dm_build_942(dm_build_943 *dm_build_2) *dm_build_936 {
+	dm_build_944 := new(dm_build_936)
+	dm_build_944.dm_build_495(dm_build_943, Dm_build_380)
+	dm_build_944.dm_build_937 = dm_build_943.dm_build_5
+	return dm_build_944
 }
 
-func dm_build_601(dm_build_602 string, dm_build_603 string) int {
-	dm_build_604 := strings.Split(dm_build_602, ".")
-	dm_build_605 := strings.Split(dm_build_603, ".")
+func dm_build_945(dm_build_946 string, dm_build_947 string) int {
+	dm_build_948 := strings.Split(dm_build_946, ".")
+	dm_build_949 := strings.Split(dm_build_947, ".")
 
-	for i, serStr := range dm_build_604 {
+	for i, serStr := range dm_build_948 {
 		ser, _ := strconv.ParseInt(serStr, 10, 32)
-		global, _ := strconv.ParseInt(dm_build_605[i], 10, 32)
+		global, _ := strconv.ParseInt(dm_build_949[i], 10, 32)
 		if ser < global {
 			return -1
 		} else if ser == global {
@@ -2685,225 +2740,241 @@ func dm_build_601(dm_build_602 string, dm_build_603 string) int {
 	return 0
 }
 
-func (dm_build_607 *dm_build_592) dm_build_137() error {
+func (dm_build_951 *dm_build_936) dm_build_476() error {
 
-	dm_build_607.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_569, int32(0))
-	dm_build_607.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_570, int32(dm_build_607.dm_build_593.dmConnector.compress))
+	dm_build_951.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_913, int32(0))
+	dm_build_951.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_914, int32(dm_build_951.dm_build_937.dmConnector.compress))
 
-	if dm_build_607.dm_build_593.dmConnector.loginEncrypt {
-		dm_build_607.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_572, 2)
-		dm_build_607.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_571, 1)
+	if dm_build_951.dm_build_937.dmConnector.loginEncrypt {
+		dm_build_951.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_916, 2)
+		dm_build_951.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_915, 1)
 	} else {
-		dm_build_607.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_572, 0)
-		dm_build_607.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_571, 0)
+		dm_build_951.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_916, 0)
+		dm_build_951.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_915, 0)
 	}
 
-	if dm_build_607.dm_build_593.dmConnector.isBdtaRS {
-		dm_build_607.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_573, Dm_build_123)
+	if dm_build_951.dm_build_937.dmConnector.isBdtaRS {
+		dm_build_951.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_917, Dm_build_462)
 	} else {
-		dm_build_607.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_573, Dm_build_122)
+		dm_build_951.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_917, Dm_build_461)
 	}
 
-	dm_build_607.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_574, byte(dm_build_607.dm_build_593.dmConnector.compressID))
+	dm_build_951.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_918, byte(dm_build_951.dm_build_937.dmConnector.compressID))
 
-	if dm_build_607.dm_build_593.dmConnector.loginCertificate != "" {
-		dm_build_607.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_575, 1)
+	if dm_build_951.dm_build_937.dmConnector.loginCertificate != "" {
+		dm_build_951.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_919, 1)
 	} else {
-		dm_build_607.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_575, 0)
+		dm_build_951.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_919, 0)
 	}
 
-	dm_build_607.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_576, 0)
-	dm_build_607.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_577, 1)
-	dm_build_607.dm_build_152.dm_build_1348.Dm_build_1224(Dm_build_578, uint16(dm_build_607.dm_build_593.MsgVersion))
+	dm_build_951.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_920, 0)
+	dm_build_951.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_921, 1)
+	dm_build_951.dm_build_491.dm_build_4.Dm_build_1572(Dm_build_922, uint16(dm_build_951.dm_build_937.MsgVersion))
 
-	dm_build_608 := dm_build_607.dm_build_593.getServerEncoding()
-	dm_build_607.dm_build_152.dm_build_1348.Dm_build_1108(Dm_build_0, dm_build_608, dm_build_607.dm_build_152.dm_build_1349)
-
-	var dm_build_609 byte
-	if dm_build_607.dm_build_593.dmConnector.uKeyName != "" {
-		dm_build_609 = 1
+	dm_build_952 := dm_build_951.dm_build_937.getServerEncoding()
+	dm_build_953 := GetDriverVersion()
+	if len(dm_build_953) > 0 {
+		dm_build_951.dm_build_491.dm_build_4.Dm_build_1456(dm_build_953, dm_build_952, dm_build_951.dm_build_491.dm_build_5)
 	} else {
-		dm_build_609 = 0
+		dm_build_951.dm_build_491.dm_build_4.Dm_build_1456(Dm_build_337, dm_build_952, dm_build_951.dm_build_491.dm_build_5)
 	}
 
-	dm_build_607.dm_build_152.dm_build_1348.Dm_build_1052(0)
+	var dm_build_954 byte
+	if dm_build_951.dm_build_937.dmConnector.uKeyName != "" {
+		dm_build_954 = 1
+	} else {
+		dm_build_954 = 0
+	}
 
-	if dm_build_609 == 1 {
+	dm_build_951.dm_build_491.dm_build_4.Dm_build_1400(0)
+
+	if dm_build_954 == 1 {
 
 	}
 
-	if dm_build_607.dm_build_593.dmConnector.loginEncrypt {
-		clientPubKey, err := dm_build_607.dm_build_152.dm_build_1604()
+	if dm_build_951.dm_build_937.dmConnector.loginEncrypt {
+		clientPubKey, err := dm_build_951.dm_build_491.dm_build_252()
 		if err != nil {
 			return err
 		}
-		dm_build_607.dm_build_152.dm_build_1348.Dm_build_1096(clientPubKey)
+		dm_build_951.dm_build_491.dm_build_4.Dm_build_1444(clientPubKey)
 	}
 
-	if dm_build_607.dm_build_593.dmConnector.catalog != "" {
-		dm_build_607.dm_build_152.dm_build_1348.Dm_build_1108(dm_build_607.dm_build_593.dmConnector.catalog, dm_build_608, dm_build_607.dm_build_152.dm_build_1349)
+	if dm_build_951.dm_build_937.dmConnector.catalog != "" {
+		dm_build_951.dm_build_491.dm_build_4.Dm_build_1456(dm_build_951.dm_build_937.dmConnector.catalog, dm_build_952, dm_build_951.dm_build_491.dm_build_5)
 	}
 
 	return nil
 }
 
-func (dm_build_611 *dm_build_592) dm_build_140() error {
-	dm_build_611.dm_build_152.dm_build_1348.Dm_build_1026(0)
-	dm_build_611.dm_build_152.dm_build_1348.Dm_build_1034(Dm_build_43, false, true)
+func (dm_build_956 *dm_build_936) dm_build_479() error {
+	dm_build_956.dm_build_491.dm_build_4.Dm_build_1374(0)
+	dm_build_956.dm_build_491.dm_build_4.Dm_build_1382(Dm_build_381, false, true)
 	return nil
 }
 
-func (dm_build_613 *dm_build_592) dm_build_141() (interface{}, error) {
+func (dm_build_958 *dm_build_936) dm_build_480() (interface{}, error) {
 
-	dm_build_613.dm_build_593.sslEncrypt = int(dm_build_613.dm_build_152.dm_build_1348.Dm_build_1282(Dm_build_579))
-	dm_build_613.dm_build_593.GlobalServerSeries = int(dm_build_613.dm_build_152.dm_build_1348.Dm_build_1282(Dm_build_580))
+	dm_build_958.dm_build_937.sslEncrypt = int(dm_build_958.dm_build_491.dm_build_4.Dm_build_1630(Dm_build_923))
+	dm_build_958.dm_build_937.GlobalServerSeries = int(dm_build_958.dm_build_491.dm_build_4.Dm_build_1630(Dm_build_924))
 
-	switch dm_build_613.dm_build_152.dm_build_1348.Dm_build_1282(Dm_build_581) {
+	switch dm_build_958.dm_build_491.dm_build_4.Dm_build_1630(Dm_build_925) {
 	case 1:
-		dm_build_613.dm_build_593.serverEncoding = ENCODING_UTF8
+		dm_build_958.dm_build_937.serverEncoding = ENCODING_UTF8
 	case 2:
-		dm_build_613.dm_build_593.serverEncoding = ENCODING_EUCKR
+		dm_build_958.dm_build_937.serverEncoding = ENCODING_EUCKR
 	default:
-		dm_build_613.dm_build_593.serverEncoding = ENCODING_GB18030
+		dm_build_958.dm_build_937.serverEncoding = ENCODING_GB18030
 	}
 
-	dm_build_613.dm_build_593.dmConnector.compress = int(dm_build_613.dm_build_152.dm_build_1348.Dm_build_1282(Dm_build_582))
-	dm_build_614 := dm_build_613.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_584)
-	dm_build_615 := dm_build_613.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_585)
-	dm_build_613.dm_build_593.dmConnector.isBdtaRS = dm_build_613.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_586) > 0
-	dm_build_613.dm_build_593.dmConnector.compressID = int8(dm_build_613.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_587))
+	dm_build_958.dm_build_937.dmConnector.compress = int(dm_build_958.dm_build_491.dm_build_4.Dm_build_1630(Dm_build_926))
+	dm_build_959 := dm_build_958.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_928)
+	dm_build_960 := dm_build_958.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_929)
+	dm_build_958.dm_build_937.dmConnector.isBdtaRS = dm_build_958.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_930) > 0
+	dm_build_958.dm_build_937.dmConnector.compressID = int8(dm_build_958.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_931))
 
-	dm_build_613.dm_build_152.dm_build_1354 = dm_build_613.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_589) == 1
-	dm_build_613.dm_build_593.dmConnector.newClientType = dm_build_613.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_590) == 1
-	dm_build_613.dm_build_593.MsgVersion = int32(dm_build_613.dm_build_152.dm_build_1348.Dm_build_1297(Dm_build_591))
+	dm_build_958.dm_build_491.dm_build_10 = dm_build_958.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_933) == 1
+	dm_build_958.dm_build_937.dmConnector.newClientType = dm_build_958.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_934) == 1
 
-	dm_build_616 := dm_build_613.dm_build_184()
-	if dm_build_616 != nil {
-		return nil, dm_build_616
+	var dm_build_961 = int32(dm_build_958.dm_build_491.dm_build_4.Dm_build_1645(Dm_build_935))
+	if dm_build_958.dm_build_937.MsgVersion > dm_build_961 {
+		dm_build_958.dm_build_937.MsgVersion = dm_build_961
 	}
 
-	dm_build_617 := dm_build_613.dm_build_152.dm_build_1348.Dm_build_1180(dm_build_613.dm_build_593.getServerEncoding(), dm_build_613.dm_build_152.dm_build_1349)
-	if dm_build_601(dm_build_617, Dm_build_1) < 0 {
-		return nil, ECGO_ERROR_SERVER_VERSION.throw()
+	dm_build_962 := dm_build_958.dm_build_523()
+	if dm_build_962 != nil {
+		return nil, dm_build_962
 	}
 
-	dm_build_613.dm_build_593.ServerVersion = dm_build_617
-	dm_build_613.dm_build_593.Malini2 = dm_build_601(dm_build_617, Dm_build_2) > 0
-	dm_build_613.dm_build_593.Execute2 = dm_build_601(dm_build_617, Dm_build_3) > 0
-	dm_build_613.dm_build_593.LobEmptyCompOrcl = dm_build_601(dm_build_617, Dm_build_4) > 0
+	if dm_build_958.dm_build_937.MsgVersion < Dm_build_350 {
 
-	if dm_build_613.dm_build_152.dm_build_1349.dmConnector.uKeyName != "" {
-		dm_build_613.dm_build_597 = 1
-	} else {
-		dm_build_613.dm_build_597 = 0
-	}
-
-	if dm_build_613.dm_build_597 == 1 {
-		dm_build_613.dm_build_152.dm_build_1355 = dm_build_613.dm_build_152.dm_build_1348.Dm_build_1175(16, dm_build_613.dm_build_593.getServerEncoding(), dm_build_613.dm_build_152.dm_build_1349)
-	}
-
-	dm_build_613.dm_build_594 = -1
-	dm_build_618 := false
-	dm_build_619 := false
-	dm_build_613.Dm_build_595 = -1
-	if dm_build_615 > 0 {
-		dm_build_613.dm_build_594 = int(dm_build_613.dm_build_152.dm_build_1348.Dm_build_1138())
-	}
-
-	if dm_build_614 > 0 {
-
-		if dm_build_613.dm_build_594 == -1 {
-			dm_build_618 = true
-		} else {
-			dm_build_619 = true
+		serverVersion := dm_build_958.dm_build_491.dm_build_4.Dm_build_1528(dm_build_958.dm_build_937.getServerEncoding(), dm_build_958.dm_build_491.dm_build_5)
+		if dm_build_945(serverVersion, Dm_build_338) < 0 {
+			return nil, ECGO_ERROR_SERVER_VERSION.throw()
 		}
 
-		dm_build_613.Dm_build_596 = dm_build_613.dm_build_152.dm_build_1348.Dm_build_1163()
+		dm_build_965(dm_build_958.dm_build_937, serverVersion)
 	}
 
-	if dm_build_615 == 2 {
-		dm_build_613.Dm_build_595 = dm_build_613.dm_build_152.dm_build_1348.Dm_build_1138()
+	if dm_build_958.dm_build_491.dm_build_5.dmConnector.uKeyName != "" {
+		dm_build_958.dm_build_941 = 1
+	} else {
+		dm_build_958.dm_build_941 = 0
 	}
-	dm_build_613.dm_build_152.dm_build_1351 = dm_build_618
-	dm_build_613.dm_build_152.dm_build_1352 = dm_build_619
+
+	if dm_build_958.dm_build_941 == 1 {
+		dm_build_958.dm_build_491.dm_build_11 = dm_build_958.dm_build_491.dm_build_4.Dm_build_1523(16, dm_build_958.dm_build_937.getServerEncoding(), dm_build_958.dm_build_491.dm_build_5)
+	}
+
+	dm_build_958.dm_build_938 = -1
+	dm_build_963 := false
+	dm_build_964 := false
+	dm_build_958.Dm_build_939 = -1
+	if dm_build_960 > 0 {
+		dm_build_958.dm_build_938 = int(dm_build_958.dm_build_491.dm_build_4.Dm_build_1486())
+	}
+
+	if dm_build_959 > 0 {
+
+		if dm_build_958.dm_build_938 == -1 {
+			dm_build_963 = true
+		} else {
+			dm_build_964 = true
+		}
+
+		dm_build_958.Dm_build_940 = dm_build_958.dm_build_491.dm_build_4.Dm_build_1511()
+	}
+
+	if dm_build_960 == 2 {
+		dm_build_958.Dm_build_939 = dm_build_958.dm_build_491.dm_build_4.Dm_build_1486()
+	}
+	dm_build_958.dm_build_491.dm_build_7 = dm_build_963
+	dm_build_958.dm_build_491.dm_build_8 = dm_build_964
 
 	return nil, nil
 }
 
-type dm_build_620 struct {
-	dm_build_151
+func dm_build_965(dm_build_966 *DmConnection, dm_build_967 string) {
+	dm_build_966.ServerVersion = dm_build_967
+	dm_build_966.Malini2 = dm_build_945(dm_build_967, Dm_build_339) > 0
+	dm_build_966.Execute2 = dm_build_945(dm_build_967, Dm_build_340) > 0
+	dm_build_966.LobEmptyCompOrcl = dm_build_945(dm_build_967, Dm_build_341) > 0
 }
 
-func dm_build_621(dm_build_622 *dm_build_1345, dm_build_623 *DmStatement) *dm_build_620 {
-	dm_build_624 := new(dm_build_620)
-	dm_build_624.dm_build_160(dm_build_622, Dm_build_18, dm_build_623)
-	return dm_build_624
+type dm_build_968 struct {
+	dm_build_490
 }
 
-func (dm_build_626 *dm_build_620) dm_build_137() error {
+func dm_build_969(dm_build_970 *dm_build_2, dm_build_971 *DmStatement) *dm_build_968 {
+	dm_build_972 := new(dm_build_968)
+	dm_build_972.dm_build_499(dm_build_970, Dm_build_356, dm_build_971)
+	return dm_build_972
+}
 
-	dm_build_626.dm_build_152.dm_build_1348.Dm_build_1196(Dm_build_44, 1)
+func (dm_build_974 *dm_build_968) dm_build_476() error {
+
+	dm_build_974.dm_build_491.dm_build_4.Dm_build_1544(Dm_build_382, 1)
 	return nil
 }
 
-func (dm_build_628 *dm_build_620) dm_build_141() (interface{}, error) {
+func (dm_build_976 *dm_build_968) dm_build_480() (interface{}, error) {
 
-	dm_build_628.dm_build_155.id = dm_build_628.dm_build_152.dm_build_1348.Dm_build_1282(Dm_build_45)
+	dm_build_976.dm_build_494.id = dm_build_976.dm_build_491.dm_build_4.Dm_build_1630(Dm_build_383)
 
-	dm_build_628.dm_build_155.readBaseColName = dm_build_628.dm_build_152.dm_build_1348.Dm_build_1276(Dm_build_44) == 1
+	dm_build_976.dm_build_494.readBaseColName = dm_build_976.dm_build_491.dm_build_4.Dm_build_1624(Dm_build_382) == 1
 	return nil, nil
 }
 
-type dm_build_629 struct {
-	dm_build_151
-	dm_build_630 int32
+type dm_build_977 struct {
+	dm_build_490
+	dm_build_978 int32
 }
 
-func dm_build_631(dm_build_632 *dm_build_1345, dm_build_633 int32) *dm_build_629 {
-	dm_build_634 := new(dm_build_629)
-	dm_build_634.dm_build_156(dm_build_632, Dm_build_19)
-	dm_build_634.dm_build_630 = dm_build_633
-	return dm_build_634
+func dm_build_979(dm_build_980 *dm_build_2, dm_build_981 int32) *dm_build_977 {
+	dm_build_982 := new(dm_build_977)
+	dm_build_982.dm_build_495(dm_build_980, Dm_build_357)
+	dm_build_982.dm_build_978 = dm_build_981
+	return dm_build_982
 }
 
-func (dm_build_636 *dm_build_629) dm_build_138() {
-	dm_build_636.dm_build_151.dm_build_138()
-	dm_build_636.dm_build_152.dm_build_1348.Dm_build_1204(Dm_build_45, dm_build_636.dm_build_630)
+func (dm_build_984 *dm_build_977) dm_build_477() {
+	dm_build_984.dm_build_490.dm_build_477()
+	dm_build_984.dm_build_491.dm_build_4.Dm_build_1552(Dm_build_383, dm_build_984.dm_build_978)
 }
 
-type dm_build_637 struct {
-	dm_build_151
-	dm_build_638 []uint32
+type dm_build_985 struct {
+	dm_build_490
+	dm_build_986 []uint32
 }
 
-func dm_build_639(dm_build_640 *dm_build_1345, dm_build_641 []uint32) *dm_build_637 {
-	dm_build_642 := new(dm_build_637)
-	dm_build_642.dm_build_156(dm_build_640, Dm_build_39)
-	dm_build_642.dm_build_638 = dm_build_641
-	return dm_build_642
+func dm_build_987(dm_build_988 *dm_build_2, dm_build_989 []uint32) *dm_build_985 {
+	dm_build_990 := new(dm_build_985)
+	dm_build_990.dm_build_495(dm_build_988, Dm_build_377)
+	dm_build_990.dm_build_986 = dm_build_989
+	return dm_build_990
 }
 
-func (dm_build_644 *dm_build_637) dm_build_137() error {
+func (dm_build_992 *dm_build_985) dm_build_476() error {
 
-	dm_build_644.dm_build_152.dm_build_1348.Dm_build_1224(Dm_build_44, uint16(len(dm_build_644.dm_build_638)))
+	dm_build_992.dm_build_491.dm_build_4.Dm_build_1572(Dm_build_382, uint16(len(dm_build_992.dm_build_986)))
 
-	for _, tableID := range dm_build_644.dm_build_638 {
-		dm_build_644.dm_build_152.dm_build_1348.Dm_build_1076(tableID)
+	for _, tableID := range dm_build_992.dm_build_986 {
+		dm_build_992.dm_build_491.dm_build_4.Dm_build_1424(tableID)
 	}
 
 	return nil
 }
 
-func (dm_build_646 *dm_build_637) dm_build_141() (interface{}, error) {
-	dm_build_647 := dm_build_646.dm_build_152.dm_build_1348.Dm_build_1297(Dm_build_44)
-	if dm_build_647 <= 0 {
+func (dm_build_994 *dm_build_985) dm_build_480() (interface{}, error) {
+	dm_build_995 := dm_build_994.dm_build_491.dm_build_4.Dm_build_1645(Dm_build_382)
+	if dm_build_995 <= 0 {
 		return nil, nil
 	}
 
-	dm_build_648 := make([]int64, dm_build_647)
-	for i := 0; i < int(dm_build_647); i++ {
-		dm_build_648[i] = dm_build_646.dm_build_152.dm_build_1348.Dm_build_1141()
+	dm_build_996 := make([]int64, dm_build_995)
+	for i := 0; i < int(dm_build_995); i++ {
+		dm_build_996[i] = dm_build_994.dm_build_491.dm_build_4.Dm_build_1489()
 	}
 
-	return dm_build_648, nil
+	return dm_build_996, nil
 }

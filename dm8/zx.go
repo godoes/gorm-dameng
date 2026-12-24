@@ -31,6 +31,8 @@ const (
 		"on archIni.arch_dest = mailIni.mal_inst_name " + "left join V$MAL_LINK_STATUS " +
 		"on CTL_LINK_STATUS  = 'CONNECTED' AND DATA_LINK_STATUS = 'CONNECTED' " +
 		"where archIni.arch_type in ('TIMELY', 'REALTIME') AND  archIni.arch_status = 'VALID'"
+
+	SQL_SELECT_AFC_STANDBY = "SELECT DISTINCT AFC.INST_NAME, AFC.HOST, AFC.PORT FROM V$RAFT_ADDR_INFO AFC"
 )
 
 type rwUtil struct {
@@ -83,9 +85,60 @@ func (RWUtil rwUtil) recoverStandby(connection *DmConnection) error {
 	}
 
 	err := RWUtil.connectStandby(connection)
+
+	if err == nil && !RWUtil.checkStatusValid(connection) {
+		RWUtil.removeStandby(connection)
+	}
+
 	connection.rwInfo.tryRecoverTs = ts
 
 	return err
+}
+
+func (RWUtil rwUtil) checkStatusValid(connection *DmConnection) bool {
+	standbyConn := connection.rwInfo.connStandby
+	if standbyConn == nil {
+		return false
+	}
+
+	var id int32 = -1
+	stmt, rs, err := connection.driverQuery("select oguid from v$instance")
+	defer func(stmt *DmStatement) {
+		_ = stmt.close()
+	}(stmt)
+	defer func(rs *DmRows) {
+		_ = rs.close()
+	}(rs)
+	if err == nil {
+		dest := make([]driver.Value, 1)
+		err := rs.next(dest)
+		if err == nil {
+			id = dest[0].(int32)
+		} else {
+			return false
+		}
+	} else {
+		return false
+	}
+
+	stmt2, rs2, err2 := standbyConn.driverQuery("select oguid from v$instance")
+	defer func(stmt2 *DmStatement) {
+		_ = stmt2.close()
+	}(stmt2)
+	defer func(rs2 *DmRows) {
+		_ = rs2.close()
+	}(rs2)
+	if err2 == nil {
+		dest2 := make([]driver.Value, 1)
+		err2 := rs.next(dest2)
+		if err2 == nil {
+			if dest2[0].(int32) == id {
+				return true
+			}
+		}
+	}
+
+	return false
 }
 
 func (RWUtil rwUtil) connectStandby(connection *DmConnection) error {
@@ -118,10 +171,37 @@ func (RWUtil rwUtil) connectStandby(connection *DmConnection) error {
 }
 
 func (RWUtil rwUtil) chooseValidStandby(connection *DmConnection) (*ep, error) {
-	stmt, rs, err := connection.driverQuery(SQL_SELECT_STANDBY2)
-	if err != nil {
-		stmt, rs, err = connection.driverQuery(SQL_SELECT_STANDBY)
+	var filter, filter2, filter3 string
+	var stmt *DmStatement
+	var rs *DmRows
+	var err error
+	if connection.dmConnector.rwSeparate == RW_SEPARATE_USER_DEFINED {
+		return RWUtil.chooseStandbyUserDefined(connection), nil
+	} else if connection.dmConnector.rwSeparate == RW_SEPARATE_DB_APPLY_WAIT {
+		return newEP(connection.StandbyHost, connection.StandbyPort), nil
+	} else if connection.dmConnector.rwSeparate == RW_SEPARATE_EP_GROUP {
+		epStr := ""
+		if connection.dmConnector.group != nil {
+			for i := 0; i < len(connection.dmConnector.group.epList); i++ {
+				if i != 0 {
+					epStr += ","
+				}
+				epStr += "'" + connection.dmConnector.group.epList[i].host + ":" + string(connection.dmConnector.group.epList[i].port) + "'"
+			}
+		}
+		if len(epStr) > 0 {
+			filter = " and (mailIni.INST_IP || ':'|| mailIni.INST_PORT) in (" + epStr + ")"
+			filter2 = " and (mailIni.mal_INST_HOST || ':'|| mailIni.mal_INST_PORT) in (" + epStr + ")"
+			filter3 = " WHERE (AFC.HOST || ':'|| AFC.PORT) IN (" + epStr + ")"
+		}
 	}
+
+	if connection.Malini2 {
+		stmt, rs, err = connection.driverQuery(SQL_SELECT_STANDBY2 + filter2)
+	} else {
+		stmt, rs, err = connection.driverQuery(SQL_SELECT_STANDBY + filter)
+	}
+
 	defer func() {
 		if rs != nil {
 			_ = rs.close()
@@ -130,6 +210,37 @@ func (RWUtil rwUtil) chooseValidStandby(connection *DmConnection) (*ep, error) {
 			_ = stmt.close()
 		}
 	}()
+
+	if err != nil {
+		_ = rs.close()
+		_ = stmt.close()
+
+		if connection.Malini2 {
+			stmt, rs, err = connection.driverQuery(SQL_SELECT_STANDBY2 + filter)
+		} else {
+			stmt, rs, err = connection.driverQuery(SQL_SELECT_STANDBY + filter2)
+		}
+	}
+
+	if err != nil || (rs != nil && rs.CurrentRows.getRowCount() == 0) {
+		afcStmt, afcRs, afcErr := connection.driverQuery(SQL_SELECT_AFC_STANDBY + filter3)
+
+		if afcErr != nil {
+			if afcRs != nil {
+				_ = afcRs.close()
+			}
+			if afcStmt != nil {
+				_ = afcStmt.close()
+			}
+		} else {
+
+			_ = rs.close()
+			_ = stmt.close()
+			rs = afcRs
+			stmt = afcStmt
+		}
+	}
+
 	if err == nil {
 		count := int32(rs.CurrentRows.getRowCount())
 		if count > 0 {
@@ -150,6 +261,60 @@ func (RWUtil rwUtil) chooseValidStandby(connection *DmConnection) (*ep, error) {
 		return nil, errors.New("choose valid standby error!" + err.Error())
 	}
 	return nil, nil
+}
+
+func (RWUtil rwUtil) chooseStandbyUserDefined(connection *DmConnection) *ep {
+	epGroup := connection.dmConnector.group.epList
+	if epGroup == nil {
+		return nil
+	}
+	aliveEp := make([]*ep, len(epGroup))
+
+	aliveCount := 0
+	for i := 0; i < len(epGroup); i++ {
+		ep := epGroup[i]
+		if isAliveStandby(ep, connection) {
+			aliveEp = append(aliveEp, epGroup[i])
+			aliveCount++
+		}
+	}
+
+	if aliveCount > 0 {
+		if connection.rwInfo.rwCounter.indexCount == INT64_MAX {
+			connection.rwInfo.rwCounter.indexCount = 0
+		}
+		ret := aliveEp[int(connection.rwInfo.rwCounter.indexCount)%aliveCount]
+
+		connection.rwInfo.rwCounter.indexCount++
+		return ret
+	}
+
+	return nil
+}
+
+func isAliveStandby(ep *ep, connection *DmConnection) bool {
+	standbyConnectorValue := *connection.dmConnector
+	standbyConnector := &standbyConnectorValue
+	standbyConnector.host = ep.host
+	standbyConnector.port = ep.port
+	standbyConnector.rwStandby = true
+	standbyConnector.group = nil
+	standbyConnector.loginMode = LOGIN_MODE_STANDBY_ONLY
+	standbyConnector.switchTimes = 0
+	standbyConnect, err := standbyConnector.connectSingle(context.Background())
+
+	if err != nil {
+		return false
+	}
+
+	defer func(standbyConnect *DmConnection) {
+		_ = standbyConnect.close()
+	}(standbyConnect)
+
+	if standbyConnect.SvrMode != SERVER_MODE_STANDBY || standbyConnect.SvrStat != SERVER_STATUS_OPEN {
+		return false
+	}
+	return true
 }
 
 func (RWUtil rwUtil) afterExceptionOnStandby(connection *DmConnection, e error) {
@@ -199,14 +364,14 @@ func (RWUtil rwUtil) executeByConn(conn *DmConnection, query string, execute1 fu
 	}
 
 	switch curConn.lastExecInfo.retSqlType {
-	case Dm_build_101, Dm_build_102, Dm_build_106, Dm_build_113, Dm_build_112, Dm_build_104:
+	case Dm_build_439, Dm_build_440, Dm_build_444, Dm_build_452, Dm_build_451, Dm_build_442:
 		{
 
 			if otherConn != nil {
 				_, _ = execute2(otherConn)
 			}
 		}
-	case Dm_build_111:
+	case Dm_build_449:
 		{
 
 			sqlhead := regexp.MustCompile("[ (]").Split(strings.TrimSpace(query), 2)[0]
@@ -216,7 +381,7 @@ func (RWUtil rwUtil) executeByConn(conn *DmConnection, query string, execute1 fu
 				}
 			}
 		}
-	case Dm_build_110:
+	case Dm_build_448:
 		{
 
 			if conn.dmConnector.rwHA && curConn == conn.rwInfo.connStandby &&
@@ -270,7 +435,7 @@ func (RWUtil rwUtil) executeByStmt(stmt *DmStatement, execute1 func() (interface
 	}
 
 	switch curStmt.execInfo.retSqlType {
-	case Dm_build_101, Dm_build_102, Dm_build_106, Dm_build_113, Dm_build_112, Dm_build_104:
+	case Dm_build_439, Dm_build_440, Dm_build_444, Dm_build_452, Dm_build_451, Dm_build_442:
 		{
 
 			if otherStmt != nil {
@@ -278,7 +443,7 @@ func (RWUtil rwUtil) executeByStmt(stmt *DmStatement, execute1 func() (interface
 				_, _ = execute2(otherStmt)
 			}
 		}
-	case Dm_build_111:
+	case Dm_build_449:
 		{
 
 			var tmpsql string
@@ -297,7 +462,7 @@ func (RWUtil rwUtil) executeByStmt(stmt *DmStatement, execute1 func() (interface
 				}
 			}
 		}
-	case Dm_build_110:
+	case Dm_build_448:
 		{
 
 			if stmt.dmConn.dmConnector.rwHA && curStmt == stmt.rwInfo.stmtStandby &&

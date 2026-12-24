@@ -52,7 +52,7 @@ func (rf *reconnectFilter) autoReconnect(connection *DmConnection, err error) er
 func (rf *reconnectFilter) reconnect(connection *DmConnection, reason string) error {
 	// 读写分离，重连需要处理备机
 	var err error
-	if connection.dmConnector.rwSeparate {
+	if connection.dmConnector.rwSeparate > RW_SEPARATE_OFF {
 		err = RWUtil.reconnect(connection)
 	} else {
 		err = connection.reconnect()
@@ -112,7 +112,7 @@ func (rf *reconnectFilter) checkAndRecover(conn *DmConnection) error {
 	if dscEps == nil || len(dscEps) == 0 {
 		return nil
 	}
-	var dbRecover = false
+	var recover = false
 	for _, okEp := range dscEps {
 		if okEp.epStatus != EP_STATUS_OK {
 			continue
@@ -120,17 +120,17 @@ func (rf *reconnectFilter) checkAndRecover(conn *DmConnection) error {
 		for i := int32(0); i < curIndex; i++ {
 			ep := conn.dmConnector.group.epList[i]
 			if okEp.host == ep.host && okEp.port == ep.port {
-				dbRecover = true
+				recover = true
 				break
 			}
 		}
-		if dbRecover {
+		if recover {
 			break
 		}
 	}
 
 	conn.recoverInfo.checkEpRecoverTs = time.Now().UnixNano() / 1000000
-	if !dbRecover {
+	if !recover {
 		return nil
 	}
 
