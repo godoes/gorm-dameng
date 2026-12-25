@@ -6,7 +6,7 @@
 
 ## 最低要求
 
-- go 1.18：<https://go.dev/dl/>
+- go 1.20：<https://go.dev/dl/>
 - gorm v2：<https://github.com/go-gorm/gorm>
 - 达梦数据库 DM8：<https://eco.dameng.com/download/>
 
